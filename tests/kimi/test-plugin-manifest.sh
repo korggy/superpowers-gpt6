@@ -25,7 +25,7 @@ def assert_absent(text, needle, label):
     if needle in text:
         raise AssertionError(f"{label}: unexpectedly contains {needle!r}")
 
-assert_equal(manifest.get("name"), "superpowers", "plugin name")
+assert_equal(manifest.get("name"), "superpowers-gpt6", "plugin name")
 assert_equal(manifest.get("skills"), "./skills/", "skills path")
 assert_equal(
     manifest.get("sessionStart", {}).get("skill"),

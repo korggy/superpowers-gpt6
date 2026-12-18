@@ -1,0 +1,12 @@
+{
+  "frozenSha256": {
+    "scenarios.txt": "bf438f65a1f1ae63cbe942eaf2e1b3ce83e7df931b321d7dd88fba98ef1a68b7",
+    "RUBRIC.md": "c9399703394c033323bfcdcfc0961e041f564f502b0389fa838b000a6a99ac92",
+    "source-paths.json": "89bc54efddb83caa1ce3e50f69254ac21b38417933c8acfd1faf8d97436f2f40"
+  },
+  "upstreamRevision": "522986dabe61efd8bee711a6ffe30df679cf6195",
+  "archivesSha256": {
+    "superpowers-gpt6-7.1.0-gpt6.1.zip": "be6bb3365a21e23553c0ce8ea6102ea0c3b033637ca4b4f1153bf64e48a80e5b",
+    "bettergood-marketplace-7.1.0-gpt6.1.zip": "700e3da7e9f8264ca48589149d7cb864faeaccdbdd40c66a8212a127192f1e82"
+  }
+}

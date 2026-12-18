@@ -38,33 +38,48 @@ if [ ! -f "$plan" ]; then
   dir=$("${BASH:-bash}" "$here/sdd-workspace" "$plan")
 fi
 
-git -C "$repo" rev-parse --verify --quiet "${base}^{commit}" >/dev/null || { echo "bad BASE: $base" >&2; exit 2; }
-git -C "$repo" rev-parse --verify --quiet "${head}^{commit}" >/dev/null || { echo "bad HEAD: $head" >&2; exit 2; }
+base_commit=$(git -C "$repo" rev-parse --verify --quiet --end-of-options "$base^{commit}") || { echo "bad BASE: $base" >&2; exit 2; }
+head_commit=$(git -C "$repo" rev-parse --verify --quiet --end-of-options "$head^{commit}") || { echo "bad HEAD: $head" >&2; exit 2; }
+range="${base_commit}..${head_commit}"
 
 # Range guards (exit 3): a wrong-branch HEAD yields a range that is empty or
 # not rooted at BASE; either would silently produce a bogus review package.
-git -C "$repo" merge-base --is-ancestor "$base" "$head" || { echo "HEAD is not a descendant of BASE: ${base}..${head}" >&2; exit 3; }
-[ "$(git -C "$repo" rev-list --count "${base}..${head}")" -gt 0 ] || { echo "empty commit range: ${base}..${head}" >&2; exit 3; }
+git -C "$repo" merge-base --is-ancestor "$base_commit" "$head_commit" || { echo "HEAD is not a descendant of BASE: ${base}..${head}" >&2; exit 3; }
+[ "$(git -C "$repo" rev-list --count "$range")" -gt 0 ] || { echo "empty commit range: ${base}..${head}" >&2; exit 3; }
 
 if [ $# -eq 4 ]; then
   out=$4
 else
+  # Invoke via bash rather than direct exec: some extractors (Python zipfile)
+  # strip Unix exec bits when unpacking marketplace packages (#2040).
   dir=$("${BASH:-bash}" "$here/sdd-workspace" "$plan")
-  out="$dir/review-$(git -C "$repo" rev-parse --short "$base")..$(git -C "$repo" rev-parse --short "$head").diff"
+  out="$dir/review-$(git -C "$repo" rev-parse --short "$base_commit")..$(git -C "$repo" rev-parse --short "$head_commit").diff"
 fi
+
+# Stage beside OUTFILE so a failed Git read leaves the previous review intact.
+if [ -L "$out" ] || { [ -e "$out" ] && [ ! -f "$out" ]; }; then
+  echo "review-package: expected a regular output file: $out" >&2
+  exit 2
+fi
+out_dir=$(dirname -- "$out")
+case "$out_dir" in -*) out_dir="./$out_dir" ;; esac
+tmpout=$(mktemp "${out_dir%/}/.review-package.XXXXXX") || exit 2
+trap 'rm -f -- "$tmpout"' EXIT
 
 {
   echo "# Review package: ${base}..${head}"
   echo
   echo "## Commits"
-  git -C "$repo" log --format=medium "${base}..${head}"
+  git -C "$repo" log --format=medium "$range"
   echo
   echo "## Files changed"
-  git -C "$repo" diff --stat "${base}..${head}"
+  git -C "$repo" diff --no-ext-diff --no-textconv --stat "$range"
   echo
   echo "## Diff"
-  git -C "$repo" diff -U10 "${base}..${head}"
-} > "$out"
+  git -C "$repo" diff --no-ext-diff --no-textconv -U10 "$range"
+} > "$tmpout"
 
-commits=$(git -C "$repo" rev-list --count "${base}..${head}")
+mv -f -- "$tmpout" "$out"
+
+commits=$(git -C "$repo" rev-list --count "$range")
 echo "wrote ${out}: ${commits} commit(s), $(wc -c < "$out" | tr -d ' ') bytes"

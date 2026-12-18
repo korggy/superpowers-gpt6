@@ -1,7 +1,8 @@
 # Builder Check Prompt
 
-Dispatch a fresh general-purpose subagent with this prompt once the
-written design exists. Fill in the domain and the document path.
+Use this prompt to check the written design. Fill in the domain and
+document path or supply the design directly. Use a fresh subagent when
+authorized and available. Otherwise perform the check yourself.
 
 ```
 You are a talented [DOMAIN, e.g. "software engineer", "event planner",

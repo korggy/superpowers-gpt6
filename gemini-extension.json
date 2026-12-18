@@ -1,6 +1,6 @@
 {
-  "name": "superpowers",
-  "description": "Core skills library: TDD, debugging, collaboration patterns, and proven techniques",
-  "version": "7.1.0",
+  "name": "superpowers-gpt6",
+  "description": "BetterGood workflows based on Superpowers 7.1.0. Select a skill to use planning, TDD, debugging and review in this chat until you stop.",
+  "version": "7.1.0-gpt6.1",
   "contextFileName": "GEMINI.md"
 }

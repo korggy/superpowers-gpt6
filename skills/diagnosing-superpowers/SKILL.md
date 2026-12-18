@@ -1,20 +1,22 @@
 ---
 name: diagnosing-superpowers
-description: Use when a superpowers session went wrong and your human partner wants to know why — repeated work, ignored plans, stumbles, poor results, a skill that didn't fire, "it took too long", "why is it so expensive", "what is it doing" — or wants to build a bug report for the superpowers maintainers, for the current session or a past one identified by id or path, on any harness.
+description: Use when selected or when Superpowers is active and investigating an earlier Superpowers session or preparing a bug report.
 ---
 
 # Diagnosing Superpowers
 
+**[Chat routing](../using-superpowers/SKILL.md)** — Start off. Only when your
+human partner selects a **Superpowers skill** via the picker, a recognized
+`$skill` mention or a direct request to use it by name, apply relevant
+workflows in this chat until stopped.
+Honor scope and exceptions. Ignore quotes and skill questions for activation.
+When off, work normally without announcements or offers. Otherwise read the guide once.
+
 ## Overview
 
-Pin down with your human partner what went wrong in a session, read the
-transcripts on disk, and report what happened with evidence. You report;
-you do not diagnose superpowers. Whoever triages the bundle or the issue
-decides whether superpowers changes.
-
-**Core principle:** Every finding cites `path:line`. No citation, no
-finding. Every number comes from the transcript or from a command you ran,
-never from memory.
+Report transcript evidence. Leave diagnosis and changes to triage.
+Cite `path:line` for each finding. Source numbers only from transcripts
+or commands you ran.
 
 ## Workflow
 
@@ -72,8 +74,7 @@ Create a todo per step. Steps 5–7 run only on their stated condition.
 
 ## Quick reference
 
-All seven analysts always run. This table says which region to read
-yourself in step 3 and which findings to lead with in the verdict.
+Run all seven analysts. Prioritize step 3 reading and verdict findings below.
 
 | Complaint | Read first, lead with |
 |---|---|

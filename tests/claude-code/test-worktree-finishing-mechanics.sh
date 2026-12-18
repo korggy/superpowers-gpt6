@@ -10,6 +10,7 @@ SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 REPO_ROOT="$(cd "$SCRIPT_DIR/../.." && pwd)"
 USING_SKILL="$REPO_ROOT/skills/using-git-worktrees/SKILL.md"
 FINISHING_SKILL="$REPO_ROOT/skills/finishing-a-development-branch/SKILL.md"
+SNAPSHOT="$REPO_ROOT/skills/subagent-driven-development/references/review-snapshot.md"
 
 FAILURES=0
 TEST_ROOT="$(mktemp -d)"
@@ -72,7 +73,7 @@ run_case() {
 # above, with a trailing slash so directory-only patterns such as `.worktrees/`
 # match before the directory exists on disk. Paths outside the repository exit
 # 128 (not 1), which is why Safety Verification skips external paths and keys
-# .gitignore edits on exit 1.
+# any authorized .gitignore edits on exit 1.
 ignore_check_uses_selected_dir() {
     local check repo outside out rc
     check="$(skill_fence "$USING_SKILL" '#### Safety Verification (project-local directories only)')"
@@ -84,7 +85,8 @@ ignore_check_uses_selected_dir() {
     repo="$CASE_DIR/only-other-dir-ignored"
     git init -q -b main "$repo"
     # A global excludes file may list .worktrees/; this repository must not.
-    git -C "$repo" config core.excludesFile /dev/null
+    : >"$repo/.git/empty-excludes"
+    git -C "$repo" config core.excludesFile "$repo/.git/empty-excludes"
     mkdir "$repo/.worktrees" "$repo/worktrees"
     printf 'worktrees/\n' >"$repo/.gitignore"
     rc=0
@@ -97,7 +99,8 @@ ignore_check_uses_selected_dir() {
 
     repo="$CASE_DIR/selected-dir-not-created"
     git init -q -b main "$repo"
-    git -C "$repo" config core.excludesFile /dev/null
+    : >"$repo/.git/empty-excludes"
+    git -C "$repo" config core.excludesFile "$repo/.git/empty-excludes"
     printf '.worktrees/\n' >"$repo/.gitignore"
     rc=0
     out="$(cd "$repo" && bash -c "${check//"<project-local-worktree-dir>"/.worktrees}" 2>&1)" || rc=$?
@@ -172,6 +175,14 @@ base_check_states() {
     git -C "$user" worktree add -q -b behind "$CASE_DIR/wt-behind" "$a"
     git -C "$user" worktree add -q -b ahead "$CASE_DIR/wt-ahead" "$c"
     git -C "$user" worktree add -q -b diverged "$CASE_DIR/wt-diverged" "$c"
+    git -C "$user" worktree add -q --detach "$CASE_DIR/wt-detached" "$a"
+    step0_out="$(cd "$CASE_DIR/wt-detached" && bash -c "$step0")"
+    if has_line "$step0_out" "BRANCH=" && has_line "$step0_out" "START_HEAD=$a" &&
+        [[ "$(printf '%s\n' "$step0_out" | sed -n 's/^GIT_DIR=//p')" != "$(printf '%s\n' "$step0_out" | sed -n 's/^GIT_COMMON=//p')" ]]; then
+        pass "Step 0 identifies a linked detached checkout at the intended base"
+    else
+        fail "Step 0 identifies a linked detached checkout at the intended base"
+    fi
 
     rc=0
     out="$(run_base_check "$check" "$CASE_DIR/wt-at" "$start_a" 2>&1)" || rc=$?
@@ -214,10 +225,11 @@ base_check_states() {
 # and every other command unfound in the agent's shell. Run the creation
 # snippet under zsh, then git in the same shell.
 creation_snippet_keeps_path_under_zsh() {
-    local create repo out rc
+    local create repo out rc runner start
+    runner=zsh
     if ! command -v zsh >/dev/null 2>&1; then
-        echo "  [SKIP] zsh is not installed"
-        return
+        echo "  [SKIP] zsh is not installed; checking creation with Bash"
+        runner=bash
     fi
     create="$(skill_fence "$USING_SKILL" '#### Create the Worktree')"
     if [[ -z "$create" ]]; then
@@ -228,11 +240,14 @@ creation_snippet_keeps_path_under_zsh() {
     repo="$CASE_DIR/repo"
     git init -q -b main "$repo"
     fixture_commit "$repo" initial
+    start="$(git -C "$repo" rev-parse HEAD)"
+    fixture_commit "$repo" advanced
     rc=0
-    out="$(cd "$repo" && LOCATION=.worktrees BRANCH_NAME=feature \
-        zsh -f -c "$create"$'\n''git --version' 2>&1)" || rc=$?
-    if [[ "$rc" -eq 0 && "$out" == *"git version"* && -d "$repo/.worktrees/feature" ]]; then
-        pass "the snippet creates the worktree, and git still runs after it"
+    out="$(cd "$repo" && LOCATION=.worktrees BRANCH_NAME=feature START_HEAD="$start" \
+        "$runner" -f -c "$create"$'\n''git --version' 2>&1)" || rc=$?
+    if [[ "$rc" -eq 0 && "$out" == *"git version"* && -d "$repo/.worktrees/feature" &&
+        "$(git -C "$repo/.worktrees/feature" rev-parse HEAD)" == "$start" ]]; then
+        pass "the snippet creates the worktree at the requested commit and git still runs in $runner"
     else
         fail "the snippet creates the worktree, and git still runs after it (exit $rc)"
         echo "    got: $out"
@@ -303,6 +318,7 @@ poetry_install_only_for_poetry_projects() {
 # workspace and brainstorm directories.
 UNTRACKED_CHECK='If `GIT_DIR != GIT_COMMON`, list files that exist only in this worktree:'
 SUPERPOWERS_CHECK="Superpowers' own plan workspaces and persisted brainstorm sessions ignore"
+IGNORED_CHECK="Check other ignored files"
 # The section whose first bash fence is the plain `git worktree remove` block.
 CLEANUP_HEADING='## Step 6: Cleanup Workspace'
 
@@ -313,7 +329,9 @@ finishing_fixture() {
     local ignores="$2"
     git init -q -b main "$repo"
     # A global excludes file must not change what this repository ignores.
-    git -C "$repo" config core.excludesFile /dev/null
+    git -C "$repo" config core.autocrlf false
+    : >"$repo/.git/empty-excludes"
+    git -C "$repo" config core.excludesFile "$repo/.git/empty-excludes"
     printf '%s' "$ignores" >"$repo/.gitignore"
     git -C "$repo" add .gitignore
     fixture_commit "$repo" initial
@@ -426,10 +444,33 @@ step2_checks_untracked_and_superpowers_dirs() {
     fi
 }
 
+# Needed ignored work can be outside .superpowers/. Exercise the third
+# preflight check even when the first two checks are silent.
+ignored_export_survives_preflight() {
+    local check repo wt out
+    check="$(skill_fence "$FINISHING_SKILL" "$IGNORED_CHECK")"
+    if [[ -z "$check" ]]; then
+        fail "no bash fence after $IGNORED_CHECK"
+        return
+    fi
+    repo="$CASE_DIR/repo"
+    finishing_fixture "$repo" $'.worktrees/\nexports/\n'
+    wt="$repo/.worktrees/feat"
+    mkdir "$wt/exports"
+    printf 'save me\n' >"$wt/exports/needed.csv"
+    out="$(cd "$wt" && bash -c "$check")"
+    if has_line "$out" "exports/needed.csv" && [[ "$(cat "$wt/exports/needed.csv")" == "save me" ]] &&
+        git -C "$repo" show-ref --verify --quiet refs/heads/feat; then
+        pass "the ignored export is listed intact before removal and the task branch survives"
+    else
+        fail "ignored export omitted or changed during preflight"
+    fi
+}
+
 # #2207: once untracked files are committed, a surviving self-ignored
 # .superpowers/sdd/plan-a workspace is invisible to `git status --porcelain
 # -uall`, and plain `git worktree remove` deletes it with exit 0 — which is why
-# Step 6 runs removal only when both Step 2 checks print nothing.
+# Step 6 requires reviewing all Step 2 checks before removal.
 removal_deletes_superpowers_without_gate() {
     local untracked superpowers remove repo wt out_u out_sp out rc
     untracked="$(skill_fence "$FINISHING_SKILL" "$UNTRACKED_CHECK")"
@@ -494,6 +535,107 @@ removal_refuses_untracked() {
     fi
 }
 
+# Re-review must see the new file and the exact fix even when the two
+# snapshots have the same HEAD. Capturing a candidate must leave the
+# index intact and exclude unrelated files.
+same_head_review() {
+    local inspect compare repo before after base staged first fix rc
+    if [[ ! -f "$SNAPSHOT" ]]; then
+        fail "missing snapshot reference"
+        return
+    fi
+    inspect="$(skill_fence "$SNAPSHOT" 'For example, in Bash')"
+    compare="$(skill_fence "$SNAPSHOT" 'Compare the saved')"
+    if [[ -z "$inspect" || -z "$compare" ]]; then
+        fail "missing review or re-review fence"
+        return
+    fi
+    repo="$CASE_DIR/repo"
+    before="$CASE_DIR/before"
+    after="$CASE_DIR/after"
+    mkdir "$before" "$after"
+    git init -q -b main "$repo"
+    git -C "$repo" config core.autocrlf false
+    : >"$repo/.git/empty-excludes"
+    git -C "$repo" config core.excludesFile "$repo/.git/empty-excludes"
+    printf 'original\n' >"$repo/tracked.txt"
+    git -C "$repo" add tracked.txt
+    fixture_commit "$repo" initial
+    base="$(git -C "$repo" rev-parse HEAD)"
+    printf 'staged\n' >"$repo/tracked.txt"
+    git -C "$repo" add tracked.txt
+    staged="$(git -C "$repo" write-tree)"
+    printf 'candidate\n' >"$repo/tracked.txt"
+    printf 'intended\n' >"$repo/new file.txt"
+    printf 'unrelated\n' >"$repo/other.txt"
+    first="$(cd "$repo" && BASE="$base" bash -e -c "$inspect" _ tracked.txt 'new file.txt')"
+    cp "$repo/tracked.txt" "$repo/new file.txt" "$before/"
+    printf 'revised\n' >"$repo/tracked.txt"
+    printf 'corrected\n' >"$repo/new file.txt"
+    cp "$repo/tracked.txt" "$repo/new file.txt" "$after/"
+    rc=0
+    fix="$(cd "$repo" && BEFORE="$before" AFTER="$after" bash -c "$compare")" || rc=$?
+    if [[ "$first" == *"+candidate"* && "$first" == *"+staged"* && "$first" == *"-staged"* &&
+        "$first" == *"new file.txt"* && "$first" != *"other.txt"* && "$rc" -eq 1 &&
+        "$fix" == *"-candidate"* && "$fix" == *"+revised"* && "$fix" == *"-intended"* &&
+        "$fix" == *"+corrected"* && "$fix" != *"other.txt"* &&
+        "$(git -C "$repo" write-tree)" == "$staged" &&
+        "$(git -C "$repo" rev-parse HEAD)" == "$base" ]]; then
+        pass "same HEAD preserves both tracked layers and compares both files without staging"
+    else
+        fail "incomplete candidate or same-HEAD comparison, or review changed Git state"
+        printf '%s\n' "$first" "$fix"
+    fi
+}
+
+integration_safety() {
+    local checkout merge tip_check repo wt tip base action snippet out rc
+    checkout="$(skill_fence "$FINISHING_SKILL" 'If switching to the verified base')"
+    merge="$(skill_fence "$FINISHING_SKILL" 'After checking the receiving checkout again')"
+    tip_check="$(skill_fence "$FINISHING_SKILL" 'In Bash, pass the exact approved paths')"
+    if [[ -z "$checkout" || -z "$merge" || -z "$tip_check" ]]; then
+        fail "missing protected checkout, merge or feature-tip check"
+        return
+    fi
+    repo="$CASE_DIR/receiver"
+    finishing_fixture "$repo" $'.worktrees/\nexport.csv\n'
+    wt="$repo/.worktrees/feat"
+    base="$(git -C "$repo" rev-parse HEAD)"
+    printf 'feature\n' >"$wt/export.csv"
+    git -C "$wt" add -f export.csv
+    fixture_commit "$wt" feature
+    tip="$(git -C "$wt" rev-parse HEAD)"
+    git -C "$repo" branch incoming "$tip"
+    printf 'preserve\n' >"$repo/export.csv"
+    for action in checkout merge; do
+        snippet="$checkout"
+        if [[ "$action" == merge ]]; then snippet="$merge"; fi
+        rc=0
+        out="$(cd "$repo" && BASE_BRANCH=incoming FEATURE_TIP="$tip" bash -c "$snippet" 2>&1)" || rc=$?
+        if [[ "$rc" -ne 0 && "$out" == *'export.csv'* &&
+            "$(cat "$repo/export.csv")" == preserve && "$(git -C "$repo" rev-parse HEAD)" == "$base" ]]; then
+            pass "$action refuses to overwrite an ignored export in a clean receiving checkout"
+        else
+            fail "$action did not protect the receiver (exit $rc, $out)"
+        fi
+    done
+    for action in committed staged unstaged new; do
+        case "$action" in
+            staged) printf 'reviewed\n' >"$wt/export.csv"; git -C "$wt" add export.csv ;;
+            unstaged) git -C "$wt" restore --staged export.csv ;;
+            new) printf 'feature\n' >"$wt/export.csv"; printf 'addition\n' >"$wt/new.txt" ;;
+        esac
+        rc=0
+        out="$(cd "$wt" && FEATURE_TIP="$tip" bash -c "$tip_check" _ export.csv new.txt)" || rc=$?
+        if [[ "$action" == committed && "$rc" -eq 0 && -z "$out" ]] ||
+           [[ "$action" != committed && ( "$rc" -eq 1 || "$out" == 'new.txt' ) ]]; then
+            pass "feature tip check distinguishes $action work"
+        else
+            fail "unexpected feature tip result for $action (exit $rc, $out)"
+        fi
+    done
+}
+
 echo "=== Test: worktree and finishing mechanics ==="
 
 run_case ignore_check_uses_selected_dir
@@ -501,8 +643,11 @@ run_case base_check_states
 run_case creation_snippet_keeps_path_under_zsh
 run_case poetry_install_only_for_poetry_projects
 run_case step2_checks_untracked_and_superpowers_dirs
+run_case ignored_export_survives_preflight
 run_case removal_deletes_superpowers_without_gate
 run_case removal_refuses_untracked
+run_case same_head_review
+run_case integration_safety
 
 echo ""
 if [[ "$FAILURES" -gt 0 ]]; then

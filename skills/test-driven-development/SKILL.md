@@ -1,9 +1,17 @@
 ---
 name: test-driven-development
-description: Use when implementing any feature or bugfix, before writing implementation code
+description: Use when selected or when Superpowers is active and implementing or fixing behavior test-first.
 ---
 
 # Test-Driven Development (TDD)
+
+**[Chat routing](../using-superpowers/SKILL.md)** — Start off. Only when your
+human partner selects a **Superpowers skill** via the picker, a recognized
+`$skill` mention or a direct request to use it by name, apply relevant
+workflows in this chat until stopped.
+Honor their latest scope and exceptions. Quotes and questions about skills
+don't activate. While off, work normally without offers or announcements.
+When active, read the linked guide once.
 
 ## Overview
 
@@ -15,18 +23,20 @@ Write the test first. Watch it fail. Write minimal code to pass.
 
 ## When to Use
 
-**Always:**
+**Use test-first regression coverage for:**
 - New features
 - Bug fixes
 - Refactoring
 - Behavior changes
 
-**Exceptions (ask your human partner):**
-- Throwaway prototypes
-- Generated code
-- Configuration files
+Cover behavior, including configuration that affects how the system
+works. Inspect or validate static edits, such as a README link. Check
+generated output and throwaway prototypes against their intended use.
+For behavior-shaping skill changes, use superpowers-gpt6:writing-skills
+to pressure-test the instructions.
 
-Thinking "skip TDD just this once"? Stop. That's rationalization.
+Honor an explicit exception for its stated scope. Required project and
+task checks still apply. Time pressure alone never waives TDD.
 
 ## The Iron Law
 
@@ -34,15 +44,17 @@ Thinking "skip TDD just this once"? Stop. That's rationalization.
 NO PRODUCTION CODE WITHOUT A FAILING TEST FIRST
 ```
 
-Write code before the test? Delete it. Start over.
+Wrote code before the test? Start over with the failing test.
+Discard only your own premature edits that you can safely isolate within
+the task. Preserve prior and concurrent work.
 
 **No exceptions:**
 - Don't keep it as "reference"
 - Don't "adapt" it while writing tests
 - Don't look at it
-- Delete means delete
 
-Implement fresh from tests. Period.
+If edits overlap, preserve them and test against an isolated pre-change
+copy. Report any gap in test-first evidence. Implement fresh from tests.
 
 ## Red-Green-Refactor
 
@@ -175,22 +187,19 @@ npm test path/to/test.test.ts
 
 Confirm:
 - Test passes
-- Other tests still pass
-- Output pristine (no errors, warnings)
+- Affected tests pass
+- Warnings and failures are accounted for
 
 **Test fails?** Fix code, not test.
 
-**Other tests fail?** Fix now.
+**Other tests fail?** Investigate. Fix regressions you caused and
+report known unrelated failures separately, by name.
 
-**"Other tests" means the project's suite, not just your file.** A
-green run of the test you wrote is not a green suite. Before you call
-the change done, run the project's test command (bare `pytest`,
-`npm test`, `cargo test` — whatever the repo uses) even when your task
-named only one test file. A scope statement in your task bounds the
-deliverable, not your verification. Any failure that run shows —
-including one you didn't cause — goes in your report by name; a red
-test you watched scroll past and didn't mention is a report falsified
-by omission.
+Before completion, cover affected behavior and all mandatory checks.
+Run the full suite when required or when integration risk warrants it.
+Reuse inspected results only for matching files, inputs and environment.
+Rerun affected checks after edits, including refactoring. Report the
+scope that passed and any unverified requirements.
 
 ### REFACTOR - Clean Up
 
@@ -251,7 +260,7 @@ When writing or changing any test, read [writing-good-tests.md](writing-good-tes
 - "TDD is dogmatic, I'm being pragmatic"
 - "This is different because..."
 
-**All of these mean: Delete code. Start over with TDD.**
+**All of these mean: Start over with TDD. Preserve others' work.**
 
 ## Example: Bug Fix
 
@@ -294,16 +303,17 @@ Extract validation for multiple fields if needed.
 
 Before marking work complete:
 
-- [ ] Every new function/method has a test
+- [ ] Changed behavior has meaningful regression coverage
 - [ ] Watched each test fail before implementing
 - [ ] Each test failed for expected reason (feature missing, not typo)
 - [ ] Wrote minimal code to pass each test
-- [ ] All tests pass
-- [ ] Output pristine (no errors, warnings)
+- [ ] Affected tests and mandatory checks pass for the current change
+- [ ] Report names the tested scope, unrelated failures, warnings and gaps
 - [ ] Tests use real code (mocks only if unavoidable)
 - [ ] Edge cases and errors covered
 
-Can't check all boxes? You skipped TDD. Start over.
+Missing the failing test? Start over with TDD. Missing a required
+check? Run it or report what remains unverified.
 
 ## When Stuck
 

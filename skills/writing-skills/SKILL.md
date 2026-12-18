@@ -1,9 +1,17 @@
 ---
 name: writing-skills
-description: Use when creating new skills, editing existing skills, or verifying skills work before deployment
+description: Use when selected or when Superpowers is active and authoring, editing or testing skills.
 ---
 
 # Writing Skills
+
+**[Chat routing](../using-superpowers/SKILL.md)** — Start off. Only when your
+human partner selects a **Superpowers skill** via the picker, a recognized
+`$skill` mention or a direct request to use it by name, apply relevant
+workflows in this chat until stopped.
+Honor their latest scope and exceptions. Quotes and questions about skills
+don't activate. While off, work normally without offers or announcements.
+When active, read the linked guide once.
 
 ## Overview
 
@@ -11,11 +19,13 @@ description: Use when creating new skills, editing existing skills, or verifying
 
 **Personal skills live in your runtime's skills directory** (`~/.claude/skills/` on Claude Code) — see [gemini-tools.md](../using-superpowers/references/gemini-tools.md) for the path on Gemini CLI. Codex, Copilot CLI, and Gemini CLI all also recognize `~/.agents/skills/` as a cross-runtime alias.
 
-You write test cases (pressure scenarios with subagents), watch them fail (baseline behavior), write the skill (documentation), watch tests pass (agents comply), and refactor (close loopholes).
+Write test cases, observe baseline behavior, write the skill, rerun the
+same cases and refactor. Use fresh sessions in an authorized evaluation
+harness or authorized subagents for pressure scenarios.
 
 **Core principle:** If you didn't watch an agent fail without the skill, you don't know if the skill teaches the right thing.
 
-**REQUIRED BACKGROUND:** You MUST understand superpowers:test-driven-development before using this skill. That skill defines the fundamental RED-GREEN-REFACTOR cycle. This skill adapts TDD to documentation.
+**REQUIRED BACKGROUND:** You MUST understand superpowers-gpt6:test-driven-development before using this skill. That skill defines the fundamental RED-GREEN-REFACTOR cycle. This skill adapts TDD to documentation.
 
 **Official guidance:** For Anthropic's official skill authoring best practices, see references/anthropic-best-practices.md. This document provides additional patterns and guidelines that complement the TDD-focused approach in this skill.
 
@@ -31,7 +41,7 @@ A **skill** is a reference guide for proven techniques, patterns, or tools. Skil
 
 | TDD Concept | Skill Creation |
 |-------------|----------------|
-| **Test case** | Pressure scenario with subagent |
+| **Test case** | Pressure scenario in a fresh session |
 | **Production code** | Skill document (SKILL.md) |
 | **Test fails (RED)** | Agent violates rule without skill (baseline) |
 | **Test passes (GREEN)** | Agent complies with skill present |
@@ -160,26 +170,18 @@ When: Reference material too large for inline
 
 Invoke bundled scripts through their interpreter in the prose (`bash scripts/tool.sh`, `node scripts/tool.js`), never by bare path: some harness plugin packagers strip executable bits, and a bare `scripts/tool.sh` fails there with `Permission denied`.
 
-## The Iron Law (Same as TDD)
+## Evidence for skill changes
 
-```
-NO SKILL WITHOUT A FAILING TEST FIRST
-```
+Before changing behavior, freeze the cases, rubric and existing skill.
+Run a no-guidance control and, for edits, the unchanged skill as a
+baseline. Test the candidate under matching conditions. Record the actual
+model, settings, tools and results. Keep raw evidence private and scrub
+reports. An unavailable required evaluation remains unverified.
 
-This applies to NEW skills AND EDITS to existing skills.
-
-Write skill before testing? Delete it. Start over.
-Edit skill without testing? Same violation.
-
-**No exceptions:**
-- Not for "simple additions"
-- Not for "just adding a section"
-- Not for "documentation updates"
-- Don't keep untested changes as "reference"
-- Don't "adapt" while running tests
-- Delete means delete
-
-**REQUIRED BACKGROUND:** The superpowers:test-driven-development skill explains why this matters. Same principles apply to documentation.
+Report ties and regressions. When the baseline passes, that case shows
+no improvement. A requested policy change can still address a conflicting
+instruction. State that reason without inventing a failure. For purely
+static formatting, inspect the artifact and run the required checks.
 
 ## Testing All Skill Types
 
@@ -275,7 +277,8 @@ Follow the TDD cycle:
 
 ### RED: Write Failing Test (Baseline)
 
-Run pressure scenario with subagent WITHOUT the skill. Document exact behavior:
+Run the pressure scenario WITHOUT the skill and, for edits, with the
+unchanged skill. Document exact behavior:
 - What choices did they make?
 - What rationalizations did they use (verbatim)?
 - Which pressures triggered violations?
@@ -296,8 +299,8 @@ Agent found new rationalization? Add explicit counter. Re-test until bulletproof
 
 Full pressure-scenario runs are the final gate, but they are slow and expensive per iteration. Verify the wording itself first with micro-tests:
 
-1. **One fresh-context sample per call** — a raw API call, or a single-shot subagent if you don't have API access. System prompt = the realistic context the guidance will live in (the full skill or prompt template, not the guidance in isolation); user message = a task that tempts the failure.
-2. **Always include a no-guidance control.** If the control doesn't exhibit the failure, there is nothing to fix — stop, don't author the guidance.
+1. **One fresh-context sample per call** — use the full skill or prompt template in its realistic context and a task that tempts the failure.
+2. **Always include a no-guidance control.** If it passes, record that result. Limit any claim of improvement to observed differences.
 3. **5+ reps per variant.** Single samples lie.
 4. **Manually read every flagged match.** Score programmatically if you like, but template echoes and quoted counter-examples masquerade as hits; automated counts alone overstate both failure and success.
 5. **Variance is a metric.** When guidance lands, reps converge on the same shape. Five different interpretations across five reps means the wording isn't binding — tighten the form before adding words.
@@ -331,16 +334,16 @@ step2 [label="read file"];
 helper1, helper2, step3, pattern4
 **Why bad:** Labels should have semantic meaning
 
-## STOP: Before Moving to Next Skill
+## Before Claiming Validation
 
-**After writing ANY skill, you MUST STOP and complete the deployment process.**
+**Complete the applicable checks for each changed skill.**
 
 **Do NOT:**
-- Create multiple skills in batch without testing each
-- Move to next skill before current one is verified
+- Claim grouped changes passed without exercising each affected behavior
+- Treat a decision-only evaluation as proof of installed tool behavior
 - Skip testing because "batching is more efficient"
 
-**The deployment checklist below is MANDATORY for EACH skill.**
+**Use the checklist below for each skill. Mark inapplicable items explicitly.**
 
 Deploying untested skills = deploying untested code. It's a violation of quality standards.
 
@@ -350,7 +353,7 @@ Deploying untested skills = deploying untested code. It's a violation of quality
 
 **RED Phase - Write Failing Test:**
 - [ ] Create pressure scenarios (3+ combined pressures for discipline skills)
-- [ ] Run scenarios WITHOUT skill - document baseline behavior verbatim
+- [ ] Run scenarios WITHOUT the skill and with the unchanged skill for edits. Record observed behavior verbatim.
 - [ ] Identify patterns in rationalizations/failures
 
 **GREEN Phase - Write Minimal Skill:**
@@ -382,8 +385,8 @@ Deploying untested skills = deploying untested code. It's a violation of quality
 - [ ] Supporting files only for tools or heavy reference
 
 **Deployment:**
-- [ ] Commit skill to git and push to your fork (if configured)
-- [ ] Consider contributing back via PR (if broadly useful)
+- [ ] Stage, commit, push, install or publish only as authorized for each action
+- [ ] Keep fork-specific changes in the fork and follow contributor rules for any separately requested PR
 
 ## Discovery Workflow
 

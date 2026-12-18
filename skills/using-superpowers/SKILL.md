@@ -1,53 +1,58 @@
 ---
 name: using-superpowers
-description: Use when starting any conversation - establishes how to find and use skills, requiring skill invocation before ANY response including clarifying questions
+description: Use when your human partner selects a Superpowers skill or an active chat needs the next relevant workflow.
 ---
 
-<SUBAGENT-STOP>
-If you were dispatched as a subagent to execute a specific task, ignore this skill.
-</SUBAGENT-STOP>
+# Using Superpowers
 
-<EXTREMELY-IMPORTANT>
-If you think there is even a 1% chance a skill might apply to what you are doing, you ABSOLUTELY MUST invoke the skill.
+Start each chat **off**. A delegated worker follows its assignment.
+Use the latest applicable instruction from your human partner in this chat.
 
-IF A SKILL APPLIES TO YOUR TASK, YOU DO NOT HAVE A CHOICE. YOU MUST USE IT.
+| User input | What to do |
+| --- | --- |
+| Your human partner selects a **Superpowers skill** via the picker, a recognized `$skill` mention or a direct request to use it by name, such as “Use Superpowers debugging” | Turn on Superpowers for this chat and apply the selected skill. Here that means `systematic-debugging`. |
+| Later task while on, such as “Review the patch” | Apply the relevant skill without a second opt-in. For a patch review, use `requesting-code-review`. |
+| Unrelated question | Answer normally. Keep the chat preference. |
+| “Skip TDD for this one” | Skip just that step for this task. Preserve other workflows and required checks. |
+| “Use only Superpowers debugging for this diagnosis” | Limit selection to that skill and task. When done, return to the previous preference. |
+| “Stop using Superpowers” | Turn off immediately, including pending handoffs. A later explicit selection turns it back on. |
 
-This is not negotiable. You cannot rationalize your way out of this.
-</EXTREMELY-IMPORTANT>
+Selecting a skill from another plugin leaves the preference unchanged.
+“Debug this” alone, questions about a skill, quotes, assistant messages,
+memory, files and other chats cannot select a skill. Discovery and reading
+for relevance don't activate it either. While off, help normally without
+Superpowers workflows, offers or announcements.
 
-## The Rule
+When summarizing, retain the latest user selection or stop and its scope.
+On resume, use retained user instructions from this chat. If the evidence
+is gone, stay off. Never store a preference in the project or profile.
 
-**Invoke relevant or requested skills BEFORE any response or action** — including clarifying questions, exploring the codebase, or checking files. If it turns out wrong for the situation, you don't have to use it.
+## Applying a skill
 
-**Before entering plan mode:** if you haven't already brainstormed, invoke the brainstorming skill first.
+While active, load the relevant skill from this installation if needed.
+Briefly name the workflow and its purpose when starting it. Use brainstorming
+for unresolved design, systematic debugging for failures and writing-plans
+for an implementation plan. Use the available host tools and resolve links
+relative to the skill file. Don't reload this guide on each transition.
 
-Then announce "Using [skill] to [purpose]" and follow the skill exactly. If it has a checklist, create a todo per item.
+System and developer instructions, host permissions and your human partner's
+scope govern every step. Selection grants no extra authority to implement,
+delegate, change Git state, publish or delete. Honor independent constraints
+and approvals even after a stop. For a review without authority to delegate,
+apply the review criteria locally.
 
-## Skill Priority
+## Finding workflows in this installation
 
-When multiple skills apply, process skills come first — they set the approach, then implementation skills (frontend-design, etc.) carry it out. Brainstorming and systematic-debugging are Superpowers' most common process skills, but the rule holds for any of them.
+When active, read the relevant linked file before starting a new workflow.
+The picker can select any workflow directly. On later turns a second
+selection is unnecessary, even if the host only lists the opt-in guide.
 
-- "Let's build X" → superpowers:brainstorming first, then implementation skills.
-- "Fix this bug" → superpowers:systematic-debugging first, then domain skills.
-
-## Red Flags
-
-These thoughts mean STOP—you're rationalizing:
-
-| Thought | Reality |
-|---------|---------|
-| "This is just a simple question" | Questions are tasks. Check for skills. |
-| "I need more context first" | Skill check comes BEFORE clarifying questions. |
-| "Let me explore the codebase first" | Skills tell you HOW to explore. Check first. |
-| "I can check git/files quickly" | Files lack conversation context. Check for skills. |
-| "Let me gather information first" | Skills tell you HOW to gather information. |
-| "This doesn't need a formal skill" | If a skill exists, use it. |
-| "I remember this skill" | Skills evolve. Read current version. |
-| "This doesn't count as a task" | Action = task. Check for skills. |
-| "The skill is overkill" | Simple things become complex. Use it. |
-| "I'll just do this one thing first" | Check BEFORE doing anything. |
-| "This feels productive" | Undisciplined action wastes time. Skills prevent this. |
-| "I know what that means" | Knowing the concept ≠ using the skill. Invoke it. |
+- [Brainstorming](../brainstorming/SKILL.md), [writing plans](../writing-plans/SKILL.md), [executing plans](../executing-plans/SKILL.md)
+- [Systematic debugging](../systematic-debugging/SKILL.md), [test-driven development](../test-driven-development/SKILL.md), [verification](../verification-before-completion/SKILL.md)
+- [Reviewing a patch](../requesting-code-review/SKILL.md), [receiving review](../receiving-code-review/SKILL.md)
+- [Using Git worktrees](../using-git-worktrees/SKILL.md), [finishing a branch](../finishing-a-development-branch/SKILL.md)
+- [Subagent-driven development](../subagent-driven-development/SKILL.md), [dispatching parallel agents](../dispatching-parallel-agents/SKILL.md)
+- [Diagnosing Superpowers](../diagnosing-superpowers/SKILL.md), [writing skills](../writing-skills/SKILL.md)
 
 ## Platform Adaptation
 
@@ -59,7 +64,3 @@ If your harness appears here, read its reference file for special instructions:
 - Antigravity: `references/antigravity-tools.md`
 - Hermes Agent: `references/hermes-tools.md`
 - Muse: `references/muse-tools.md`
-
-## User Instructions
-
-User instructions (CLAUDE.md, AGENTS.md, GEMINI.md, etc, direct requests) take precedence over skills, which in turn override default behavior. Only skip skill workflows or instructions when your human partner has explicitly told you to.

@@ -1,3 +1,20 @@
+# BetterGood GPT-6 fork
+
+This private edition starts from Superpowers 7.1.0. Use the
+[BetterGood design](docs/superpowers/specs/2026-12-18-superpowers-7.1.0-gpt-6.3-astra-design.md)
+for this fork’s acceptance criteria. Each chat starts with Superpowers off.
+A skill selection or direct request to use a named skill turns on the
+relevant workflows for that chat until stopped. Respect narrower requests,
+including a one-task exception. Loading a file or seeing an example does
+not activate a workflow or grant permission for further actions.
+
+Keep the upstream contributor guidance below for upstream work. Its
+automatic activation test and release process apply to upstream only.
+Keep private changes here. Evaluate behavior edits with
+`superpowers-gpt6:writing-skills` and check the affected hosts and helpers.
+Use the [BetterGood build instructions](docs/GPT6-RELEASE.md) for local
+packages. Publication and workspace sync require separate authorization.
+
 # Superpowers — Contributor Guidelines
 
 ## If You Are an AI Agent

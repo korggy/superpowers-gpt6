@@ -1,6 +1,6 @@
 # The Fix Loop
 
-Part of superpowers:subagent-driven-development. The task review reported
+Part of superpowers-gpt6:subagent-driven-development. The task review reported
 spec ❌, a Critical or Important finding, or a ⚠️ item you confirmed as a real
 gap.
 
@@ -17,44 +17,46 @@ Before the loop starts, two routes leave it immediately:
   ledger the ruling before you act on it. Do not dismiss the finding because
   the plan mandates it, and do not dispatch a fix that contradicts the plan
   without a recorded ruling.
-Everything else enters the loop. A fix round is one fix dispatch plus one
-scoped re-review. Five rounds maximum per task:
 
-**Rounds 1-3 — resume the original implementer.** Send it the open findings
-verbatim. Its context is intact: it knows the task, the code, and its own
-choices. If your harness cannot send another message to a live subagent,
-dispatch a fresh implementer carrying the brief path, the report-file path,
-and the findings — the report file is the persistent memory either way.
+For authorized fixes, use at most five rounds per task. Preserve all
+required review gates and the task's approval boundaries.
 
-**Rounds 4-5 — dispatch a fresh implementer on a more capable model** (per
-SKILL.md's Model Selection), with the brief path, the report-file path, the open
-findings, and this framing: "A prior implementer attempted this task
-[N] times; you own it now. Read the report file for what was tried." A loop
-that survives three resumes usually means the implementer cannot see its
-own problem — fresh eyes and a capability bump in one move.
+**Before each round**, keep the reviewed snapshot unchanged. Follow
+[review-snapshot.md](review-snapshot.md). Save scoped tracked changes,
+staged and unstaged views, intended new-file contents and hashes before
+the implementer changes anything. Exclude unrelated work.
 
-**Every round, either way:** the implementer fixes, re-runs the tests
-covering the amended code, appends its fix report to the same report file,
-and returns the short contract. Before re-dispatching the reviewer, confirm
-the fix report contains the covering tests, the command run, and the
-output; dispatch the re-review once all three are present. Name the
-covering test files in the fix message — a one-line fix does not need the
-whole suite.
+**Rounds 1–3** — Resume the same implementer with the open findings
+verbatim, the brief, authorization limits and report path. In Codex use
+`followup_task` where supported. `send_message` cannot wake an idle agent.
+Only replace an unavailable implementer within delegated scope.
 
-**The re-review is scoped.** Run `bash scripts/review-package PLAN_FILE FIX_BASE HEAD`
-by its absolute path, from the working tree you're executing in, where FIX_BASE is the head the previous review saw, and dispatch
-[re-review-prompt.md](../re-review-prompt.md) with the findings list, the
-brief, the report file, and the printed diff path. The re-reviewer verdicts
-each finding ADDRESSED or NOT ADDRESSED and flags new breakage in the fix
-diff only. New Critical/Important breakage in the fix diff joins the open
-findings list. Out-of-scope observations go to the ledger as deferred
-minors — they never extend the loop.
+**Rounds 4–5** — If repeated failures warrant fresh context, give the
+replacement the same inputs plus what was tried. Inherit settings unless
+an override was requested and supported. Follow [Codex tool contracts](../../using-superpowers/references/codex-tools.md).
 
-**After each round,** append to the ledger:
-`Task <N>: fix round <R>/5 (<X> addressed, <Y> open — <finding one-liners>; commits <a7>..<b7>)`
+**Every round** — The implementer fixes and verifies the affected artifact
+with meaningful tests for behavior in TDD scope, static validation for
+static artifacts and behavior evaluations for skill instructions. Require
+applicable mandatory checks. Append method, covered state, commands or
+inspections, results and evidence paths to the report. Inspect that
+evidence against the revised candidate.
 
-Never fix findings yourself in the controller session — your context stays
-clean for coordination, and controller fixes skip review.
+**Scoped re-review** — Capture the revised snapshot. Directly compare it
+with the previous reviewed snapshot, including intended new files, even
+when both HEADs are identical. A new diff against BASE alone is insufficient.
+Use the commit helper only if both endpoints are clean commits and the
+range is nonempty and descendant. Never stage or commit for review.
+
+Dispatch [re-review-prompt.md](../re-review-prompt.md) with findings,
+brief, updated report, both snapshot identities and the actual fix diff.
+Require ADDRESSED or NOT ADDRESSED per finding. Add new Critical or
+Important breakage in the fix diff to open findings. Record out-of-scope
+observations as deferred minors. They never extend the loop.
+
+**After each round** append to the ledger
+`Task <N>: fix round <R>/5 (<X> addressed, <Y> open — <finding one-liners>, <before> → <after>, <evidence paths>)`.
+Use the revised snapshot as the next round's starting point.
 
 **The breaker.** When round 5's re-review still leaves findings open, stop
 dispatching. Adjudicate each open finding yourself — you hold the plan and

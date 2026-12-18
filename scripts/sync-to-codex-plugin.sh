@@ -143,6 +143,12 @@ append_git_ignored_file_excludes() {
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 UPSTREAM="$(cd "$SCRIPT_DIR/.." && pwd)"
+if [[ -f "$UPSTREAM/scripts/build-gpt6-package.ps1" ]] ||
+   grep -Eq '"name"[[:space:]]*:[[:space:]]*"superpowers-gpt6"' "$UPSTREAM/.codex-plugin/plugin.json"; then
+  echo 'Upstream sync is disabled for the BetterGood fork. Use the local package builder and docs/GPT6-RELEASE.md.' >&2
+  exit 2
+fi
+
 BASE="$DEFAULT_BASE"
 DRY_RUN=0
 YES=0

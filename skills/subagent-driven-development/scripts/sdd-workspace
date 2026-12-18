@@ -138,19 +138,36 @@ print_dir() {
   if command -v cygpath >/dev/null 2>&1; then cygpath -m "$PWD"; else pwd; fi
 }
 
+# PowerShell stores absolute paths as C:/... while Git Bash spells them /c/...
+# Compare either representation without changing existing ownership markers.
+owns_marker() {
+  local owner
+  [ -f "$1/plan-path" ] || return 1
+  owner=$(cat "$1/plan-path") || return 1
+  case "$OSTYPE" in
+    msys*|cygwin*)
+      owner=${owner%$'\r'}
+      if [[ "$owner" =~ ^([a-zA-Z]):/(.*)$ ]]; then
+        owner="/${BASH_REMATCH[1]}/${BASH_REMATCH[2]}"
+      fi
+      [ "${owner,,}" = "${plan_id,,}" ] ;;
+    *) [ "$owner" = "$plan_id" ] ;;
+  esac
+}
+
 find_claimed() {
   local cand="$base/$slug"
-  if [ -f "$cand/plan-path" ] && [ "$(cat "$cand/plan-path")" = "$plan_id" ]; then
+  if owns_marker "$cand"; then
     printf '%s\n' "$cand"; return 0
   fi
   cand="$base/$slug-$parent"
-  if [ -f "$cand/plan-path" ] && [ "$(cat "$cand/plan-path")" = "$plan_id" ]; then
+  if owns_marker "$cand"; then
     printf '%s\n' "$cand"; return 0
   fi
   local n=2
   while [ "$n" -le 100 ]; do
     cand="$base/$slug-$parent-$n"
-    if [ -f "$cand/plan-path" ] && [ "$(cat "$cand/plan-path")" = "$plan_id" ]; then
+    if owns_marker "$cand"; then
       printf '%s\n' "$cand"; return 0
     fi
     n=$((n + 1))
@@ -193,7 +210,7 @@ claim_candidate() {
   fi
   mkdir -p "$cand" 2>/dev/null || return 1
   if [ -f "$cand/plan-path" ]; then
-    [ "$(cat "$cand/plan-path")" = "$plan_id" ] && { dir=$cand; return 0; }
+    owns_marker "$cand" && { dir=$cand; return 0; }
     return 1
   fi
   tmp_marker="$cand/.plan-path.$$"
@@ -207,7 +224,7 @@ claim_candidate() {
   rm -f -- "$tmp_marker"
   tmp_marker=""
   if [ -f "$cand/plan-path" ]; then
-    [ "$(cat "$cand/plan-path")" = "$plan_id" ] && { dir=$cand; return 0; }
+    owns_marker "$cand" && { dir=$cand; return 0; }
     return 1
   fi
   # Fallback only if the filesystem forbids hardlinks (e.g. FAT32) and plan-path still does not exist:
@@ -215,7 +232,7 @@ claim_candidate() {
     dir=$cand
     return 0
   fi
-  [ -f "$cand/plan-path" ] && [ "$(cat "$cand/plan-path")" = "$plan_id" ] && { dir=$cand; return 0; }
+  owns_marker "$cand" && { dir=$cand; return 0; }
   return 1
 }
 

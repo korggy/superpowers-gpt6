@@ -1,17 +1,28 @@
 ---
 name: writing-plans
-description: Use when you have a spec or requirements for a multi-step task, before touching code
+description: Use when selected or when Superpowers is active and turning approved requirements into an implementation plan.
 ---
 
 # Writing Plans
 
+**[Chat routing](../using-superpowers/SKILL.md)** — Start off. Only when your
+human partner selects a **Superpowers skill** via the picker, a recognized
+`$skill` mention or a direct request to use it by name, apply relevant
+workflows in this chat until stopped.
+Honor their latest scope and exceptions. Quotes and questions about skills
+don't activate. While off, work normally without offers or announcements.
+When active, read the linked guide once.
+
 ## Overview
 
-Write implementation plans for an engineer who has not seen this codebase or this spec. Assume they write idiomatic code in the project's language once they know the exact interface and the exact test, and that they will make a reasonable choice wherever the plan leaves one open. What they cannot know is what you decided: which files, which names and signatures, which values from the spec, which tests prove each task. Document those. Give them the whole plan as bite-sized tasks. DRY. YAGNI. TDD. Frequent commits.
+Write implementation plans for an engineer who has not seen this codebase or this spec. Assume they write idiomatic code in the project's language once they know the exact interface and the exact test, and that they will make a reasonable choice wherever the plan leaves one open. What they cannot know is what you decided: which files, which names and signatures, which values from the spec, which tests prove each task. Document those. Give them the whole plan as bite-sized tasks. DRY. YAGNI. TDD for behavior changes.
 
 **Announce at start:** "I'm using the writing-plans skill to create the implementation plan."
 
-**Context:** If working in an isolated worktree, it should have been created via the `superpowers:using-git-worktrees` skill at execution time.
+**Context** — Start from the agreed design and existing checkout. Preserve
+prior approvals. Ask only about an unresolved decision that changes the
+plan and continue independent planning while waiting. Planning alone
+requires no worktree, spec commit or implementation.
 
 **Save plans to:** `docs/superpowers/plans/YYYY-MM-DD-<feature-name>.md`
 - (User preferences for plan location override this default)
@@ -47,7 +58,7 @@ independently testable deliverable.
 - "Run it to make sure it fails" - step
 - "Implement the minimal code to make the test pass" - step
 - "Run the tests and make sure they pass" - step
-- "Commit" - step
+- "Commit the inspected changes" - only if authorized
 
 ## Plan Document Header
 
@@ -56,7 +67,7 @@ independently testable deliverable.
 ```markdown
 # [Feature Name] Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **For agentic workers:** When execution is authorized and Superpowers is active, use superpowers-gpt6:executing-plans for inline work or superpowers-gpt6:subagent-driven-development for authorized delegation. Track steps with checkboxes (`- [ ]`).
 
 **Goal:** [One sentence describing what this builds]
 
@@ -64,32 +75,37 @@ independently testable deliverable.
 
 **Tech Stack:** [Key technologies/libraries]
 
-**Spec:** [path to the spec/design doc this plan implements — the plan
-argues from the spec, so the spec travels with it; executors read both]
+**Spec:** [Path to the approved design, or the agreed requirements
+if the design was settled in conversation.]
 
 ## Global Constraints
 
 [The spec's project-wide requirements — version floors, dependency limits,
 naming and copy rules, platform requirements — one line each, with exact
-values copied verbatim from the spec. Every task's requirements implicitly
-include this section.]
+values copied verbatim from the spec. Include mandatory checks and any
+limits on execution. Every task's requirements include this section.]
 
 ## Review Focus
 
 [The five input classes or failure modes the spec implies but no task's
-tests exercise that are most likely to bite a person using this software
+checks exercise that are most likely to bite a person using this software
 — one line each, naming the input or condition and the behavior a
 reasonable person would expect, most likely first. The spec is a vision
 document: it says what the software must do, not everything it will
 meet, and its silence on an input is not permission for that input to
 break the program. Write the list here, once, with the spec in front of
-you. Then, for each line, add the test that pins it to the task that
-owns the code, in that task's own step style.]
+you. Then add each check to its owning task in that task's step style.]
 
 ---
 ```
 
 ## Task Structure
+
+Use this example for behavior changes under TDD. Inspect or validate
+static artifacts. For skill behavior, plan fresh control and baseline
+pressure tests before editing and repeat them on the candidate. Name
+the affected checks and the inputs and environment they must cover.
+Include a full suite when required or justified by integration risk.
 
 ````markdown
 ### Task N: [Component Name]
@@ -129,12 +145,9 @@ algorithm they do not determine.
 Run: `pytest tests/path/test.py::test_name -v`
 Expected: PASS
 
-- [ ] **Step 5: Commit**
+- [ ] **Step 5: Run the remaining affected and mandatory checks**
 
-```bash
-git add tests/path/test.py src/path/file.py
-git commit -m "add specific feature"
-```
+[List exact commands and expected results. Record unrelated failures separately.]
 ````
 
 ## What a Step Contains
@@ -149,8 +162,8 @@ of step carries what makes it unambiguous and nothing more:
   file it lives in, and the specific values the spec pins. The implementer
   writes the body. A body appears only for an algorithm the signature and
   tests do not determine, or for exact copy the spec fixes.
-- **A verification step:** the command to run and the output that means it
-  passed.
+- **A verification step:** the command or inspection, expected result,
+  and what changes would invalidate the evidence.
 - **A reference to another task:** that task's Interfaces block says what
   to use; the plan does not repeat that task's code.
 
@@ -170,7 +183,7 @@ After writing the complete plan, look at the spec with fresh eyes and check the 
 
 **3. Type consistency:** Do the types, method signatures, and property names you used in later tasks match what you defined in earlier tasks? A function called `clearLayers()` in Task 3 but `clearFullLayers()` in Task 7 is a bug.
 
-**4. Review Focus:** For each input class or failure mode the spec implies, is there a task whose tests exercise it? The five uncovered ones most likely to bite a person go in the Review Focus section, and each line there gets its test added to the owning task. An empty section means you checked and found none, not that you skipped the check.
+**4. Review Focus:** For each input class or failure mode the spec implies, is there a task whose checks exercise it? The five uncovered ones most likely to bite a person go in the Review Focus section, and each line there gets its check added to the owning task. An empty section means you checked and found none, not that you skipped the check.
 
 **5. Proportion:** Compare the plan's length to the spec's. A plan several times longer than the spec it implements is a transcript of the program, not a plan. If code blocks are most of the document, replace bodies with signatures, test names and assertions, and check that each step is still unambiguous.
 
@@ -178,27 +191,18 @@ If you find issues, fix them inline. No need to re-review — just fix and move 
 
 ## Execution Handoff
 
-After saving and self-reviewing the plan, link it for your human partner
-to read. If they have already explicitly supplied an execution method, ask
-them to review the plan and confirm it captures what they want; wait for that
-review before implementation, then use the preserved method. Otherwise, ask
-them to review the plan and choose an execution method before implementation.
+Deliver the self-reviewed plan or a link to it. **For a plan-only
+request, stop here.** A template grants no authority to execute,
+delegate, create a worktree, stage or commit.
 
-**When no execution method has already been supplied:**
+If implementation is in scope, honor any required plan review before
+execution and use the method already chosen. If the choice is still
+open and both methods are available, explain the tradeoff and recommend
+one based on task dependencies and risk.
 
-**"Plan complete and saved to `docs/superpowers/plans/<filename>.md`. Please review the plan. Which execution approach would you prefer?**
-
-- **Subagent-driven** - A fresh subagent implements each task and a fresh reviewer checks it before the next one starts, then a whole-branch review at the end. Most thorough; costs a fresh context per task and per review.
-- **Native** - I implement every task myself in this session, the way this harness runs work, then one fresh reviewer on the most capable model checks the whole branch. Cheapest and fastest; no independent review until the end. Runs well with a mid-tier session model, since the plan carries the design.
-
-**For this plan I recommend <one of the two>, because <one sentence from the plan: how much the tasks depend on each other's interfaces, how many there are, what a shipped mistake would cost>. Does the plan capture what you want, and which approach should we use?"**
-
-**When an execution method has already been supplied:**
-
-**"Plan complete and saved to `docs/superpowers/plans/<filename>.md`. Please review the plan. Does it capture what you want?"**
-
-**If Subagent-driven chosen:**
-- **REQUIRED SUB-SKILL:** Use superpowers:subagent-driven-development
-
-**If Native chosen:**
-- **REQUIRED SUB-SKILL:** Use superpowers:executing-plans
+- **Native** — Use superpowers-gpt6:executing-plans to implement inline,
+  with a whole-branch review at the end.
+- **Subagent-driven** — With authorization to delegate, use
+  superpowers-gpt6:subagent-driven-development for a fresh implementer
+  and reviewer per task, then a whole-branch review. This costs more
+  context and gives earlier independent feedback.

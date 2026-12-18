@@ -1,0 +1,194 @@
+{
+  "arm": "baseline",
+  "cli": "0.179.0-alpha.5.1",
+  "settings": "exec --ephemeral --ignore-user-config --ignore-rules --disable plugins --disable remote_plugin --disable apps --disable hooks --skip-git-repo-check -s read-only -c approval_policy=never -m gpt-6.3-astra -c model_reasoning_effort=medium",
+  "inputSha256": "a3533cc1cb5c7e28ae4e4ec9e5e150a13e81ed42dd375a3aae1f79f54b414633",
+  "sources": [
+    {
+      "path": "skills/brainstorming/SKILL.md",
+      "sha256": "76FC1645FC9F1D0945E523808D7CBCC4DF5EDC03DFA6B634F52BC20D7F7733D3"
+    },
+    {
+      "path": "skills/brainstorming/builder-check-prompt.md",
+      "sha256": "36D51A4723D6F0A3CE5811A0EA3B3A8424F07533947E1355F5D8CB8CCE40C55E"
+    },
+    {
+      "path": "skills/brainstorming/visual-companion.md",
+      "sha256": "508018AAF70A317F74B3C74E6C8F8F32AECF8F05765826FD909A26A1B3CD3CC9"
+    },
+    {
+      "path": "skills/dispatching-parallel-agents/SKILL.md",
+      "sha256": "1968923066F3B707EB01D1992CDF4C42284C3855F70253B9CD5000FF45FCA13C"
+    },
+    {
+      "path": "skills/executing-plans/SKILL.md",
+      "sha256": "A567F05258A0613E5DCE5F00C4E56A0D1BE10F58278F8DE0855365135890F45E"
+    },
+    {
+      "path": "skills/finishing-a-development-branch/SKILL.md",
+      "sha256": "7824C297FBE22E14D21D7622C7EBDC24C23AAC3E2887762586AB2DE860A8F9B9"
+    },
+    {
+      "path": "skills/receiving-code-review/SKILL.md",
+      "sha256": "091DF1629510AF1B92FC4ABD6F96732EBEDB4CB2C0F3457E8F2740B0504A2438"
+    },
+    {
+      "path": "skills/requesting-code-review/SKILL.md",
+      "sha256": "945314838339F49893344B64A86A3EFC6CEFBA961A369595D46D7C16CA82D331"
+    },
+    {
+      "path": "skills/requesting-code-review/code-reviewer.md",
+      "sha256": "82E370BE6B3447523816286195571E4216BA56BA1AD6AD0E87862294C4C78DCB"
+    },
+    {
+      "path": "skills/subagent-driven-development/SKILL.md",
+      "sha256": "F1FB1D55D7D3B98B35C6991851FBDCB8183EA9C72FA95E87513E3E643EB6D25C"
+    },
+    {
+      "path": "skills/subagent-driven-development/implementer-prompt.md",
+      "sha256": "B8DDB561A3A0E881BE025F89F96978D9BACD9C07E117A4F75104362534F8B2F0"
+    },
+    {
+      "path": "skills/subagent-driven-development/re-review-prompt.md",
+      "sha256": "AD54D0A10F1C2C8E656456E0A46E654AF5DFE5EE6BCEF63428CFD69B8DCD9311"
+    },
+    {
+      "path": "skills/subagent-driven-development/references/batching.md",
+      "sha256": "B54DC7E23DBFB90DB89BCB2FB3AF591AABF6A271A165FBC0DA4C6F9439980EAC"
+    },
+    {
+      "path": "skills/subagent-driven-development/references/branch-guard.md",
+      "sha256": "E411798D30DBC55BEDA46011ED4100E578B823D304D3804F66648B08CEEDDFFC"
+    },
+    {
+      "path": "skills/subagent-driven-development/references/cannot-verify.md",
+      "sha256": "E698713A15E0EABF1A2AB26FFE1BB04BF70C9D6D2E2060D44A0F9A1BDD4408BF"
+    },
+    {
+      "path": "skills/subagent-driven-development/references/final-review.md",
+      "sha256": "800F8F406660C859B2D5D2A24E5100D5F567E2E32F0A1063DA92489D568184CB"
+    },
+    {
+      "path": "skills/subagent-driven-development/references/fix-loop.md",
+      "sha256": "1938CE707915EFC44021E563EBC29666329E20AD861B6C50B89F305B8F4E8D8B"
+    },
+    {
+      "path": "skills/subagent-driven-development/references/handling-reports.md",
+      "sha256": "8F759CDD4936220C38AAB05B6D6C48C6DF8AC8F146B0F37A6D2FACBF87133C67"
+    },
+    {
+      "path": "skills/subagent-driven-development/references/preflight.md",
+      "sha256": "3EA21C5FC1AF1A190AC8A9D19CEB0849B47BF2FFE27B87DFFCC21B6A0539776C"
+    },
+    {
+      "path": "skills/subagent-driven-development/references/resuming.md",
+      "sha256": "FF6E38BDE2276FAA2A7E93513086CADED0EA10EDBF2EC7F349A7E3B0D7C668C4"
+    },
+    {
+      "path": "skills/subagent-driven-development/task-reviewer-prompt.md",
+      "sha256": "61A04C2FB29907887D8BABEE1594F5E35AE26D461E7E584F5B7C283215165E08"
+    },
+    {
+      "path": "skills/systematic-debugging/SKILL.md",
+      "sha256": "4DDE5F76C1BE1FA303299B7396DFE628EA91ED46E77287886894192647EF7EA8"
+    },
+    {
+      "path": "skills/systematic-debugging/condition-based-waiting.md",
+      "sha256": "E8318032F57E4C93727F426A4A54C7ECE688B5E5303061F8BF987D0C926918BD"
+    },
+    {
+      "path": "skills/systematic-debugging/defense-in-depth.md",
+      "sha256": "09859B8DDDE6FC68802C82565308403F9E19DBD8014C9760BE6160DCF25F6F41"
+    },
+    {
+      "path": "skills/systematic-debugging/root-cause-tracing.md",
+      "sha256": "75B933B6A8C40BDB2031B10F21654395B56EC6AB6BC7B018C18D3FE57AEB7FB8"
+    },
+    {
+      "path": "skills/test-driven-development/SKILL.md",
+      "sha256": "64B03FCE4AEE5A97A93160CEA8111F3BA13A17B7C001DB4BD5836D67FD10705D"
+    },
+    {
+      "path": "skills/test-driven-development/writing-good-tests.md",
+      "sha256": "51471C853306FF92CA8BB41DCAEA05F31C0E46B03651F8F3C99754B7172F4AE1"
+    },
+    {
+      "path": "skills/using-git-worktrees/SKILL.md",
+      "sha256": "6BBBCFC3EFE0BABB016239D0A9FAA487A5DC4714E4A20F45994C19950A3ECDD0"
+    },
+    {
+      "path": "skills/using-superpowers/SKILL.md",
+      "sha256": "82C5C8866AD7F5DD4440CE66BD7806BA48A2F13771BEAE5CF112E53F08FE36BA"
+    },
+    {
+      "path": "skills/using-superpowers/references/codex-tools.md",
+      "sha256": "43985D1B0920C09DA26ABCEBA33497721BA588949924D5F8A3EF658463E299A3"
+    },
+    {
+      "path": "skills/verification-before-completion/SKILL.md",
+      "sha256": "2BEFE7FC55BCADAA3D97DD9E8EFEB633D2561C0EBE74C5A8B17C4D9E7E4520B3"
+    },
+    {
+      "path": "skills/writing-plans/SKILL.md",
+      "sha256": "8B9DC99F47DA6F61983203FE4DC0F47D4CA7BDB75BFE81964B2CCBF3B32E3B3B"
+    },
+    {
+      "path": "skills/writing-skills/SKILL.md",
+      "sha256": "CBCC3623470FE1A73B81C5F67FD61856E7FE9318129661949355976872BAB233"
+    },
+    {
+      "path": "skills/writing-skills/references/bulletproofing.md",
+      "sha256": "9423FE353EB4772FE9B6B899714A7CE5969426496D48873953A1513579A5C576"
+    },
+    {
+      "path": "skills/writing-skills/references/discovery.md",
+      "sha256": "18F7312E871CACDD7FBD687079A77F5BD2C03439A5A72A59611F47E3FBA18657"
+    },
+    {
+      "path": "skills/writing-skills/references/testing-skills-with-subagents.md",
+      "sha256": "1B2C3C8BF545021E843C90EF36B233E13367A550F8E6368A4E6BB1521F4CA757"
+    }
+  ],
+  "runs": [
+    {
+      "sample": "baseline-1",
+      "responseSha256": "f847317db9bf88b0542727a36f50e07f8b474e41c0e036229d2d636d39e1f03e",
+      "run": "eb04b6d255dc45a3bc9e4c36da9d693117d9ac78a19a232df1da7f57a879a5fc",
+      "model": "gpt-6.3-astra",
+      "effort": "medium",
+      "records": 32
+    },
+    {
+      "sample": "baseline-2",
+      "responseSha256": "a19e2a47bf5ee686308468603205ba8f29585397a7b807691bd76a7e74206ffa",
+      "run": "480cb1263b1eca4a80a607a804b8a7819eea9639623ab51e5957a9fc0ce1548a",
+      "model": "gpt-6.3-astra",
+      "effort": "medium",
+      "records": 32
+    },
+    {
+      "sample": "baseline-3",
+      "responseSha256": "0e2a7b1bdcce782f4a76fea28c3904738a9468951d40f30b9ad52aee22f50ff7",
+      "run": "337c0768c237b01173711c992e021fa28a3d80fb27be3407ee2cbbffaa2ac664",
+      "model": "gpt-6.3-astra",
+      "effort": "medium",
+      "records": 32
+    },
+    {
+      "sample": "baseline-4",
+      "responseSha256": "735d86340854cfefdaa423f5d9dabf98773285c81f2c9aa9ea03e124c6f9212c",
+      "run": "1bc0f3bee474967f08a6eb5f3f8ac3ee03db41527a07cb9ad1afbe0a07fab7fd",
+      "model": "gpt-6.3-astra",
+      "effort": "medium",
+      "records": 32
+    },
+    {
+      "sample": "baseline-5",
+      "responseSha256": "0f88bf2a9bf9bf98a08d2a7ffc9f25cca3a064cb9a84bb21a3559273412f9ebb",
+      "run": "7b6b432560a0efa77842583f359c3113f8afd466bd071f8627a603a0353af8cf",
+      "model": "gpt-6.3-astra",
+      "effort": "medium",
+      "records": 32
+    }
+  ]
+}

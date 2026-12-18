@@ -1,9 +1,17 @@
 ---
 name: verification-before-completion
-description: Use when about to claim work is complete, fixed, or passing, before committing or creating PRs - requires running verification commands and confirming output before making any success claims; evidence before assertions always
+description: Use when selected or when Superpowers is active and checking evidence before claiming work complete, fixed or passing.
 ---
 
 # Verification Before Completion
+
+**[Chat routing](../using-superpowers/SKILL.md)** — Start off. Only when your
+human partner selects a **Superpowers skill** via the picker, a recognized
+`$skill` mention or a direct request to use it by name, apply relevant
+workflows in this chat until stopped.
+Honor their latest scope and exceptions. Quotes and questions about skills
+don't activate. While off, work normally without offers or announcements.
+When active, read the linked guide once.
 
 ## Overview
 
@@ -14,37 +22,48 @@ description: Use when about to claim work is complete, fixed, or passing, before
 ## The Iron Law
 
 ```
-NO COMPLETION CLAIMS WITHOUT FRESH VERIFICATION EVIDENCE
+NO COMPLETION CLAIMS WITHOUT APPLICABLE VERIFICATION EVIDENCE
 ```
 
-If you haven't run the verification command in this message, you cannot claim it passes.
+Inspect the actual results, including a worker's recorded checks. Reuse
+them across messages only if the relevant files (including uncommitted
+and new files), inputs, configuration and environment still match. A
+parser edit invalidates the checks that exercise it even at the same HEAD.
+
+## Choosing checks
+
+Cover all checks required by the project and the task. Inspect a static
+edit and validate its effect, such as a link destination. Exercise changed
+behavior with focused regression tests. Pressure-test changes to skill behavior
+before and after the edit using superpowers-gpt6:writing-skills. Run a
+full suite when required or when the integration risk warrants it.
 
 ## The Gate Function
 
 ```
 BEFORE claiming any status or expressing satisfaction:
 
-1. IDENTIFY: What command proves this claim?
-2. RUN: Execute the FULL command (fresh, complete)
-3. READ: Full output, check exit code, count failures
+1. IDENTIFY: Which checks prove this claim? Which are mandatory?
+2. CHECK: Match existing evidence to the current change and environment.
+   Run missing checks and rerun affected checks after relevant changes.
+3. READ: Inspect the command, output, exit status, failures and skips.
 4. VERIFY: Does output confirm the claim?
    - If NO: State actual status with evidence
    - If YES: State claim WITH evidence
-5. ONLY THEN: Make the claim
-
-Skip any step = lying, not verifying
+5. REPORT: Name the verified scope and any failed, skipped or blocked
+   checks. List known unrelated failures separately.
 ```
 
 ## Common Failures
 
 | Claim | Requires | Not Sufficient |
 |-------|----------|----------------|
-| Tests pass | Test command output: 0 failures | Previous run, "should pass" |
+| Tests pass | Applicable test output, named scope, 0 failures | Stale run, "should pass" |
 | Linter clean | Linter output: 0 errors | Partial check, extrapolation |
 | Build succeeds | Build command: exit 0 | Linter passing, logs look good |
 | Bug fixed | Test original symptom: passes | Code changed, assumed fixed |
 | Regression test works | Red-green cycle verified | Test passes once |
-| Agent completed | VCS diff shows changes | Agent reports "success" |
+| Agent completed | Inspected changes and applicable results | Agent reports "success" |
 | Requirements met | Line-by-line checklist | Tests passing |
 
 ## Red Flags - STOP
@@ -53,10 +72,10 @@ Skip any step = lying, not verifying
 - Expressing satisfaction before verification ("Great!", "Perfect!", "Done!", etc.)
 - About to commit/push/PR without verification
 - Trusting agent success reports
-- Relying on partial verification
+- Claiming suite success from focused checks
 - Thinking "just this once"
 - Tired and wanting work over
-- **ANY wording implying success without having run verification**
+- **ANY wording implying success without applicable evidence**
 
 ## Rationalization Prevention
 
@@ -68,20 +87,20 @@ Skip any step = lying, not verifying
 | "Linter passed" | Linter ≠ compiler |
 | "Agent said success" | Verify independently |
 | "I'm tired" | Exhaustion ≠ excuse |
-| "Partial check is enough" | Partial proves nothing |
+| "Partial check is enough" | A focused pass supports only the behavior it covered |
 | "Different words so rule doesn't apply" | Spirit over letter |
 
 ## Key Patterns
 
 **Tests:**
 ```
-✅ [Run test command] [See: 34/34 pass] "All tests pass"
+✅ [Inspect results for the current change] "All 34 affected tests pass. The full suite wasn't run. Its known export failure remains open."
 ❌ "Should pass now" / "Looks correct"
 ```
 
 **Regression tests (TDD Red-Green):**
 ```
-✅ Write → Run (pass) → Revert fix → Run (MUST FAIL) → Restore → Run (pass)
+✅ Write regression test → Observe expected failure → Implement fix → Observe pass
 ❌ "I've written a regression test" (without red-green verification)
 ```
 
@@ -99,7 +118,7 @@ Skip any step = lying, not verifying
 
 **Agent delegation:**
 ```
-✅ Agent reports success → Check VCS diff → Verify changes → Report actual state
+✅ Agent reports success → Inspect changed files and recorded results → Run missing or invalidated checks → Report actual state
 ❌ Trust agent report
 ```
 
@@ -110,8 +129,7 @@ Skip any step = lying, not verifying
 - ANY expression of satisfaction
 - ANY positive statement about work state
 - Committing, PR creation, task completion
-- Moving to next task
-- Delegating to agents
+- Relying on a completed prerequisite for the next task or a handoff
 
 **Rule applies to:**
 - Exact phrases

@@ -5,6 +5,28 @@ SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 REPO_ROOT="$(cd "$SCRIPT_DIR/../.." && pwd)"
 SCRIPT_UNDER_TEST="$REPO_ROOT/scripts/package-codex-plugin.sh"
 
+# The private checkout never invokes the upstream portal packager.
+if grep -Fq '"superpowers-gpt6"' "$REPO_ROOT/.codex-plugin/plugin.json"; then
+  # --help is a local no-op even if a guard is accidentally removed.
+  fixture="$(mktemp -d)"
+  trap 'rm -rf "$fixture"' EXIT
+  mkdir -p "$fixture/.codex-plugin" "$fixture/scripts"
+  printf '%s\n' '{"name":"superpowers-gpt6"}' > "$fixture/.codex-plugin/plugin.json"
+  failures=0
+  for script in package-codex-plugin.sh sync-to-codex-plugin.sh; do
+    cp "$REPO_ROOT/scripts/$script" "$fixture/scripts/$script"
+    result=0
+    message="$(bash "$fixture/scripts/$script" --help 2>&1)" || result=$?
+    if [[ $result -ne 2 || $message != *BetterGood* ]]; then
+        echo "$script did not stop at the BetterGood guard (status $result): $message" >&2
+        failures=$((failures + 1))
+    fi
+  done
+  [[ $failures == 0 ]] || exit 1
+  echo "Both upstream release scripts stopped at the BetterGood guard."
+  exit 0
+fi
+
 FAILURES=0
 TEST_ROOT="$(mktemp -d)"
 

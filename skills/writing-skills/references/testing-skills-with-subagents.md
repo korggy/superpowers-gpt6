@@ -10,7 +10,12 @@ You run scenarios without the skill (RED - watch agent fail), write skill addres
 
 **Core principle:** If you didn't watch an agent fail without the skill, you don't know if the skill prevents the right failures.
 
-**REQUIRED BACKGROUND:** You MUST understand superpowers:test-driven-development before using this skill. That skill defines the fundamental RED-GREEN-REFACTOR cycle. This skill provides skill-specific test formats (pressure scenarios, rationalization tables).
+For edits, compare the no-guidance control with the unchanged skill and
+candidate in fresh sessions under matching conditions. Use only authorized
+tools and delegation. Record ties and failures. Testing a decision alone
+leaves execution in the installed harness unverified.
+
+**REQUIRED BACKGROUND:** You MUST understand superpowers-gpt6:test-driven-development before using this skill. That skill defines the fundamental RED-GREEN-REFACTOR cycle. This skill provides skill-specific test formats (pressure scenarios, rationalization tables).
 
 **Complete worked example:** See CLAUDE_MD_TESTING.md in this directory for a full test campaign testing CLAUDE.md documentation variants.
 

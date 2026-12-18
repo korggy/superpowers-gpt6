@@ -23,10 +23,10 @@ def assert_equal(actual, expected, label):
     if actual != expected:
         raise AssertionError(f"{label}: expected {expected!r}, got {actual!r}")
 
-assert_equal(marketplace.get("name"), "superpowers-dev", "marketplace name")
+assert_equal(marketplace.get("name"), "bettergood", "marketplace name")
 assert_equal(
     marketplace.get("interface", {}).get("displayName"),
-    "Superpowers Dev",
+    "BetterGood",
     "marketplace display name",
 )
 
@@ -34,16 +34,12 @@ plugins = marketplace.get("plugins")
 if not isinstance(plugins, list):
     raise AssertionError("plugins must be a list")
 
-matching_plugins = [plugin for plugin in plugins if plugin.get("name") == "superpowers"]
+matching_plugins = [plugin for plugin in plugins if plugin.get("name") == "superpowers-gpt6"]
 assert_equal(len(matching_plugins), 1, "superpowers plugin entry count")
 
 plugin = matching_plugins[0]
-assert_equal(plugin.get("source"), {"source": "url", "url": "./"}, "plugin source")
-assert_equal(
-    plugin.get("policy"),
-    {"installation": "AVAILABLE", "authentication": "ON_INSTALL"},
-    "plugin policy",
-)
+assert_equal(plugin.get("source"), {"source": "local", "path": "./"}, "plugin source")
+assert_equal(len(plugins), 1, "private catalog entry count")
 assert_equal(plugin.get("category"), "Developer Tools", "plugin category")
 
 plugin_manifest = repo_root / ".codex-plugin" / "plugin.json"
@@ -68,7 +64,7 @@ if support_url.scheme != "https" or not support_url.hostname:
 # has no `hooks` field: load_plugin_hooks falls back to a hardcoded
 # DEFAULT_HOOKS_CONFIG_FILE = "hooks/hooks.json" and registers it. That file is
 # the Claude Code SessionStart hook, it is tracked in this repo, and this
-# marketplace installs the whole repo root (source url "./"), so on Codex the
+# marketplace installs the whole repo root (local path "./"), so on Codex the
 # fallback re-registers the SessionStart hook and its install-time trust prompt.
 # Declaring an empty inline hooks object ({}) parses as an empty inline hook set
 # and suppresses the auto-discovery. An absent field, an empty array ([]), and

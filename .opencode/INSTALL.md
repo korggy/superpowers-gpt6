@@ -1,4 +1,4 @@
-# Installing Superpowers for OpenCode
+# Installing Superpowers GPT-6 — BetterGood for OpenCode
 
 ## Prerequisites
 
@@ -6,7 +6,7 @@
 
 ## Installation
 
-OpenCode V2 requires version 2.0.4 or later.
+OpenCode V2 requires version 2.0.4 or later. Use the local checkout for a candidate. For a Git installation, replace `<reviewed-fork-commit>` with the published BetterGood revision you reviewed.
 
 ### OpenCode V1
 
@@ -14,7 +14,7 @@ Use the existing V1 plugin configuration:
 
 ```json
 {
-  "plugin": ["superpowers@git+https://github.com/obra/superpowers.git"]
+  "plugin": ["superpowers-gpt6@git+https://github.com/korggy/superpowers-gpt6.git#<reviewed-fork-commit>"]
 }
 ```
 
@@ -24,7 +24,7 @@ Use the V2 plugin configuration:
 
 ```json
 {
-  "plugins": ["superpowers@git+https://github.com/obra/superpowers.git"]
+  "plugins": ["superpowers-gpt6@git+https://github.com/korggy/superpowers-gpt6.git#<reviewed-fork-commit>"]
 }
 ```
 
@@ -36,31 +36,14 @@ Restart OpenCode. V2 uses the `opencode` command; `opencode2` may be available
 as an alias. The plugin installs through OpenCode's plugin manager and
 registers all skills.
 
-Verify by asking: "Tell me about your superpowers"
+Verify by asking “Use Superpowers brainstorming to design a feature.”
 
 OpenCode uses its own plugin install. If you also use Claude Code, Codex, or
 another harness, install Superpowers separately for each one.
 
-## Migrating from the old symlink-based install
-
-If you previously installed superpowers using `git clone` and symlinks, remove the old setup:
-
-```bash
-# Remove old symlinks
-rm -f ~/.config/opencode/plugins/superpowers.js
-rm -rf ~/.config/opencode/skills/superpowers
-
-# Optionally remove the cloned repo
-rm -rf ~/.config/opencode/superpowers
-
-# Remove skills.paths from opencode.json if you added one for superpowers
-```
-
-Then follow the installation steps above.
-
 ## Usage
 
-Use OpenCode's native `skill` tool:
+Use OpenCode’s native `skill` tool with the bare skill name. Omit the `superpowers-gpt6:` prefix.
 
 ```
 use skill tool to list skills
@@ -79,7 +62,7 @@ V1 `plugin` key and the V2 `plugins` key):
 
 ```json
 {
-  "plugin": ["superpowers@git+https://github.com/obra/superpowers.git#v7.1.0"]
+  "plugin": ["superpowers-gpt6@git+https://github.com/korggy/superpowers-gpt6.git#<reviewed-fork-commit>"]
 }
 ```
 
@@ -105,7 +88,7 @@ the plugin, try installing with system npm and pointing OpenCode at the local
 package:
 
 ```powershell
-npm install superpowers@git+https://github.com/obra/superpowers.git --prefix "$HOME\.config\opencode"
+npm install "superpowers-gpt6@git+https://github.com/korggy/superpowers-gpt6.git#<reviewed-fork-commit>" --prefix "$HOME\.config\opencode"
 ```
 
 Then use the absolute path of the installed package in `opencode.json` for your
@@ -116,7 +99,7 @@ package name, not a local directory.
 
 ```json
 {
-  "plugin": ["C:\\Users\\<you>\\.config\\opencode\\node_modules\\superpowers"]
+  "plugin": ["C:\\Users\\<you>\\.config\\opencode\\node_modules\\superpowers-gpt6"]
 }
 ```
 
@@ -124,7 +107,7 @@ package name, not a local directory.
 
 ```json
 {
-  "plugins": ["C:\\Users\\<you>\\.config\\opencode\\node_modules\\superpowers"]
+  "plugins": ["C:\\Users\\<you>\\.config\\opencode\\node_modules\\superpowers-gpt6"]
 }
 ```
 
@@ -162,5 +145,4 @@ Skills speak in actions ("create a todo", "dispatch a subagent", "read a file").
 
 ## Getting Help
 
-- Report issues: https://github.com/obra/superpowers/issues
-- Full documentation: https://github.com/obra/superpowers/blob/main/docs/README.opencode.md
+Report BetterGood integration problems to the fork maintainers. See the [release guide](../docs/GPT6-RELEASE.md) for the private build and its distribution.

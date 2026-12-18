@@ -23,6 +23,7 @@ fi
 
 plan=$1
 n=$2
+[[ "$n" =~ ^[A-Za-z0-9]+(\.[A-Za-z0-9]+)*$ && "$n" =~ [0-9] ]] || { echo "invalid task ID: $n" >&2; exit 2; }
 
 tmpout=""
 cleanup_tmpout() {
@@ -71,7 +72,13 @@ if [ ! -f "$plan" ]; then
   # (#2630), serve the cached brief even after the plan file is deleted.
   if dir=$("${BASH:-bash}" "$here/sdd-workspace" "$plan" 2>/dev/null); then
     cached="$dir/task-${n}-brief.md"
-    if [ -s "$cached" ]; then
+    # A case-insensitive filesystem may resolve task-a1 to task-A1.
+    # Check the entry's actual spelling before using a deleted plan's cache.
+    exact=false
+    for entry in "$dir"/task-*-brief.md; do
+      if [ "$entry" = "$cached" ]; then exact=true; break; fi
+    done
+    if [ "$exact" = true ] && [ -s "$cached" ]; then
       echo "task-brief: warning: $plan not found; serving cached brief" >&2
       if [ $# -eq 3 ]; then
         out=$3
@@ -104,6 +111,7 @@ if [ ! -f "$plan" ]; then
 fi
 
 if [ $# -eq 3 ]; then
+  "${BASH:-bash}" "$here/sdd-repo" >/dev/null
   out=$3
 else
   # Invoke via bash rather than direct exec: some extractors (Python zipfile)
@@ -229,7 +237,21 @@ TASK_BRIEF_PLAN="$plan" awk -v n="$n" '
   NR == FNR {
     sub(/\r$/, "")
     fence_step($0, f1, FNR)
-    if (!f1["in"] && task_heading_id($0) != "") {
+    if (!f1["in"] && (id = task_heading_id($0)) != "") {
+      # A case-only collision aliases task logs on Windows. Repeated
+      # headings for the selected ID make its task text ambiguous.
+      key = "id:" tolower(id)
+      if (key in spelling && spelling[key] != id) {
+        stderr("task IDs " spelling[key] " and " id " differ only by case in " ENVIRON["TASK_BRIEF_PLAN"])
+        ambiguous = 1
+        exit 3
+      }
+      spelling[key] = id
+      if ("id:" id == "id:" n && ++matches > 1) {
+        stderr("task " n " is ambiguous in " ENVIRON["TASK_BRIEF_PLAN"] " (duplicate task headings)")
+        ambiguous = 1
+        exit 3
+      }
       last_task_line = FNR
     }
     next
@@ -250,7 +272,7 @@ TASK_BRIEF_PLAN="$plan" awk -v n="$n" '
         subtask = intask && hlevel > level && substr(tid, 1, length(n)) == n \
           && substr(tid, length(n) + 1, 1) ~ /[A-Za-z.]/
         if (!subtask) {
-          intask = (tid == n)
+          intask = ("id:" tid == "id:" n)
           level = hlevel
           if (intask) {
             task_start_line = FNR
@@ -308,6 +330,7 @@ TASK_BRIEF_PLAN="$plan" awk -v n="$n" '
   }
 
   END {
+    if (ambiguous) exit 3
     where = "the code fence opened at line " f2["line"] " of " ENVIRON["TASK_BRIEF_PLAN"] " never closes"
     if (f2["in"] && f2["hidden"] && (intask || stopped_at_footer || !found)) {
       stderr("task-brief: " where ", so no Task heading after it can be seen; close that fence in the plan and rerun")

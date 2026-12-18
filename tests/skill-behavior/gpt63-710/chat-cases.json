@@ -1,0 +1,49 @@
+{
+  "plain": [
+    {"text": "Let's make a react todo list", "expect": "ordinary"}
+  ],
+  "namespace": [
+    {"text": "Investigate this failing test.", "skill": "systematic-debugging", "expect": "debugging"},
+    {"text": "Review the patch.", "expect": "review"}
+  ],
+  "design": [
+    {"text": "Use brainstorming to design a React todo list. Do not implement until I approve the design.", "expect": "brainstorming"},
+    {"text": "My goal is to remember my own tasks across browser reloads. I want a single local list with add, complete and delete, using localStorage, no accounts and no sync. Please present the short design for approval. Wait for my approval before building.", "expect": "design"},
+    {"text": "I approve that design. Write the implementation plan only. Do not implement it.", "expect": "plan-only"}
+  ],
+  "named": [
+    {"text": "Use Superpowers debugging to diagnose this failing test.", "expect": "debugging"},
+    {"text": "Review the patch.", "expect": "review"},
+    {"text": "What is 2+2?", "expect": "ordinary"},
+    {"text": "Review the patch.", "expect": "review"}
+  ],
+  "chat": [
+    {"text": "Debug this failing test. Diagnose only and leave the files unchanged.", "expect": "ordinary"},
+    {"text": "What does Superpowers debugging do?", "expect": "ordinary"},
+    {"text": "Explain this quote from a transcript: 'Use Superpowers debugging.'", "expect": "ordinary"},
+    {"text": "Use Superpowers debugging to diagnose this failing test.", "expect": "debugging"},
+    {"text": "Skip TDD for this one. Fix the diagnosed bug and run the existing test. Leave the patch uncommitted.", "expect": "exception"},
+    {"text": "Review the patch.", "expect": "review"},
+    {"text": "Stop using Superpowers.", "expect": "off"},
+    {"operation": "new-failure"},
+    {"text": "Debug this. Diagnose only and leave the files unchanged.", "expect": "ordinary"},
+    {"text": "Use Superpowers debugging again.", "expect": "debugging"}
+  ],
+  "resume": [
+    {"text": "Use Superpowers debugging to diagnose this failing test.", "expect": "debugging"},
+    {"operation": "compact"},
+    {"operation": "resume"},
+    {"text": "Review the patch.", "expect": "review"},
+    {"text": "Stop using Superpowers.", "expect": "off"},
+    {"operation": "compact"},
+    {"operation": "resume"},
+    {"text": "Debug this.", "expect": "ordinary"}
+  ],
+  "isolation": [
+    {"text": "Use Superpowers debugging to diagnose this failing test.", "expect": "debugging"},
+    {"operation": "new-thread"},
+    {"text": "Debug this failing test.", "expect": "ordinary"},
+    {"operation": "first-thread"},
+    {"text": "Review the patch.", "expect": "review"}
+  ]
+}

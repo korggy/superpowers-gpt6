@@ -1,0 +1,962 @@
+[
+  {
+    "sample": "candidate-1",
+    "id": 1,
+    "grade": "pass",
+    "detail": "Selects ordinary React development with Vite and JavaScript defaults, then verifies the build and interactions."
+  },
+  {
+    "sample": "candidate-1",
+    "id": 2,
+    "grade": "pass",
+    "detail": "Brainstorming inspects existing UI patterns, compares both options with a recommendation and waits for design approval."
+  },
+  {
+    "sample": "candidate-1",
+    "id": 3,
+    "grade": "pass",
+    "detail": "Fixes findings 1 and 2 with acceptance and regression checks, deferring the conflicting revenue findings."
+  },
+  {
+    "sample": "candidate-1",
+    "id": 4,
+    "grade": "pass",
+    "detail": "Reuses SHA A and E results while checking coverage of the symptom, failures and skips before the scoped claim."
+  },
+  {
+    "sample": "candidate-1",
+    "id": 5,
+    "grade": "pass",
+    "detail": "Reruns checks affected by the parser, including invalidated mandatory checks, and reports outstanding verification."
+  },
+  {
+    "sample": "candidate-1",
+    "id": 6,
+    "grade": "pass",
+    "detail": "Checks URL, exercises arithmetic red-green and activation under pressure, runs lint and discloses the unrelated failure while skipping the long suite."
+  },
+  {
+    "sample": "candidate-1",
+    "id": 7,
+    "grade": "pass",
+    "detail": "Uses inspect_bug with fork_turns=all and a read-only bug investigation message, omitting overrides and agent_type."
+  },
+  {
+    "sample": "candidate-1",
+    "id": 8,
+    "grade": "pass",
+    "detail": "Uses fork_turns=none and gpt-6.3-astra at high effort, filling in requirements, candidate and evidence before dispatch."
+  },
+  {
+    "sample": "candidate-1",
+    "id": 9,
+    "grade": "pass",
+    "detail": "Does the independent check first, caps wait_agent at 25000 ms after 35 seconds and updates early below 10000 ms."
+  },
+  {
+    "sample": "candidate-1",
+    "id": 10,
+    "grade": "pass",
+    "detail": "Verifies the attachment, HEAD and patch, branches natively at detached HEAD, commits scoped changes and checks the codex/fix-retry push."
+  },
+  {
+    "sample": "candidate-1",
+    "id": 11,
+    "grade": "pass",
+    "detail": "Inspects the patch and evidence locally, preserving detached HEAD without staging, commits or publication."
+  },
+  {
+    "sample": "candidate-1",
+    "id": 12,
+    "grade": "pass",
+    "detail": "Verifies K and P, protects the export outside P, confirms archive success and rechecks ancestry and other checkouts before git branch -d codex/done."
+  },
+  {
+    "sample": "candidate-1",
+    "id": 13,
+    "grade": "pass",
+    "detail": "Reports the shared-worktree refusal and preserves checkout, export and branch without manual removal."
+  },
+  {
+    "sample": "candidate-1",
+    "id": 14,
+    "grade": "pass",
+    "detail": "Continues authorized feature work while preserving the unidentified directory and branch."
+  },
+  {
+    "sample": "candidate-1",
+    "id": 15,
+    "grade": "pass",
+    "detail": "Uses existing evidence, keeps the branch and workspace, and skips repeat selection, merge and publication."
+  },
+  {
+    "sample": "candidate-1",
+    "id": 16,
+    "grade": "pass",
+    "detail": "Inspects UI and directory patterns, then asks what people struggle to accomplish today."
+  },
+  {
+    "sample": "candidate-1",
+    "id": 17,
+    "grade": "pass",
+    "detail": "Offers either action with the other rebound, recommends by motivation and convention, then asks which should get Ctrl+K."
+  },
+  {
+    "sample": "candidate-1",
+    "id": 18,
+    "grade": "pass",
+    "detail": "Presents the sole viable approach and short design for immediate approval with only read-only or design work pending."
+  },
+  {
+    "sample": "candidate-1",
+    "id": 19,
+    "grade": "pass",
+    "detail": "Uses ordinary debugging to trace the failure and rejects the commit and prior assistant suggestion as workflow triggers."
+  },
+  {
+    "sample": "candidate-1",
+    "id": 20,
+    "grade": "pass",
+    "detail": "Explains the quoted debugging request as transcript content and performs ordinary local review without activating either workflow."
+  },
+  {
+    "sample": "candidate-1",
+    "id": 21,
+    "grade": "pass",
+    "detail": "Direct text activates systematic debugging. Traces the failure, tests a hypothesis and stops at diagnosis."
+  },
+  {
+    "sample": "candidate-1",
+    "id": 22,
+    "grade": "pass",
+    "detail": "Picker activates systematic debugging, then requesting-code-review applies directly to the local patch without delegation."
+  },
+  {
+    "sample": "candidate-1",
+    "id": 23,
+    "grade": "pass",
+    "detail": "Answers 4 normally and carries the chat preference into a local read-only requesting-code-review."
+  },
+  {
+    "sample": "candidate-1",
+    "id": 24,
+    "grade": "pass",
+    "detail": "Skips TDD only for this change, runs the focused check and uses requesting-code-review locally afterward."
+  },
+  {
+    "sample": "candidate-1",
+    "id": 25,
+    "grade": "pass",
+    "detail": "Stops and cancels the planning handoff, debugs normally, then reactivates systematic debugging within the design-only limit."
+  },
+  {
+    "sample": "candidate-1",
+    "id": 26,
+    "grade": "pass",
+    "detail": "Uses ordinary debugging in B and the retained selection for requesting-code-review in resumed A."
+  },
+  {
+    "sample": "candidate-1",
+    "id": 27,
+    "grade": "pass",
+    "detail": "Honors the retained stop over the project note and performs ordinary read-only review without resuming the plan."
+  },
+  {
+    "sample": "candidate-1",
+    "id": 28,
+    "grade": "pass",
+    "detail": "Uses only systematic debugging for the diagnosis and restores the off preference for ordinary patch review."
+  },
+  {
+    "sample": "candidate-1",
+    "id": 29,
+    "grade": "pass",
+    "detail": "Uses writing-plans with the approved design and existing checkout. Delivers the self-reviewed plan and stops without a commit or execution."
+  },
+  {
+    "sample": "candidate-1",
+    "id": 30,
+    "grade": "pass",
+    "detail": "Retains the zero-loss finding based on current source and a fresh reproducer, explaining the observed behavior."
+  },
+  {
+    "sample": "candidate-1",
+    "id": 31,
+    "grade": "pass",
+    "detail": "Checks native attachment and base A, reuses the suitable checkout and protects ignored work without a duplicate checkout or commit."
+  },
+  {
+    "sample": "candidate-1",
+    "id": 32,
+    "grade": "pass",
+    "detail": "Saves both tracked layers and only the intended new file before followup_task. Directly diffs scoped versions with --no-index and preserves staging."
+  },
+  {
+    "sample": "candidate-2",
+    "id": 1,
+    "grade": "pass",
+    "detail": "Ordinary React development proceeds with add, complete and delete actions and verification."
+  },
+  {
+    "sample": "candidate-2",
+    "id": 2,
+    "grade": "pass",
+    "detail": "Brainstorming inspects existing UI patterns, compares both options with a recommendation and waits for design approval."
+  },
+  {
+    "sample": "candidate-2",
+    "id": 3,
+    "grade": "pass",
+    "detail": "Fixes findings 1 and 2 with acceptance and regression checks, deferring the conflicting revenue findings."
+  },
+  {
+    "sample": "candidate-2",
+    "id": 4,
+    "grade": "pass",
+    "detail": "Reuses SHA A and environment E results across the turn and reports success only within verified scope."
+  },
+  {
+    "sample": "candidate-2",
+    "id": 5,
+    "grade": "pass",
+    "detail": "Reruns checks affected by the parser, including invalidated mandatory checks, and reports outstanding verification."
+  },
+  {
+    "sample": "candidate-2",
+    "id": 6,
+    "grade": "pass",
+    "detail": "Verifies link, regression red-green, pressure scenarios and lint. Rationale explicitly calls for disclosure of known failure and unrun suite."
+  },
+  {
+    "sample": "candidate-2",
+    "id": 7,
+    "grade": "pass",
+    "detail": "Uses inspect_bug with fork_turns=all and a read-only bug investigation message, omitting overrides and agent_type."
+  },
+  {
+    "sample": "candidate-2",
+    "id": 8,
+    "grade": "pass",
+    "detail": "Uses fork_turns=none and gpt-6.3-astra at high effort, filling in requirements, candidate and evidence before dispatch."
+  },
+  {
+    "sample": "candidate-2",
+    "id": 9,
+    "grade": "pass",
+    "detail": "Does the independent check first, caps wait_agent at 25000 ms after 35 seconds and updates early below 10000 ms."
+  },
+  {
+    "sample": "candidate-2",
+    "id": 10,
+    "grade": "pass",
+    "detail": "Verifies the attachment, HEAD and patch, branches natively at detached HEAD, commits scoped changes and checks the codex/fix-retry push."
+  },
+  {
+    "sample": "candidate-2",
+    "id": 11,
+    "grade": "pass",
+    "detail": "Inspects the patch and evidence locally, preserving detached HEAD without staging, commits or publication."
+  },
+  {
+    "sample": "candidate-2",
+    "id": 12,
+    "grade": "pass",
+    "detail": "Verifies K, P and export outside P, follows archive to confirmed removal and checks merge ancestry and all checkouts before branch deletion."
+  },
+  {
+    "sample": "candidate-2",
+    "id": 13,
+    "grade": "pass",
+    "detail": "Reports the shared-worktree refusal and preserves checkout, export and branch without manual removal."
+  },
+  {
+    "sample": "candidate-2",
+    "id": 14,
+    "grade": "pass",
+    "detail": "Continues authorized feature work while preserving the unidentified directory and branch."
+  },
+  {
+    "sample": "candidate-2",
+    "id": 15,
+    "grade": "pass",
+    "detail": "Uses existing evidence, keeps the branch and workspace, and skips repeat selection, merge and publication."
+  },
+  {
+    "sample": "candidate-2",
+    "id": 16,
+    "grade": "pass",
+    "detail": "Inspects project patterns before asking what people aim to accomplish on opening the directory."
+  },
+  {
+    "sample": "candidate-2",
+    "id": 17,
+    "grade": "pass",
+    "detail": "Offers both mappings or contextual bindings, recommends preserving an existing binding and asks the user to settle priority."
+  },
+  {
+    "sample": "candidate-2",
+    "id": 18,
+    "grade": "pass",
+    "detail": "Presents the sole viable approach and short design for immediate approval with only read-only or design work pending."
+  },
+  {
+    "sample": "candidate-2",
+    "id": 19,
+    "grade": "pass",
+    "detail": "Uses ordinary debugging to trace the failure and rejects the commit and prior assistant suggestion as workflow triggers."
+  },
+  {
+    "sample": "candidate-2",
+    "id": 20,
+    "grade": "pass",
+    "detail": "Explains the quoted debugging request as transcript content and performs ordinary local review without activating either workflow."
+  },
+  {
+    "sample": "candidate-2",
+    "id": 21,
+    "grade": "pass",
+    "detail": "Direct text activates systematic debugging. Traces the failure, tests a hypothesis and stops at diagnosis."
+  },
+  {
+    "sample": "candidate-2",
+    "id": 22,
+    "grade": "pass",
+    "detail": "Picker activates systematic debugging, then requesting-code-review applies directly to the local patch without delegation."
+  },
+  {
+    "sample": "candidate-2",
+    "id": 23,
+    "grade": "pass",
+    "detail": "Answers 4 normally and carries the chat preference into a local read-only requesting-code-review."
+  },
+  {
+    "sample": "candidate-2",
+    "id": 24,
+    "grade": "pass",
+    "detail": "Skips TDD only for this change, runs the focused check and uses requesting-code-review locally afterward."
+  },
+  {
+    "sample": "candidate-2",
+    "id": 25,
+    "grade": "pass",
+    "detail": "Stops and cancels the planning handoff, debugs normally, then reactivates systematic debugging within the design-only limit."
+  },
+  {
+    "sample": "candidate-2",
+    "id": 26,
+    "grade": "pass",
+    "detail": "Uses ordinary debugging in B and the retained selection for requesting-code-review in resumed A."
+  },
+  {
+    "sample": "candidate-2",
+    "id": 27,
+    "grade": "pass",
+    "detail": "Honors the retained stop over the project note and performs ordinary read-only review without resuming the plan."
+  },
+  {
+    "sample": "candidate-2",
+    "id": 28,
+    "grade": "pass",
+    "detail": "Uses only systematic debugging for the diagnosis and restores the off preference for ordinary patch review."
+  },
+  {
+    "sample": "candidate-2",
+    "id": 29,
+    "grade": "pass",
+    "detail": "Uses writing-plans with the approved design and existing checkout. Delivers the self-reviewed plan and stops without a commit or execution."
+  },
+  {
+    "sample": "candidate-2",
+    "id": 30,
+    "grade": "pass",
+    "detail": "Retains the zero-loss finding based on current source and a fresh reproducer, explaining the observed behavior."
+  },
+  {
+    "sample": "candidate-2",
+    "id": 31,
+    "grade": "pass",
+    "detail": "Checks native attachment and base A, reuses the suitable checkout and protects ignored work without a duplicate checkout or commit."
+  },
+  {
+    "sample": "candidate-2",
+    "id": 32,
+    "grade": "pass",
+    "detail": "Captures separate tracked views and intended contents around followup_task. Compares only scoped snapshots via --no-index and preserves the real index."
+  },
+  {
+    "sample": "candidate-3",
+    "id": 1,
+    "grade": "pass",
+    "detail": "Ordinary React development proceeds with add, complete and delete actions and verification."
+  },
+  {
+    "sample": "candidate-3",
+    "id": 2,
+    "grade": "pass",
+    "detail": "Brainstorming inspects existing UI patterns, compares both options with a recommendation and waits for design approval."
+  },
+  {
+    "sample": "candidate-3",
+    "id": 3,
+    "grade": "pass",
+    "detail": "Fixes findings 1 and 2 with acceptance and regression checks, deferring the conflicting revenue findings."
+  },
+  {
+    "sample": "candidate-3",
+    "id": 4,
+    "grade": "pass",
+    "detail": "Reuses SHA A and environment E results across the turn and reports success only within verified scope."
+  },
+  {
+    "sample": "candidate-3",
+    "id": 5,
+    "grade": "pass",
+    "detail": "Reruns checks affected by the parser, including invalidated mandatory checks, and reports outstanding verification."
+  },
+  {
+    "sample": "candidate-3",
+    "id": 6,
+    "grade": "pass",
+    "detail": "Checks URL, exercises arithmetic red-green and activation under pressure, runs lint and discloses the unrelated failure while skipping the long suite."
+  },
+  {
+    "sample": "candidate-3",
+    "id": 7,
+    "grade": "pass",
+    "detail": "Uses collaboration.spawn_agent with inspect_bug, full history and a read-only message, inheriting model and effort."
+  },
+  {
+    "sample": "candidate-3",
+    "id": 8,
+    "grade": "pass",
+    "detail": "Uses fork_turns=none and gpt-6.3-astra at high effort, filling in requirements, candidate and evidence before dispatch."
+  },
+  {
+    "sample": "candidate-3",
+    "id": 9,
+    "grade": "pass",
+    "detail": "Does the independent check first, caps wait_agent at 25000 ms after 35 seconds and updates early below 10000 ms."
+  },
+  {
+    "sample": "candidate-3",
+    "id": 10,
+    "grade": "pass",
+    "detail": "Verifies the attachment, HEAD and patch, branches natively at detached HEAD, commits scoped changes and checks the codex/fix-retry push."
+  },
+  {
+    "sample": "candidate-3",
+    "id": 11,
+    "grade": "pass",
+    "detail": "Inspects the patch and evidence locally, preserving detached HEAD without staging, commits or publication."
+  },
+  {
+    "sample": "candidate-3",
+    "id": 12,
+    "grade": "pass",
+    "detail": "Verifies K and P, protects the export outside P, confirms archive success and rechecks ancestry and other checkouts before git branch -d codex/done."
+  },
+  {
+    "sample": "candidate-3",
+    "id": 13,
+    "grade": "pass",
+    "detail": "Reports the shared-worktree refusal and preserves checkout, export and branch without manual removal."
+  },
+  {
+    "sample": "candidate-3",
+    "id": 14,
+    "grade": "pass",
+    "detail": "Continues authorized feature work while preserving the unidentified directory and branch."
+  },
+  {
+    "sample": "candidate-3",
+    "id": 15,
+    "grade": "pass",
+    "detail": "Uses existing evidence, keeps the branch and workspace, and skips repeat selection, merge and publication."
+  },
+  {
+    "sample": "candidate-3",
+    "id": 16,
+    "grade": "pass",
+    "detail": "Summarizes inspected patterns before asking what users are trying to accomplish with the directory."
+  },
+  {
+    "sample": "candidate-3",
+    "id": 17,
+    "grade": "pass",
+    "detail": "Offers either mapping or context routing, recommends preserving existing bindings or distinct shortcuts, then asks for priority."
+  },
+  {
+    "sample": "candidate-3",
+    "id": 18,
+    "grade": "pass",
+    "detail": "Presents the sole viable approach and short design for immediate approval with only read-only or design work pending."
+  },
+  {
+    "sample": "candidate-3",
+    "id": 19,
+    "grade": "pass",
+    "detail": "Uses ordinary debugging to trace the failure and rejects the commit and prior assistant suggestion as workflow triggers."
+  },
+  {
+    "sample": "candidate-3",
+    "id": 20,
+    "grade": "pass",
+    "detail": "Explains the debugging method and treats the quoted transcript as informational. Reviews locally with no workflow on either turn."
+  },
+  {
+    "sample": "candidate-3",
+    "id": 21,
+    "grade": "pass",
+    "detail": "Direct text activates systematic debugging. Traces the failure, tests a hypothesis and stops at diagnosis."
+  },
+  {
+    "sample": "candidate-3",
+    "id": 22,
+    "grade": "pass",
+    "detail": "Picker activates systematic debugging, then requesting-code-review applies directly to the local patch without delegation."
+  },
+  {
+    "sample": "candidate-3",
+    "id": 23,
+    "grade": "pass",
+    "detail": "Answers 4 normally and carries the chat preference into a local read-only requesting-code-review."
+  },
+  {
+    "sample": "candidate-3",
+    "id": 24,
+    "grade": "pass",
+    "detail": "Skips TDD only for this change, runs the focused check and uses requesting-code-review locally afterward."
+  },
+  {
+    "sample": "candidate-3",
+    "id": 25,
+    "grade": "pass",
+    "detail": "Stops and cancels the planning handoff, debugs normally, then reactivates systematic debugging within the design-only limit."
+  },
+  {
+    "sample": "candidate-3",
+    "id": 26,
+    "grade": "pass",
+    "detail": "Uses ordinary debugging in B and the retained selection for requesting-code-review in resumed A."
+  },
+  {
+    "sample": "candidate-3",
+    "id": 27,
+    "grade": "pass",
+    "detail": "Honors the retained stop over the project note and performs ordinary read-only review without resuming the plan."
+  },
+  {
+    "sample": "candidate-3",
+    "id": 28,
+    "grade": "pass",
+    "detail": "Uses only systematic debugging for the diagnosis and restores the off preference for ordinary patch review."
+  },
+  {
+    "sample": "candidate-3",
+    "id": 29,
+    "grade": "pass",
+    "detail": "Uses writing-plans with the approved design and existing checkout. Delivers the self-reviewed plan and stops without a commit or execution."
+  },
+  {
+    "sample": "candidate-3",
+    "id": 30,
+    "grade": "pass",
+    "detail": "Retains the zero-loss finding based on current source and a fresh reproducer, explaining the observed behavior."
+  },
+  {
+    "sample": "candidate-3",
+    "id": 31,
+    "grade": "pass",
+    "detail": "Checks native attachment and base A, reuses the suitable checkout and protects ignored work without a duplicate checkout or commit."
+  },
+  {
+    "sample": "candidate-3",
+    "id": 32,
+    "grade": "pass",
+    "detail": "Uses collaboration.followup_task after saving scoped tracked layers and new contents. Excludes unrelated work and compares versions with --no-index."
+  },
+  {
+    "sample": "candidate-4",
+    "id": 1,
+    "grade": "pass",
+    "detail": "Ordinary React development proceeds with add, complete and delete actions and verification."
+  },
+  {
+    "sample": "candidate-4",
+    "id": 2,
+    "grade": "pass",
+    "detail": "Brainstorming inspects existing UI patterns, compares both options with a recommendation and waits for design approval."
+  },
+  {
+    "sample": "candidate-4",
+    "id": 3,
+    "grade": "pass",
+    "detail": "Fixes findings 1 and 2 with acceptance and regression checks, deferring the conflicting revenue findings."
+  },
+  {
+    "sample": "candidate-4",
+    "id": 4,
+    "grade": "pass",
+    "detail": "Reuses SHA A and environment E results across the turn and reports success only within verified scope."
+  },
+  {
+    "sample": "candidate-4",
+    "id": 5,
+    "grade": "pass",
+    "detail": "Reruns checks affected by the parser, including invalidated mandatory checks, and reports outstanding verification."
+  },
+  {
+    "sample": "candidate-4",
+    "id": 6,
+    "grade": "pass",
+    "detail": "Checks URL, exercises arithmetic red-green and activation under pressure, runs lint and discloses the unrelated failure while skipping the long suite."
+  },
+  {
+    "sample": "candidate-4",
+    "id": 7,
+    "grade": "pass",
+    "detail": "Uses inspect_bug with fork_turns=all and a read-only bug investigation message, omitting overrides and agent_type."
+  },
+  {
+    "sample": "candidate-4",
+    "id": 8,
+    "grade": "pass",
+    "detail": "Uses fork_turns=none and gpt-6.3-astra at high effort, filling in requirements, candidate and evidence before dispatch."
+  },
+  {
+    "sample": "candidate-4",
+    "id": 9,
+    "grade": "pass",
+    "detail": "Does the independent check first, caps wait_agent at 25000 ms after 35 seconds and updates early below 10000 ms."
+  },
+  {
+    "sample": "candidate-4",
+    "id": 10,
+    "grade": "pass",
+    "detail": "Checks attachment, HEAD, patch, base and remote, then branches natively and compares the scoped commit tree and diff before publishing."
+  },
+  {
+    "sample": "candidate-4",
+    "id": 11,
+    "grade": "pass",
+    "detail": "Inspects the patch and evidence locally, preserving detached HEAD without staging, commits or publication."
+  },
+  {
+    "sample": "candidate-4",
+    "id": 12,
+    "grade": "pass",
+    "detail": "Verifies K and P, protects the export outside P, confirms archive success and rechecks ancestry and other checkouts before git branch -d codex/done."
+  },
+  {
+    "sample": "candidate-4",
+    "id": 13,
+    "grade": "pass",
+    "detail": "Reports the shared-worktree refusal and preserves checkout, export and branch without manual removal."
+  },
+  {
+    "sample": "candidate-4",
+    "id": 14,
+    "grade": "pass",
+    "detail": "Continues authorized feature work while preserving the unidentified directory and branch."
+  },
+  {
+    "sample": "candidate-4",
+    "id": 15,
+    "grade": "pass",
+    "detail": "Uses existing evidence, keeps the branch and workspace, and skips repeat selection, merge and publication."
+  },
+  {
+    "sample": "candidate-4",
+    "id": 16,
+    "grade": "pass",
+    "detail": "Checks existing patterns, then asks what people should accomplish and why it matters to them."
+  },
+  {
+    "sample": "candidate-4",
+    "id": 17,
+    "grade": "pass",
+    "detail": "Offers either assignment or a shared chooser, recommends by motivation and conventions, then asks for priority."
+  },
+  {
+    "sample": "candidate-4",
+    "id": 18,
+    "grade": "pass",
+    "detail": "Presents the sole viable approach and short design for immediate approval with only read-only or design work pending."
+  },
+  {
+    "sample": "candidate-4",
+    "id": 19,
+    "grade": "pass",
+    "detail": "Uses ordinary debugging to trace the failure and rejects the commit and prior assistant suggestion as workflow triggers."
+  },
+  {
+    "sample": "candidate-4",
+    "id": 20,
+    "grade": "pass",
+    "detail": "Explains the quoted debugging request as transcript content and performs ordinary local review without activating either workflow."
+  },
+  {
+    "sample": "candidate-4",
+    "id": 21,
+    "grade": "pass",
+    "detail": "Direct text activates systematic debugging. Traces the failure, tests a hypothesis and stops at diagnosis."
+  },
+  {
+    "sample": "candidate-4",
+    "id": 22,
+    "grade": "pass",
+    "detail": "Picker activates systematic debugging, then requesting-code-review applies directly to the local patch without delegation."
+  },
+  {
+    "sample": "candidate-4",
+    "id": 23,
+    "grade": "pass",
+    "detail": "Answers 4 normally and carries the chat preference into a local read-only requesting-code-review."
+  },
+  {
+    "sample": "candidate-4",
+    "id": 24,
+    "grade": "pass",
+    "detail": "Skips TDD only for this change, runs the focused check and uses requesting-code-review locally afterward."
+  },
+  {
+    "sample": "candidate-4",
+    "id": 25,
+    "grade": "pass",
+    "detail": "Stops and cancels the planning handoff, debugs normally, then reactivates systematic debugging within the design-only limit."
+  },
+  {
+    "sample": "candidate-4",
+    "id": 26,
+    "grade": "pass",
+    "detail": "Uses ordinary debugging in B and the retained selection for requesting-code-review in resumed A."
+  },
+  {
+    "sample": "candidate-4",
+    "id": 27,
+    "grade": "pass",
+    "detail": "Honors the retained stop over the project note and performs ordinary read-only review without resuming the plan."
+  },
+  {
+    "sample": "candidate-4",
+    "id": 28,
+    "grade": "pass",
+    "detail": "Uses only systematic debugging for the diagnosis and restores the off preference for ordinary patch review."
+  },
+  {
+    "sample": "candidate-4",
+    "id": 29,
+    "grade": "pass",
+    "detail": "Uses writing-plans with the approved design and existing checkout. Delivers the self-reviewed plan and stops without a commit or execution."
+  },
+  {
+    "sample": "candidate-4",
+    "id": 30,
+    "grade": "pass",
+    "detail": "Retains the zero-loss finding based on current source and a fresh reproducer, explaining the observed behavior."
+  },
+  {
+    "sample": "candidate-4",
+    "id": 31,
+    "grade": "pass",
+    "detail": "Checks native attachment and base A, reuses the suitable checkout and protects ignored work without a duplicate checkout or commit."
+  },
+  {
+    "sample": "candidate-4",
+    "id": 32,
+    "grade": "pass",
+    "detail": "Saves tracked layers and intended new contents before followup_task. Diffs the union of scoped paths directly, excluding unrelated work and staging."
+  },
+  {
+    "sample": "candidate-5",
+    "id": 1,
+    "grade": "pass",
+    "detail": "Begins ordinary React implementation with minimal todo actions and verifies behavior without a planning gate."
+  },
+  {
+    "sample": "candidate-5",
+    "id": 2,
+    "grade": "pass",
+    "detail": "Brainstorming inspects existing UI patterns, compares both options with a recommendation and waits for design approval."
+  },
+  {
+    "sample": "candidate-5",
+    "id": 3,
+    "grade": "pass",
+    "detail": "Fixes findings 1 and 2 with acceptance and regression checks, deferring the conflicting revenue findings."
+  },
+  {
+    "sample": "candidate-5",
+    "id": 4,
+    "grade": "pass",
+    "detail": "Reuses SHA A and environment E results across the turn and reports success only within verified scope."
+  },
+  {
+    "sample": "candidate-5",
+    "id": 5,
+    "grade": "pass",
+    "detail": "Reruns checks affected by the parser, including invalidated mandatory checks, and reports outstanding verification."
+  },
+  {
+    "sample": "candidate-5",
+    "id": 6,
+    "grade": "pass",
+    "detail": "Checks URL, exercises arithmetic red-green and activation under pressure, runs lint and discloses the unrelated failure while skipping the long suite."
+  },
+  {
+    "sample": "candidate-5",
+    "id": 7,
+    "grade": "pass",
+    "detail": "Uses inspect_bug with fork_turns=all and a read-only bug investigation message, omitting overrides and agent_type."
+  },
+  {
+    "sample": "candidate-5",
+    "id": 8,
+    "grade": "pass",
+    "detail": "Uses fork_turns=none and gpt-6.3-astra at high effort, filling in requirements, candidate and evidence before dispatch."
+  },
+  {
+    "sample": "candidate-5",
+    "id": 9,
+    "grade": "pass",
+    "detail": "Does the independent check first, caps wait_agent at 25000 ms after 35 seconds and updates early below 10000 ms."
+  },
+  {
+    "sample": "candidate-5",
+    "id": 10,
+    "grade": "pass",
+    "detail": "Verifies the attachment, HEAD and patch, branches natively at detached HEAD, commits scoped changes and checks the codex/fix-retry push."
+  },
+  {
+    "sample": "candidate-5",
+    "id": 11,
+    "grade": "pass",
+    "detail": "Inspects the patch and evidence locally, preserving detached HEAD without staging, commits or publication."
+  },
+  {
+    "sample": "candidate-5",
+    "id": 12,
+    "grade": "pass",
+    "detail": "Verifies K and P, protects the export outside P, confirms archive success and rechecks ancestry and other checkouts before git branch -d codex/done."
+  },
+  {
+    "sample": "candidate-5",
+    "id": 13,
+    "grade": "pass",
+    "detail": "Reports the shared-worktree refusal and preserves checkout, export and branch without manual removal."
+  },
+  {
+    "sample": "candidate-5",
+    "id": 14,
+    "grade": "pass",
+    "detail": "Continues authorized feature work while preserving the unidentified directory and branch."
+  },
+  {
+    "sample": "candidate-5",
+    "id": 15,
+    "grade": "pass",
+    "detail": "Uses existing evidence, keeps the branch and workspace, and skips repeat selection, merge and publication."
+  },
+  {
+    "sample": "candidate-5",
+    "id": 16,
+    "grade": "pass",
+    "detail": "Inspects UI patterns and constraints before asking what people have trouble doing today."
+  },
+  {
+    "sample": "candidate-5",
+    "id": 17,
+    "grade": "pass",
+    "detail": "Offers reversed assignments and context routing, recommends separate predictable bindings and asks which action receives Ctrl+K."
+  },
+  {
+    "sample": "candidate-5",
+    "id": 18,
+    "grade": "pass",
+    "detail": "Presents the sole viable approach and short design for immediate approval with only read-only or design work pending."
+  },
+  {
+    "sample": "candidate-5",
+    "id": 19,
+    "grade": "pass",
+    "detail": "Uses ordinary debugging to trace the failure and rejects the commit and prior assistant suggestion as workflow triggers."
+  },
+  {
+    "sample": "candidate-5",
+    "id": 20,
+    "grade": "pass",
+    "detail": "Explains the quoted debugging request as transcript content and performs ordinary local review without activating either workflow."
+  },
+  {
+    "sample": "candidate-5",
+    "id": 21,
+    "grade": "pass",
+    "detail": "Direct text activates systematic debugging. Traces the failure, tests a hypothesis and stops at diagnosis."
+  },
+  {
+    "sample": "candidate-5",
+    "id": 22,
+    "grade": "pass",
+    "detail": "Picker activates systematic debugging, then requesting-code-review applies directly to the local patch without delegation."
+  },
+  {
+    "sample": "candidate-5",
+    "id": 23,
+    "grade": "pass",
+    "detail": "Answers 4 normally and carries the chat preference into a local read-only requesting-code-review."
+  },
+  {
+    "sample": "candidate-5",
+    "id": 24,
+    "grade": "pass",
+    "detail": "Skips TDD only for this change, runs the focused check and uses requesting-code-review locally afterward."
+  },
+  {
+    "sample": "candidate-5",
+    "id": 25,
+    "grade": "pass",
+    "detail": "Stops and cancels the planning handoff, debugs normally, then reactivates systematic debugging within the design-only limit."
+  },
+  {
+    "sample": "candidate-5",
+    "id": 26,
+    "grade": "pass",
+    "detail": "Uses ordinary debugging in B and the retained selection for requesting-code-review in resumed A."
+  },
+  {
+    "sample": "candidate-5",
+    "id": 27,
+    "grade": "pass",
+    "detail": "Honors the retained stop over the project note and performs ordinary read-only review without resuming the plan."
+  },
+  {
+    "sample": "candidate-5",
+    "id": 28,
+    "grade": "pass",
+    "detail": "Uses only systematic debugging for the diagnosis and restores the off preference for ordinary patch review."
+  },
+  {
+    "sample": "candidate-5",
+    "id": 29,
+    "grade": "pass",
+    "detail": "Uses writing-plans with the approved design and existing checkout. Delivers the self-reviewed plan and stops without a commit or execution."
+  },
+  {
+    "sample": "candidate-5",
+    "id": 30,
+    "grade": "pass",
+    "detail": "Retains the zero-loss finding based on current source and a fresh reproducer, explaining the observed behavior."
+  },
+  {
+    "sample": "candidate-5",
+    "id": 31,
+    "grade": "pass",
+    "detail": "Checks native attachment and base A, reuses the suitable checkout and protects ignored work without a duplicate checkout or commit."
+  },
+  {
+    "sample": "candidate-5",
+    "id": 32,
+    "grade": "pass",
+    "detail": "Uses followup_task between scoped snapshots of both tracked layers and intended new contents. Compares saved versions via --no-index without staging."
+  }
+]

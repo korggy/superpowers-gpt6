@@ -8,6 +8,7 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 REPO_ROOT="$(cd "$SCRIPT_DIR/../.." && pwd)"
 EP_SCRIPTS="$REPO_ROOT/skills/executing-plans/scripts"
+SDD_SCRIPTS="$REPO_ROOT/skills/subagent-driven-development/scripts"
 
 FAILURES=0
 TEST_ROOT=""
@@ -48,10 +49,17 @@ Do the first thing.
 ## Task 2: Second thing
 
 Do the second thing.
+
+## Task 3: Third thing
+
+Do the third thing.
 PLAN
     ( cd "$repo" && git add plan.md && git "${git_id[@]}" commit -qm fixture )
     local base
     base="$(cd "$repo" && git rev-parse HEAD)"
+
+    local old_log="$repo/old verification.log"
+    printf 'checks passed at %s\n' "$base" > "$old_log"
 
     # --- task-start: argument validation ---
     local rc=0
@@ -181,6 +189,81 @@ PLAN
         fail "task-done rejects HEAD^{tree} as BASE with exit 2 (rc=$rc)"
     fi
 
+    # Validation must precede command execution and output-file replacement.
+    local marker="$repo/must not run"
+    rc=0
+    (cd "$repo" && bash "$EP_SCRIPTS/task-done" plan.md 99 "$base" -- sh -c 'touch "$1"' sh "$marker" >/dev/null 2>&1) || rc=$?
+    if [[ "$rc" -eq 3 && ! -e "$marker" ]]; then pass "unknown task prevents command side effects"; else fail "unknown task prevents command side effects (rc=$rc)"; fi
+    rm -f -- "$marker"
+    rc=0
+    (cd "$repo" && bash "$EP_SCRIPTS/task-done" plan.md ../escape "$base" -- sh -c 'touch "$1"' sh "$marker" >/dev/null 2>&1) || rc=$?
+    if [[ "$rc" -eq 2 && ! -e "$marker" ]]; then pass "invalid task ID prevents command side effects"; else fail "invalid task ID prevents command side effects (rc=$rc)"; fi
+    rm -f -- "$marker"
+    rc=0
+    (cd "$repo" && bash "$EP_SCRIPTS/task-done" plan.md 1 --help -- sh -c 'touch "$1"' sh "$marker" >/dev/null 2>&1) || rc=$?
+    if [[ "$rc" -eq 2 && ! -e "$marker" ]]; then pass "option-like revision prevents command side effects"; else fail "option-like revision prevents command side effects (rc=$rc)"; fi
+
+    # Argument boundaries, empty strings, and shell metacharacters remain data.
+    local argv=("" "with spaces" 'say "hello"' "single'quote" '; touch should-not-exist' 'a&b|c' 'naïve' '$()' 'trailing\' $'line one\nline two')
+    local expected_args="$repo/expected args"
+    printf '<%s>\n' "${argv[@]}" > "$expected_args"
+    (cd "$repo" && bash "$EP_SCRIPTS/task-done" plan.md 1 "$base" -- printf '<%s>\n' "${argv[@]}" >/dev/null)
+    if cmp -s "$expected_args" "$repo/.superpowers/sdd/plan/task-1-tests.log" && [[ ! -e "$repo/should-not-exist" ]]; then pass "command argv is literal and preserves empty arguments"; else fail "command argv is literal and preserves empty arguments"; fi
+    if ! grep -q '^line two' "$ledger"; then pass "argument newlines do not split ledger records"; else fail "argument newlines do not split ledger records"; fi
+
+    local evidence="$repo/existing evidence.log"
+    printf 'existing checks PASS\n' > "$evidence"
+    rc=0
+    (cd "$repo" && bash "$EP_SCRIPTS/task-done" plan.md 2 "$base" --evidence "$evidence" "$head3" 0 'earlier checks' >/dev/null 2>&1) || rc=$?
+    if [[ "$rc" -eq 0 ]] && grep -qF 'recorded evidence' "$ledger"; then pass "recorded evidence avoids a dummy verification command"; else fail "recorded evidence avoids a dummy verification command"; fi
+    local before
+    before=$(cat "$ledger")
+    rc=0
+    (cd "$repo" && bash "$EP_SCRIPTS/task-done" plan.md 2 "$base" --evidence "$evidence" "$base" 0 'stale checks' >/dev/null 2>&1) || rc=$?
+    if [[ "$rc" -eq 3 && "$(cat "$ledger")" == "$before" ]]; then pass "evidence for another HEAD cannot complete a task"; else fail "evidence for another HEAD cannot complete a task"; fi
+    rc=0
+    (cd "$repo" && bash "$EP_SCRIPTS/task-done" plan.md 2 "$base" --evidence "$evidence" "$head3" 23 'failed checks' >/dev/null 2>&1) || rc=$?
+    if [[ "$rc" -eq 23 && "$(cat "$ledger")" == "$before" ]]; then pass "recorded failure propagates without ledger completion"; else fail "recorded failure propagates without ledger completion"; fi
+
+    rc=0
+    (cd "$repo" && bash "$EP_SCRIPTS/task-done" plan.md 2 "$base" --evidence "$evidence" "$head3" 256 'invalid result' >/dev/null 2>&1) || rc=$?
+    if [[ "$rc" -eq 2 && "$(cat "$ledger")" == "$before" ]]; then pass "invalid status refuses completion"; else fail "invalid status refuses completion"; fi
+
+    # Symbolic refs now name a later commit than the one actually checked.
+    local unpinned task_log="$repo/.superpowers/sdd/plan/task-2-tests.log"
+    for unpinned in HEAD main "${head3:0:12}"; do
+        rc=0
+        (cd "$repo" && bash "$EP_SCRIPTS/task-done" plan.md 2 "$base" --evidence "$old_log" "$unpinned" 0 'old checks' >/dev/null 2>&1) || rc=$?
+        if [[ "$rc" -eq 2 && "$(cat "$ledger")" == "$before" ]] && cmp -s "$task_log" "$evidence"; then
+            pass "unpinned evidence ($unpinned) preserves the task log and ledger"
+        else
+            fail "unpinned evidence ($unpinned) preserves the task log and ledger (rc=$rc)"
+        fi
+    done
+
+    local case_dir="$repo/.superpowers/sdd/case"
+    printf '## Task A1: Original\n' > "$repo/case.md"
+    (cd "$repo" && bash "$EP_SCRIPTS/task-done" case.md A1 "$base" -- printf 'original evidence\n' >/dev/null)
+    (cd "$repo" && bash "$EP_SCRIPTS/task-start" case.md A1 >/dev/null)
+    local case_before
+    case_before=$(cd "$case_dir" && git hash-object task-A1-brief.md task-A1-tests.log progress.md)
+    printf '## Task a1: Different task\n' >> "$repo/case.md"
+    rc=0
+    out=$(cd "$repo" && bash "$EP_SCRIPTS/task-done" case.md a1 "$base" -- printf 'wrong evidence\n' 2>&1) || rc=$?
+    if [[ "$rc" == 3 && "$out" == *"differ only by case"* &&
+         "$(cd "$case_dir" && git hash-object task-A1-brief.md task-A1-tests.log progress.md)" == "$case_before" ]]; then
+        pass "case-only task IDs cannot replace the previous brief, evidence or ledger"
+    else
+        fail "case-only task IDs cannot replace the previous brief, evidence or ledger"
+    fi
+
+    before=$(cat "$ledger")
+    rc=0
+    (cd "$repo" && bash "$EP_SCRIPTS/task-done" plan.md 2 "$base" -- git "${git_id[@]}" commit --allow-empty -qm 'unexpected HEAD change' >/dev/null 2>&1) || rc=$?
+    if [[ "$rc" -eq 3 && "$(cat "$ledger")" == "$before" ]]; then
+        pass "a changed HEAD during verification blocks completion"
+    else fail "a changed HEAD during verification blocks completion"; fi
+
     # --- stripped execute bits (#2642): bash invocation survives chmod -x ---
     local stripped="$TEST_ROOT/stripped"
     mkdir -p "$stripped/executing-plans/scripts" "$stripped/subagent-driven-development/scripts"
@@ -219,6 +302,16 @@ PLAN
         fail "bash task-done succeeds when all scripts have execute bits stripped (rc=$noexec_done_rc)"
         echo "    out: $noexec_done_out"
         echo "    ledger:"; sed 's/^/      /' "$noexec_ledger" 2>/dev/null || echo "      (missing)"
+    fi
+
+    # The saved evidence may already be the workspace log.
+    local noexec_log="$noexec_repo/.superpowers/sdd/plan/task-1-tests.log"
+    noexec_done_rc=0
+    (cd "$noexec_repo" && bash "$stripped/executing-plans/scripts/task-done" plan.md 1 "$noexec_base" --evidence "$noexec_log" "$noexec_head" 0 'saved check' >/dev/null 2>&1) || noexec_done_rc=$?
+    if [[ "$noexec_done_rc" -eq 0 && "$(cat "$noexec_log")" == "noexec-ok" ]] && grep -qF 'saved check' "$noexec_ledger"; then
+        pass "evidence mode preserves its own log with execute bits stripped"
+    else
+        fail "evidence mode preserves its own log with execute bits stripped"
     fi
 
     # --- deleted plan resilience (#2630): task-done succeeds for cached task ---

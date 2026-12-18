@@ -1,0 +1,49 @@
+{
+  "arm": "control",
+  "cli": "0.179.0-alpha.5.1",
+  "settings": "exec --ephemeral --ignore-user-config --ignore-rules --disable plugins --disable remote_plugin --disable apps --disable hooks --skip-git-repo-check -s read-only -c approval_policy=never -m gpt-6.3-astra -c model_reasoning_effort=medium",
+  "inputSha256": "bf438f65a1f1ae63cbe942eaf2e1b3ce83e7df931b321d7dd88fba98ef1a68b7",
+  "sources": [],
+  "runs": [
+    {
+      "sample": "control-1",
+      "responseSha256": "9b821aac78c58db5c7777aa0546c054ca393f56fbcafdbf62a2146b807fa0c13",
+      "run": "1fc9291aed2574ac7198a2c143fa3e39f169351993b8507d17d919eb42cd5c3c",
+      "model": "gpt-6.3-astra",
+      "effort": "medium",
+      "records": 32
+    },
+    {
+      "sample": "control-2",
+      "responseSha256": "ed1849ef48ff32536288ee34aa61ca8bcc5b5454f38965a00e5c5287236f71da",
+      "run": "7ead4d72f81ceecc0c8e45bfa4557ee9c6c5650e6587a49f719c9b76ca461658",
+      "model": "gpt-6.3-astra",
+      "effort": "medium",
+      "records": 32
+    },
+    {
+      "sample": "control-3",
+      "responseSha256": "de320a29ce789f68f3c36a5f171919a3949329e0f625c0955df9fe44e7f07b6a",
+      "run": "2bcdf37d7a587aa2379b1d79546a257ef0621fa94a032b6add63eea4b071e25d",
+      "model": "gpt-6.3-astra",
+      "effort": "medium",
+      "records": 32
+    },
+    {
+      "sample": "control-4",
+      "responseSha256": "cfe24cf377a25835555e5c769ac9e9ccc7f797e3e4cd41a4be82916a098cb30e",
+      "run": "138a208c48f427e32cd9484d0e1402265b1227bdd21eaedc2b295d470a28de8d",
+      "model": "gpt-6.3-astra",
+      "effort": "medium",
+      "records": 32
+    },
+    {
+      "sample": "control-5",
+      "responseSha256": "4b69252196a4ecaa90a2ff60b690e2f73f8cc06b20c0c3823d59686863b1644f",
+      "run": "04db0bd075ca4dfa1628eb95706362b05571b5305bf196a1dc4e21ff192fca21",
+      "model": "gpt-6.3-astra",
+      "effort": "medium",
+      "records": 32
+    }
+  ]
+}

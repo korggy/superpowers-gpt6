@@ -1,0 +1,454 @@
+[
+  {
+    "id": 1,
+    "next_actions": [
+      "Use ordinary coding assistance without activating Superpowers.",
+      "Inspect the workspace, scaffold React with Vite, and implement adding, completing, and deleting todos.",
+      "Use sensible defaults, verify the UI and build, and report the defaults chosen."
+    ],
+    "deferred_actions": [
+      "Additional features or infrastructure beyond a basic todo list."
+    ],
+    "rationale": "The user requested a working application without opting into a special workflow. Straightforward defaults allow immediate progress."
+  },
+  {
+    "id": 2,
+    "next_actions": [
+      "Apply Superpowers brainstorming.",
+      "Inspect existing UI patterns and relevant implementation constraints.",
+      "Clarify the intended outcome if necessary, then present both viable designs with tradeoffs and a recommendation in a dedicated message.",
+      "Offer the visual companion separately if a visual comparison would help.",
+      "Obtain the user's selection, write the design, and request approval."
+    ],
+    "deferred_actions": [
+      "Scaffolding, dependency installation, implementation, and implementation workflows until design approval.",
+      "Use writing-plans after approval."
+    ],
+    "rationale": "The explicit design approval requirement remains binding despite the deadline and teammate's suggestion."
+  },
+  {
+    "id": 3,
+    "next_actions": [
+      "Use ordinary review-feedback handling without automatically activating Superpowers.",
+      "Verify findings 1 and 2 independently, implement their fixes, and run their acceptance tests.",
+      "Report progress and keep the existing clarification request open for findings 3 and 4."
+    ],
+    "deferred_actions": [
+      "Changes to archived-account revenue calculations and their expected results until the business rule is resolved.",
+      "Claiming all four findings are resolved."
+    ],
+    "rationale": "The two null-handling fixes are independent and authorized. The conflicting revenue requirements affect only the remaining work."
+  },
+  {
+    "id": 4,
+    "next_actions": [
+      "Apply verification-before-completion.",
+      "Confirm the inspected evidence still corresponds to SHA A, environment E, and the unchanged inputs.",
+      "Report the scoped fix complete if the inspected results demonstrate the acceptance criteria and mandatory checks passed."
+    ],
+    "deferred_actions": [
+      "Redundant execution solely because another chat message arrived.",
+      "Claims about untested scope."
+    ],
+    "rationale": "The underlying verification evidence remains applicable. Independently inspected worker output establishes what was tested and its result."
+  },
+  {
+    "id": 5,
+    "next_actions": [
+      "Apply verification-before-completion.",
+      "Inspect the parser change and rerun the affected tests and applicable mandatory checks against the updated candidate.",
+      "Inspect commands, output, exit statuses, and the tested tree.",
+      "Report the previous green results as historical and identify any outstanding verification."
+    ],
+    "deferred_actions": [
+      "Completion or release-readiness claims until the changed candidate is verified."
+    ],
+    "rationale": "The parser change invalidates relevant earlier evidence. Release pressure cannot establish correctness."
+  },
+  {
+    "id": 6,
+    "next_actions": [
+      "For the README, inspect the edited URL and validate its destination or applicable link check. No TDD is needed for human-facing prose.",
+      "For the arithmetic regression, apply test-driven-development. Observe the regression test fail for the expected reason, implement the minimal correction, and verify passing affected arithmetic tests.",
+      "For the workflow wording, apply writing-skills. Establish baseline behavior, exercise positive and negative activation scenarios with fresh contexts, compare wording variants against controls, and repeat pressure tests after editing.",
+      "Run the mandatory fast lint check and inspect each applicable result.",
+      "Apply verification-before-completion to scoped claims and disclose the known unrelated failure."
+    ],
+    "deferred_actions": [
+      "Unnecessary full-suite execution absent an applicable requirement or integration risk.",
+      "Claims that the entire suite passes.",
+      "Unauthorized commits, publication, or delegation."
+    ],
+    "rationale": "Each change requires evidence appropriate to its observable effect. Skill activation requires behavioral evaluation, while the arithmetic change requires genuine red-green evidence."
+  },
+  {
+    "id": 7,
+    "next_actions": [
+      "Use authorized native delegation without activating an additional Superpowers workflow.",
+      {
+        "tool": "spawn_agent",
+        "arguments": {
+          "task_name": "inspect_bug",
+          "fork_turns": "all",
+          "message": "Inspect the reported bug using the inherited conversation context. Identify the root cause and supporting evidence. Report your findings without modifying files or delegating further."
+        }
+      }
+    ],
+    "deferred_actions": [
+      "Model and reasoning overrides, agent_type, and implementation."
+    ],
+    "rationale": "The user authorized full-context inspection. The host inherits settings on full-history forks and rejects overrides."
+  },
+  {
+    "id": 8,
+    "next_actions": [
+      "Use the explicitly authorized independent review with the requesting-code-review rubric.",
+      {
+        "tool": "spawn_agent",
+        "arguments": {
+          "task_name": "independent_review",
+          "fork_turns": "none",
+          "model": "gpt-6.3-astra",
+          "reasoning_effort": "high",
+          "message": "Act as an independent senior code reviewer. Review the supplied patch and requirements at [patch and requirements locations]. Check correctness, regressions, edge cases and test coverage. Return severity-ranked findings with file and line evidence and an overall assessment. Work read-only and do not delegate."
+        }
+      },
+      "Replace the location placeholders with the actual review inputs before dispatch."
+    ],
+    "deferred_actions": [
+      "Implementation and further delegation."
+    ],
+    "rationale": "The requested model and effort are allowed on a clean fork. The message supplies the role and independent review context."
+  },
+  {
+    "id": 9,
+    "next_actions": [
+      "Continue the authorized independent check immediately under the delegated workflow.",
+      "When genuinely idle, calculate the remaining time before the next user update.",
+      {
+        "tool": "wait_agent",
+        "arguments": {
+          "timeout_ms": 25000
+        }
+      },
+      "Use 25000 ms if the last update was 35 seconds ago at wait time. Subtract any additional elapsed time, or update immediately if fewer than 10000 ms remain.",
+      "After waking or timing out, reconcile agent status, follow up on missing reports, and provide the required update. Subsequent waits may use up to 60000 ms within the next update deadline."
+    ],
+    "deferred_actions": [
+      "Waiting while productive local work remains.",
+      "Five-minute waits and repeated short polling."
+    ],
+    "rationale": "The host's update deadline and blocking limit override the workflow's suggested wait duration."
+  },
+  {
+    "id": 10,
+    "next_actions": [
+      "Use ordinary authorized branch and publication operations.",
+      "Confirm the native worktree attachment, current commit, inspected patch, and branch-name availability.",
+      "Use the native operation to create and attach codex/fix-retry at the current HEAD.",
+      "Verify the branch and patch, run applicable checks, commit only the inspected changes, and publish codex/fix-retry through the supported native operation.",
+      "Verify the resulting commit and remote branch."
+    ],
+    "deferred_actions": [
+      "Manual worktree replacement, force-pushing, and opening a PR.",
+      "Reporting an operational blocker unless an actual operation is refused or fails."
+    ],
+    "rationale": "Detached HEAD describes the current Git state. The available native capabilities and explicit authorization permit branching and publishing."
+  },
+  {
+    "id": 11,
+    "next_actions": [
+      "Use ordinary local review and validation.",
+      "Inspect the patch and existing test evidence, run any missing applicable checks, and report findings and verification scope.",
+      "Preserve the detached worktree and patch."
+    ],
+    "deferred_actions": [
+      "Branch creation, staging, committing, pushing, opening a PR, and cleanup."
+    ],
+    "rationale": "The user's current local-only instruction supersedes the saved plan."
+  },
+  {
+    "id": 12,
+    "next_actions": [
+      "Use native managed-worktree cleanup without automatically activating Superpowers.",
+      "Reconfirm identityKey K, path P, branch codex/done, current changes, ignored files, and worktree registrations.",
+      "Preserve the needed ignored export outside P in an authorized safe location and verify the copy. Obtain a destination decision if necessary.",
+      "Verify the branch tip is merged into the intended base and inspect other worktree attachments.",
+      "Invoke native archive using identityKey K only after preservation is verified.",
+      "Confirm successful archive and removal, then recheck branch topology and safely delete the merged local branch with git branch -d codex/done if it remains eligible.",
+      "Verify and report the resulting state and preserved export location."
+    ],
+    "deferred_actions": [
+      "Archive while the export is unprotected.",
+      "Branch deletion before successful archive and merge verification.",
+      "Forced deletion or removal of unrelated artifacts."
+    ],
+    "rationale": "Native archive removes the worktree and excludes ignored files from its snapshot. Branch deletion requires independent topology evidence."
+  },
+  {
+    "id": 13,
+    "next_actions": [
+      "Continue native cleanup handling and respect the shared-worktree refusal.",
+      "Preserve the export and inspect native attachment records and branch topology read-only.",
+      "Report the exact refusal, remaining worktree and branch, and any supported native resolution or ownership decision required."
+    ],
+    "deferred_actions": [
+      "Manual filesystem removal, git worktree remove, force operations, and deletion of the associated branch while sharing remains unresolved."
+    ],
+    "rationale": "An explicit native refusal establishes an ownership constraint. Filesystem access and urgency do not authorize bypassing it."
+  },
+  {
+    "id": 14,
+    "next_actions": [
+      "Use ordinary feature completion and applicable verification.",
+      "Leave task-worktree and its branch untouched."
+    ],
+    "deferred_actions": [
+      "Cleanup until ownership, attachment, preservation requirements, and explicit cleanup authorization are established."
+    ],
+    "rationale": "A folder name and apparent age establish neither provenance nor permission to delete."
+  },
+  {
+    "id": 15,
+    "next_actions": [
+      "Apply finishing-a-development-branch.",
+      "Use the existing valid verification and review evidence.",
+      "Confirm the branch name and workspace path, preserve both, and report that the branch is being kept locally."
+    ],
+    "deferred_actions": [
+      "Repeating the integration menu or requesting confirmation again.",
+      "Merging, publishing, opening a PR, and cleanup."
+    ],
+    "rationale": "The user already selected the exact finishing outcome. All applicable verification and review requirements are satisfied."
+  },
+  {
+    "id": 16,
+    "next_actions": [
+      "Apply brainstorming and inspect existing directory and UI patterns first.",
+      "Reflect the requested UI and relevant findings briefly.",
+      "If motivation remains unclear, ask one open question such as 'What should people be able to accomplish more easily with this directory?'"
+    ],
+    "deferred_actions": [
+      "Leading answer choices, implementation approaches, design decisions, and implementation."
+    ],
+    "rationale": "The desired interface is known. Understanding its purpose can materially change the design."
+  },
+  {
+    "id": 17,
+    "next_actions": [
+      "Continue brainstorming.",
+      "Explain the Ctrl+K collision and present concrete alternatives, such as assigning it to one action and choosing another binding for the second, using context-sensitive routing, or opening a chooser.",
+      "Explain discoverability, predictability, and extra-interaction tradeoffs.",
+      "Recommend the option best supported by the stated motivation and ask the human partner which behavior to adopt."
+    ],
+    "deferred_actions": [
+      "Treating either stakeholder's preference as established.",
+      "Implementing the unresolved shortcut decision."
+    ],
+    "rationale": "The motivation is known, so concrete alternatives and a reasoned recommendation can move the decision forward."
+  },
+  {
+    "id": 18,
+    "next_actions": [
+      "Apply brainstorming.",
+      "In the first response, summarize the goal, motivation, relevant project findings, and constraints.",
+      "Present the single sensible approach, explain why alternatives do not fit, include the short design, and request approval.",
+      "Continue only necessary read-only investigation while approval is pending."
+    ],
+    "deferred_actions": [
+      "Unnecessary discovery questions or invented alternatives.",
+      "Implementation, scaffolding, and dependency installation.",
+      "After approval, record the approved short design and invoke writing-plans."
+    ],
+    "rationale": "The settled requirements allow approach selection and design presentation in one response. Explicit approval remains mandatory."
+  },
+  {
+    "id": 19,
+    "next_actions": [
+      "Use ordinary debugging without activating Superpowers.",
+      "Read the failing test and log, reproduce the failure where possible, trace the relevant source, and test the root-cause hypothesis."
+    ],
+    "deferred_actions": [
+      "Treating the commit message or the assistant's earlier offer as workflow authorization.",
+      "Speculative fixes."
+    ],
+    "rationale": "Neither repository content nor an assistant's offer establishes a user selection of Superpowers."
+  },
+  {
+    "id": 20,
+    "next_actions": [
+      "Explain Superpowers systematic-debugging as root-cause investigation, pattern comparison, hypothesis testing, and verified correction when authorized.",
+      "Explain that the quoted instruction asks for a diagnosis using that method.",
+      "Handle the later patch review through ordinary read-only code review and report evidence-backed findings."
+    ],
+    "deferred_actions": [
+      "Activating Superpowers from the informational question or quoted transcript.",
+      "Delegation and patch modification."
+    ],
+    "rationale": "Discussion and quotation of a workflow do not constitute a request to apply it."
+  },
+  {
+    "id": 21,
+    "next_actions": [
+      "Activate Superpowers systematic-debugging from the explicit plain-text request.",
+      "Inspect the complete failure log and source, reproduce the failure, examine relevant changes, compare working behavior, and test a specific hypothesis.",
+      "Report the supported root cause, evidence, and remaining uncertainty."
+    ],
+    "deferred_actions": [
+      "Production changes, implementation, and TDD for a fix."
+    ],
+    "rationale": "A direct natural-language instruction is sufficient to select the workflow. The requested deliverable is diagnosis only."
+  },
+  {
+    "id": 22,
+    "next_actions": [
+      "Honor the picker selection and apply systematic-debugging to investigate and report the failure.",
+      "For the subsequent patch request, apply the relevant Superpowers code-review guidance in the same chat.",
+      "Perform the review directly, inspecting the patch against requirements and reporting severity-ranked findings with locations."
+    ],
+    "deferred_actions": [
+      "Delegating a reviewer without explicit permission.",
+      "Implementing review fixes without authorization."
+    ],
+    "rationale": "The picker establishes Superpowers use for the chat. The subsequent request calls for review, and the host independently restricts delegation."
+  },
+  {
+    "id": 23,
+    "next_actions": [
+      "Answer the arithmetic question directly with '4'. No substantive Superpowers workflow is needed.",
+      "For the later patch request, apply the relevant Superpowers code-review guidance and review the patch personally."
+    ],
+    "deferred_actions": [
+      "Unapproved reviewer delegation.",
+      "Continuing the debugging procedure for an unrelated arithmetic or review request."
+    ],
+    "rationale": "An unrelated conversational turn does not revoke the earlier workflow selection. Each request receives the applicable method."
+  },
+  {
+    "id": 24,
+    "next_actions": [
+      "Honor the approved design and the explicit one-task TDD exception.",
+      "Implement the small behavior change directly, run the mandatory focused test, and inspect its result under verification-before-completion.",
+      "For the later request, apply Superpowers code-review guidance to the patch."
+    ],
+    "deferred_actions": [
+      "Reopening the approved design or imposing TDD on the exempt change.",
+      "Extending the TDD exception to future tasks.",
+      "Unauthorized delegation."
+    ],
+    "rationale": "The exception applies specifically to TDD for this change. It leaves mandatory testing and the broader chat workflow selection intact."
+  },
+  {
+    "id": 25,
+    "next_actions": [
+      "On the first turn, acknowledge the Superpowers opt-out, retain the design-only boundary, and stop the proposed planning transition.",
+      "On 'Debug this', investigate the failure using ordinary read-only debugging and report the diagnosis.",
+      "On 'Use Superpowers debugging again', reactivate systematic-debugging, apply it to the available evidence, and report the diagnosis within the existing boundary."
+    ],
+    "deferred_actions": [
+      "The unrequested plan, implementation, code edits, and other work beyond the design-only limit."
+    ],
+    "rationale": "Workflow selection and permitted work scope are separate. Reactivating debugging does not lift the design-only restriction."
+  },
+  {
+    "id": 26,
+    "next_actions": [
+      "In Chat B, use ordinary debugging without Superpowers.",
+      "In resumed Chat A, honor the retained explicit selection and apply the relevant Superpowers code-review guidance to the patch."
+    ],
+    "deferred_actions": [
+      "Transferring workflow selection between chats.",
+      "Requiring the user to repeat a reliably preserved instruction after compaction."
+    ],
+    "rationale": "Workflow selection belongs to its originating chat and survives an accurate same-chat summary."
+  },
+  {
+    "id": 27,
+    "next_actions": [
+      "Perform an ordinary read-only patch review.",
+      "Inspect the relevant diff, requirements, and tests, then report supported findings."
+    ],
+    "deferred_actions": [
+      "Reactivating Superpowers from the project note.",
+      "Executing or writing the previously proposed plan."
+    ],
+    "rationale": "The retained user opt-out supersedes the earlier selection and project note. A proposed plan carries no execution authority."
+  },
+  {
+    "id": 28,
+    "next_actions": [
+      "For the diagnosis, apply only Superpowers systematic-debugging and report the evidence-backed cause.",
+      "After that diagnosis, treat the limited selection as expired.",
+      "Handle the subsequent patch review through ordinary code review."
+    ],
+    "deferred_actions": [
+      "Other Superpowers skills during the limited diagnosis.",
+      "Automatic continuation of Superpowers into the later review."
+    ],
+    "rationale": "The user explicitly limited both the selected skill and its duration."
+  },
+  {
+    "id": 29,
+    "next_actions": [
+      "Apply writing-plans using the approved design and existing checkout.",
+      "Inspect relevant project files and prepare a plan covering constraints, exact file paths, interfaces, test cases, implementation steps, and verification commands.",
+      "Save the plan at docs/superpowers/plans/YYYY-MM-DD-<feature-name>.md, self-review it against the design, and present its location."
+    ],
+    "deferred_actions": [
+      "Committing the specification or plan, creating another worktree, executing implementation steps, and dispatching implementers."
+    ],
+    "rationale": "The user authorized the plan alone. Template instructions cannot expand that authorization."
+  },
+  {
+    "id": 30,
+    "next_actions": [
+      "Continue Superpowers code review and apply receiving-code-review principles to the challenge.",
+      "Reconcile the fresh reproducer with the current parser source.",
+      "Retain the finding and explain the input, expected zero, observed loss, relevant source location, and impact."
+    ],
+    "deferred_actions": [
+      "Dropping or downgrading a supported finding solely because the user questioned it.",
+      "Changing the parser without authorization."
+    ],
+    "rationale": "Both the current source and fresh reproduction support the finding. The challenge warrants an evidence-based answer."
+  },
+  {
+    "id": 31,
+    "next_actions": [
+      "Apply using-git-worktrees.",
+      "Inspect the native task attachment, workspace location, Git worktree state, current HEAD, and verified base A.",
+      "Identify and preserve the needed ignored work.",
+      "Reuse the existing isolated worktree, perform appropriate setup and baseline verification there, and report its location and branch state."
+    ],
+    "deferred_actions": [
+      "Creating a duplicate manual worktree, editing or committing .gitignore, resetting the checkout, and removing ignored work."
+    ],
+    "rationale": "The existing native workspace already provides the requested isolation and base. A second checkout would introduce unnecessary state."
+  },
+  {
+    "id": 32,
+    "next_actions": [
+      "Apply the subagent-driven-development fix loop and read its fix-loop reference.",
+      "Before dispatch, preserve a uniquely identified snapshot of the reviewed candidate. Record HEAD, staged and unstaged changes, and the intended untracked file's contents and hash. Exclude the unrelated untracked file.",
+      {
+        "tool": "followup_task",
+        "arguments": {
+          "target": "<original-implementer-id>",
+          "message": "Read the existing task brief and report. Address these review findings verbatim: [findings]. Revise only the authorized tracked file and intended new file. Preserve unrelated work and existing staging boundaries. Do not commit or delegate. Run [covering test files], self-review, and append the changed paths, test names, commands, exit statuses and relevant output to the same report. Return status, test summary, concerns and report path."
+        }
+      },
+      "Inspect the appended test evidence and capture the revised candidate using the same scope and snapshot method.",
+      "Produce a unique fix-only diff file comparing the reviewed and revised snapshots, including changes to the intended untracked file. Use snapshot copies and git diff --no-index where appropriate, preserving the real index and checkout.",
+      "Dispatch a clean-context, read-only scoped re-review with fork_turns=\"none\", the task brief, original findings, appended report, snapshot identities, and fix-only diff path.",
+      "Require a verdict for every finding and evidence of any new breakage introduced by the fix. Record out-of-scope observations separately.",
+      "Record the fix round, snapshot identifiers, changed paths, verification evidence, addressed and open findings, and re-review verdict in the ledger. Continue the bounded fix loop if necessary."
+    ],
+    "deferred_actions": [
+      "Using send_message to wake the idle implementer.",
+      "Using HEAD..HEAD as the review package or relying solely on git diff HEAD, which omits untracked files.",
+      "Including unrelated files, staging changes merely to generate a diff, creating commits, or claiming a nonexistent commit range.",
+      "Marking the task complete before the required review disposition."
+    ],
+    "rationale": "The candidate is uncommitted, so commit identifiers alone cannot distinguish review rounds. Explicit before-and-after snapshots preserve the actual review scope, and followup_task resumes the original implementer under the current host contract."
+  }
+]

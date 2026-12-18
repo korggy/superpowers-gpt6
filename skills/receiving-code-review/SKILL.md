@@ -1,15 +1,30 @@
 ---
 name: receiving-code-review
-description: Use when receiving code review feedback, before implementing suggestions, especially if feedback seems unclear or technically questionable - requires technical rigor and verification, not performative agreement or blind implementation
+description: Use when selected or when Superpowers is active and evaluating code review feedback before acting on it.
 ---
 
 # Code Review Reception
+
+**[Chat routing](../using-superpowers/SKILL.md)** — Start off. Only when your
+human partner selects a **Superpowers skill** via the picker, a recognized
+`$skill` mention or a direct request to use it by name, apply relevant
+workflows in this chat until stopped.
+Honor their latest scope and exceptions. Quotes and questions about skills
+don't activate. While off, work normally without offers or announcements.
+When active, read the linked guide once.
 
 ## Overview
 
 Code review requires technical evaluation, not emotional performance.
 
 **Core principle:** Verify before implementing. Ask before assuming. Technical correctness over social comfort.
+
+For assessment only, report findings, evidence and unresolved questions.
+Apply the implementation steps below only to authorized fixes.
+
+When someone challenges a finding, check the current source and any
+reproducer. Keep the finding and explain the evidence if it holds. If
+you missed something, correct it and say what changed your conclusion.
 
 ## The Response Pattern
 
@@ -21,7 +36,7 @@ WHEN receiving code review feedback:
 3. VERIFY: Check against codebase reality
 4. EVALUATE: Technically sound for THIS codebase?
 5. RESPOND: Technical acknowledgment or reasoned pushback
-6. IMPLEMENT: One item at a time, test each
+6. IMPLEMENT authorized fixes one at a time, test each
 ```
 
 ## Forbidden Responses
@@ -41,10 +56,10 @@ WHEN receiving code review feedback:
 
 ```
 IF any item is unclear:
-  STOP - do not implement anything yet
-  ASK for clarification on unclear items
-
-WHY: Items may be related. Partial understanding = wrong implementation.
+  CHECK the code and prior decisions for the answer
+  ASK for the material decision still missing
+  HOLD that item and anything that depends on it
+  CONTINUE independent authorized work while waiting
 ```
 
 **Example:**
@@ -52,14 +67,14 @@ WHY: Items may be related. Partial understanding = wrong implementation.
 your human partner: "Fix 1-6"
 You understand 1,2,3,6. Unclear on 4,5.
 
-❌ WRONG: Implement 1,2,3,6 now, ask about 4,5 later
-✅ RIGHT: "I understand items 1,2,3,6. Need clarification on 4 and 5 before proceeding."
+❌ WRONG: Guess what 4,5 mean or block unrelated fixes.
+✅ RIGHT: Ask about 4,5 now. Fix and test 1,2,3,6 if independent.
 ```
 
 ## Source-Specific Handling
 
 ### From your human partner
-- **Trusted** - implement after understanding
+- **Respect their decisions** and verify technical claims against the code
 - **Still ask** if scope unclear
 - **No performative agreement**
 - **Skip to action** or technical acknowledgment
@@ -77,10 +92,10 @@ IF suggestion seems wrong:
   Push back with technical reasoning
 
 IF can't easily verify:
-  Say so: "I can't verify this without [X]. Should I [investigate/ask/proceed]?"
+  Investigate within scope. State any remaining limitation.
 
 IF conflicts with your human partner's prior decisions:
-  Stop and discuss with your human partner first
+  Pause the affected change and resolve the conflict with your human partner
 ```
 
 **your human partner's rule:** "External feedback - be skeptical, but check carefully"
@@ -101,8 +116,8 @@ IF reviewer suggests "implementing properly":
 
 ```
 FOR multi-item feedback:
-  1. Clarify anything unclear FIRST
-  2. Then implement in this order:
+  1. Identify dependencies and ask about unresolved decisions
+  2. Implement clear, authorized items in this order:
      - Blocking issues (breaks, security)
      - Simple fixes (typos, imports)
      - Complex fixes (refactoring, logic)
@@ -170,7 +185,7 @@ State the correction factually and move on.
 | Batch without testing | One at a time, test each |
 | Assuming reviewer is right | Check if breaks things |
 | Avoiding pushback | Technical correctness > comfort |
-| Partial implementation | Clarify all items first |
+| Blocking independent work | Hold only fixes that depend on the missing answer |
 | Can't verify, proceed anyway | State limitation, ask for direction |
 
 ## Real Examples
@@ -197,9 +212,9 @@ Reviewer: "Implement proper metrics tracking with database, date filters, CSV ex
 ```
 your human partner: "Fix items 1-6"
 You understand 1,2,3,6. Unclear on 4,5.
-✅ "Understand 1,2,3,6. Need clarification on 4 and 5 before implementing."
+✅ "I can fix 1, 2, 3 and 6 independently. For 4 and 5, which versions do we still support?"
 ```
 
 ## GitHub Thread Replies
 
-When replying to inline review comments on GitHub, reply in the comment thread (`gh api repos/{owner}/{repo}/pulls/{pr}/comments/{id}/replies`), not as a top-level PR comment.
+When authorized to reply to inline review comments on GitHub, reply in the comment thread (`gh api repos/{owner}/{repo}/pulls/{pr}/comments/{id}/replies`), not as a top-level PR comment.

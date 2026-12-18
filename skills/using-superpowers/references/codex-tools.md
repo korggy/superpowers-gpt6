@@ -1,109 +1,94 @@
-## Subagent dispatch requires multi-agent support
+# Codex tool contracts
 
-Which tools you get depends on the multi-agent version your model
-preset selects (current presets run V2; older ones run V1). Trust your
-actual tool list over any table — including this one — when they
-disagree.
+Use the current tool catalog, including deferred tools, and inspect the
+schema before acting. Capabilities vary across sessions. Tool availability
+and workflow selection grant no extra authority. Keep personal configuration
+unchanged.
 
-- **Spawning:** give children a clean context with
-  `spawn_agent {fork_turns: "none"}`; the default `"all"` copies your
-  entire transcript into the child. On Codex 0.145+, role files under
-  `~/.codex/agents/` attach to isolated forks via `agent_type`.
-  Full-history forks (`fork_turns: "all"`) reject `model`,
-  `reasoning_effort`, and `agent_type` overrides — use
-  `fork_turns: "none"`.
-- **Fix rounds:** resume the implementer with `followup_task` — it
-  delivers your message, triggers a turn, and transparently reloads a
-  child the harness evicted. Never dispatch a fresh implementer on the
-  theory that a spawned agent cannot be messaged again; on V2 it
-  always can.
-- **Lifecycle:** V2 has no `close_agent`. Finished children are
-  evicted automatically when slots are needed; leaving them unclosed
-  costs nothing. Only V1 sessions have `close_agent` — there, close
-  reviewers when their review returns, and close each implementer
-  after its task's review passes.
-- **Model names:** never copy a model name from a skill, table, or old
-  session into `spawn_agent` without checking it against your current
-  spawn allowlist — V2 accepts only V2-capable presets and hard-errors
-  on the rest.
+## Subagent dispatch
+
+Delegate only within the current assignment and host rules. Put the role,
+scope, inputs, permissions and requested report in `message`. Supply a
+`task_name` when required. Omit unsupported fields such as `agent_type`.
+
+- Inherit model and reasoning settings by default. For full history use
+  `fork_turns: "all"` and omit overrides. Full-history forks reject
+  `model`, `reasoning_effort` and role overrides.
+- For isolated tasks and independent reviews use `fork_turns: "none"` with
+  a self-contained brief. Only pass settings explicitly requested and
+  supported by the current allowlist. If history and override requirements
+  conflict, resolve that conflict before dispatch.
+- Keep the original implementer for fixes. Where available, `followup_task`
+  delivers the finding and starts a turn even when idle. `send_message`
+  alone cannot wake an idle implementer. Use only available lifecycle tools.
+  If the implementer cannot be resumed, report the limitation before
+  assigning an authorized replacement.
 
 ## Waiting on children
 
-`wait_agent` is an event subscription, not a poll: a long wait wakes
-the moment a child produces mailbox activity, with the same latency as
-a short one. Short-timeout polling buys nothing and costs a tool call —
-and a context rebill — per poll. In measured sessions, roughly
-two-thirds of all wait calls were short polls that timed out.
+Do independent authorized work first. When idle, use the event wait
+(`wait_agent` where available). Choose a supported `timeout_ms` within
+the host's blocking limit and time remaining before your next required
+update. For example, 35 seconds into a 60-second update window leaves at
+most 25000 ms. If the minimum wait won't fit, update first. On wake handle
+new results or instructions. Reconcile a missing report when needed.
+Avoid repeated status polling.
 
-- While you still have local work, do not wait at all. A completed
-  child's final answer is pushed into your mailbox and arrives with
-  your next turn.
-- When you are genuinely idle with children outstanding, wait in
-  bounded stretches: `wait_agent` with `timeout_ms` 300000-600000
-  (5-10 minutes). After each stretch — wake or timeout — post one
-  status line, run `list_agents`, and chase any child that finished
-  without reporting. Never stack polls shorter than five minutes; the
-  event subscription wakes a bounded stretch just as fast as a short
-  one.
-- Completion mail cannot wake an idle controller (it is delivered
-  without triggering a turn); covering that idle window is
-  `wait_agent`'s only job. A stretch that times out with no activity
-  is your cue to reconcile, not to shorten the next stretch.
+## Environment detection
 
-## Model routing on spawns
+Use the read-only Git inspection in
+[superpowers-gpt6:using-git-worktrees](../../using-git-worktrees/SKILL.md#step-0-detect-existing-isolation).
+Different Git/common directories require the submodule guard before being
+treated as a linked worktree. An empty branch name means detached HEAD:
+no branch is checked out. It proves neither ownership, sandbox restrictions,
+nor permission to publish.
 
-Every `spawn_agent` you issue — including when you are yourself a
-spawned child running a fan-out — sets `model` AND `reasoning_effort`
-explicitly, per the Model Selection rules of the skill you are
-executing. Setting `model` alone is a trap: the child's effort
-silently resets to that model's default, not to yours.
+Establish provenance from the host's worktree records or the session's
+creation record. Establish capabilities from current tools, permissions,
+and observed results. Establish authorization from the human's request and
+applicable instructions, independently of Git state.
 
-Ask your human partner to add a machine-level backstop to
-`~/.codex/config.toml` so any spawn that slips through still routes to
-a deliberate tier instead of silently inheriting the session's most
-expensive model:
+## Native worktree setup
 
-```toml
-[agents]
-default_subagent_model = "<a mid-tier model from your spawn allowlist>"
-default_subagent_reasoning_effort = "medium"
-```
+1. Inspect current attachments (for example, `list_artifacts` if offered).
+   Match task, repository, path, intended revision and local changes.
+   Reuse a suitable checkout. Record identity and path.
+2. When authorized, prefer native tools for the needed operation.
+   `attach_worktree` can attach an existing checkout where supported.
+   For a new one, supply the verified commit to `create_worktree` as
+   `ref` if supported. Check what will be copied and preserve uncommitted
+   and ignored work in the original checkout.
+3. For a pending operation, use the returned `operationId` with the host's
+   status tool until confirmed. Space unchanged checks farther apart.
+   Use the returned workspace path for all subsequent commands, even if
+   the shell didn't move. Verify the base before setup or edits.
+4. If native creation is unavailable and manual creation is authorized,
+   explain before writing that Codex App may keep its diff, branch and PR
+   controls bound to the original checkout. Confirm any required attachment.
+   A native refusal blocks that operation. Never bypass it with Git.
 
-## Environment Detection
+## Codex app finishing
 
-Skills that create worktrees or finish branches should detect their
-environment with read-only git commands before proceeding:
+Honor an already authorized integration choice subject to remaining review
+and approval requirements. If a named branch is necessary and authorized,
+prefer native controls where available. If blocked, preserve the work
+and report the actual limitation. Use the current PR attachment contract
+(e.g. `attach_pull_request` by URL) when applicable.
 
-```bash
-GIT_DIR=$(cd "$(git rev-parse --git-dir)" 2>/dev/null && pwd -P)
-GIT_COMMON=$(cd "$(git rev-parse --git-common-dir)" 2>/dev/null && pwd -P)
-BRANCH=$(git branch --show-current)
-```
+### Native worktree cleanup
 
-- `GIT_DIR != GIT_COMMON` → already in a linked worktree (skip creation)
-- `BRANCH` empty → detached HEAD (cannot branch/push/PR from sandbox)
-
-See `using-git-worktrees` Step 0 and `finishing-a-development-branch`
-Step 2 for how each skill uses these signals.
-
-In Codex App, a manual `git worktree add` leaves the App task bound to
-the parent checkout: its diff view, branch, and PR controls keep
-showing the parent while your commands write elsewhere. Native
-task/worktree tools may be deferred — search your tool catalog before
-deciding Step 1a does not apply. If you fall back to `git worktree add`
-anyway, tell your human partner before the first write. Codex CLI's
-`create_worktree` does not move the task either: run everything in the
-`workspaceRoot` it returns, and pass `ref` when you need a base other
-than the remote default branch.
-
-## Codex App Finishing
-
-When the sandbox blocks branch/push operations (detached HEAD in an
-externally managed worktree), the agent commits all work and informs
-the user to use the App's native controls:
-
-- **"Create branch"** — names the branch, then commit/push/PR via App UI
-- **"Hand off to local"** — transfers work to the user's local checkout
-
-The agent can still run tests, stage files, and output suggested branch
-names, commit messages, and PR descriptions for the user to copy.
+1. Verify cleanup authority, ownership and the live target. Match the
+   exact attachment to this task, its repository, workspace path and branch
+   or detached revision. Inspect branch topology and file preservation in
+   [finishing-a-development-branch](../../finishing-a-development-branch/SKILL.md#step-2-detect-environment).
+2. Check the archive contract for exclusions. Preserve needed ignored files
+   separately and verify them outside the worktree before archival. Never
+   assume a recovery snapshot covers them.
+3. If `archive_worktree` takes an attachment identity, call it
+   with that exact `identityKey` as `root`. Use only the live schema.
+   Never guess an identity from a path or archive the chat instead.
+4. Confirm the result and recheck active worktrees and branch references
+   before separately authorized [branch cleanup](../../finishing-a-development-branch/SKILL.md#step-7-cleanup-branch).
+   If archival is unavailable, refused or uncertain, leave the checkout
+   and branch intact and report the limitation. Never bypass native
+   controls with Git or filesystem deletion.

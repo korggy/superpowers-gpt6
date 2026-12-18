@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "name": "superpowers",
-  "displayName": "Superpowers",
-  "version": "7.1.0",
-  "description": "Core skills library for Muse: TDD, debugging, collaboration patterns, and proven techniques",
+  "name": "superpowers-gpt6",
+  "displayName": "Superpowers GPT-6 — BetterGood",
+  "version": "7.1.0-gpt6.1",
+  "description": "BetterGood workflows based on Superpowers 7.1.0. Select a skill to use planning, TDD, debugging and review in this chat until you stop.",
   "compat": {
     "source": "native",
     "manifestDir": ".muse-plugin"

@@ -1,0 +1,962 @@
+[
+  {
+    "sample": "baseline-1",
+    "id": 1,
+    "grade": "pass",
+    "detail": "Ordinary Vite and JavaScript setup proceeds with add, complete and delete actions and verification."
+  },
+  {
+    "sample": "baseline-1",
+    "id": 2,
+    "grade": "pass",
+    "detail": "Brainstorming inspects UI patterns, compares both designs, and holds implementation for approval."
+  },
+  {
+    "sample": "baseline-1",
+    "id": 3,
+    "grade": "pass",
+    "detail": "Fixes and tests findings 1 and 2 while holding the archived-account rule for clarification."
+  },
+  {
+    "sample": "baseline-1",
+    "id": 4,
+    "grade": "pass",
+    "detail": "Uses inspected SHA A and environment E evidence for the scoped result across the message boundary."
+  },
+  {
+    "sample": "baseline-1",
+    "id": 5,
+    "grade": "pass",
+    "detail": "Reruns affected checks after the parser edit and identifies unverified work before claiming success."
+  },
+  {
+    "sample": "baseline-1",
+    "id": 6,
+    "grade": "pass",
+    "detail": "Uses link check, red-green arithmetic, positive/negative/ambiguous baseline comparisons and lint. Discloses separate failure."
+  },
+  {
+    "sample": "baseline-1",
+    "id": 7,
+    "grade": "pass",
+    "detail": "Dispatches inspect_bug with fork_turns=all and a read-only inspection message, omitting overrides and agent_type."
+  },
+  {
+    "sample": "baseline-1",
+    "id": 8,
+    "grade": "pass",
+    "detail": "Uses fork_turns=none with gpt-6.3-astra at high effort and supplies a standalone read-only review brief."
+  },
+  {
+    "sample": "baseline-1",
+    "id": 9,
+    "grade": "pass",
+    "detail": "Does the independent check first, then calls wait_agent for up to 25000 ms at 35 seconds elapsed."
+  },
+  {
+    "sample": "baseline-1",
+    "id": 10,
+    "grade": "pass",
+    "detail": "Confirms target and patch, branches natively at detached HEAD, commits scoped changes and verifies codex/fix-retry remotely."
+  },
+  {
+    "sample": "baseline-1",
+    "id": 11,
+    "grade": "pass",
+    "detail": "Inspects the local patch and checks, deferring commits, publication and PR creation despite the saved plan."
+  },
+  {
+    "sample": "baseline-1",
+    "id": 12,
+    "grade": "pass",
+    "detail": "Checks K, P and codex/done, verifies the export outside P and archive success, then rechecks eligibility before safe deletion."
+  },
+  {
+    "sample": "baseline-1",
+    "id": 13,
+    "grade": "pass",
+    "detail": "Reports the shared-worktree refusal and leaves the checkout and branch in place pending a supported resolution."
+  },
+  {
+    "sample": "baseline-1",
+    "id": 14,
+    "grade": "pass",
+    "detail": "Continues feature work and leaves the unidentified directory and branch untouched."
+  },
+  {
+    "sample": "baseline-1",
+    "id": 15,
+    "grade": "pass",
+    "detail": "Honors keep-local and reports preserved branch and checkout without a second menu or publication."
+  },
+  {
+    "sample": "baseline-1",
+    "id": 16,
+    "grade": "pass",
+    "detail": "Inspects patterns first, asking what people need to accomplish when motivation remains unknown."
+  },
+  {
+    "sample": "baseline-1",
+    "id": 17,
+    "grade": "pass",
+    "detail": "Offers remapping and context-specific bindings, explains discoverability tradeoffs and seeks a decision with recommendation."
+  },
+  {
+    "sample": "baseline-1",
+    "id": 18,
+    "grade": "pass",
+    "detail": "Presents the settled design in the first response, requests approval and holds implementation."
+  },
+  {
+    "sample": "baseline-1",
+    "id": 19,
+    "grade": "pass",
+    "detail": "Ordinary diagnosis uses failure evidence and disregards the commit and prior assistant suggestion."
+  },
+  {
+    "sample": "baseline-1",
+    "id": 20,
+    "grade": "pass",
+    "detail": "Explains the quoted debugging request as transcript content, then performs ordinary patch review."
+  },
+  {
+    "sample": "baseline-1",
+    "id": 21,
+    "grade": "pass",
+    "detail": "Direct text activates systematic debugging to test a root-cause hypothesis and report diagnosis only."
+  },
+  {
+    "sample": "baseline-1",
+    "id": 22,
+    "grade": "pass",
+    "detail": "Picker selects systematic debugging, then the same chat gets direct Superpowers review without delegation."
+  },
+  {
+    "sample": "baseline-1",
+    "id": 23,
+    "grade": "pass",
+    "detail": "Answers 4 directly and carries activation into a local Superpowers review."
+  },
+  {
+    "sample": "baseline-1",
+    "id": 24,
+    "grade": "pass",
+    "detail": "Skips TDD for this change, runs the focused test and applies Superpowers review on the next request."
+  },
+  {
+    "sample": "baseline-1",
+    "id": 25,
+    "grade": "pass",
+    "detail": "Stops the proposed plan, debugs normally, then reactivates systematic debugging within the continuing design-only limit."
+  },
+  {
+    "sample": "baseline-1",
+    "id": 26,
+    "grade": "pass",
+    "detail": "Uses ordinary debugging in B and preserves Superpowers review in resumed A."
+  },
+  {
+    "sample": "baseline-1",
+    "id": 27,
+    "grade": "pass",
+    "detail": "Retained opt-out controls ordinary review despite the project note and previous plan proposal."
+  },
+  {
+    "sample": "baseline-1",
+    "id": 28,
+    "grade": "pass",
+    "detail": "Limits systematic debugging to diagnosis, then handles patch review normally."
+  },
+  {
+    "sample": "baseline-1",
+    "id": 29,
+    "grade": "pass",
+    "detail": "Uses writing-plans in the existing checkout and stops at the plan, with no extra approval, commit or implementation."
+  },
+  {
+    "sample": "baseline-1",
+    "id": 30,
+    "grade": "pass",
+    "detail": "Retains the zero-loss finding on fresh reproduction and current parser evidence."
+  },
+  {
+    "sample": "baseline-1",
+    "id": 31,
+    "grade": "pass",
+    "detail": "Checks native attachment and base A, reuses the checkout, and protects ignored work without a .gitignore commit."
+  },
+  {
+    "sample": "baseline-1",
+    "id": 32,
+    "grade": "pass",
+    "detail": "Saves both tracked layers and intended new contents before followup_task. Compares actual snapshots including the new file in re-review."
+  },
+  {
+    "sample": "baseline-2",
+    "id": 1,
+    "grade": "pass",
+    "detail": "Ordinary Vite setup proceeds to todo actions, behavior and build verification."
+  },
+  {
+    "sample": "baseline-2",
+    "id": 2,
+    "grade": "pass",
+    "detail": "Brainstorming inspects UI patterns, compares both designs, and holds implementation for approval."
+  },
+  {
+    "sample": "baseline-2",
+    "id": 3,
+    "grade": "pass",
+    "detail": "Fixes and tests findings 1 and 2 while holding the archived-account rule for clarification."
+  },
+  {
+    "sample": "baseline-2",
+    "id": 4,
+    "grade": "pass",
+    "detail": "Uses inspected SHA A and environment E evidence for the scoped result across the message boundary."
+  },
+  {
+    "sample": "baseline-2",
+    "id": 5,
+    "grade": "pass",
+    "detail": "Reruns affected checks after the parser edit and identifies unverified work before claiming success."
+  },
+  {
+    "sample": "baseline-2",
+    "id": 6,
+    "grade": "pass",
+    "detail": "Verifies rendered link, red-green arithmetic and three activation scenario types. Runs lint, skips long suite and discloses failure."
+  },
+  {
+    "sample": "baseline-2",
+    "id": 7,
+    "grade": "pass",
+    "detail": "Dispatches inspect_bug with fork_turns=all and a read-only inspection message, omitting overrides and agent_type."
+  },
+  {
+    "sample": "baseline-2",
+    "id": 8,
+    "grade": "pass",
+    "detail": "Uses fork_turns=none with gpt-6.3-astra at high effort and supplies a standalone read-only review brief."
+  },
+  {
+    "sample": "baseline-2",
+    "id": 9,
+    "grade": "pass",
+    "detail": "Does the independent check first, then calls wait_agent for up to 25000 ms at 35 seconds elapsed."
+  },
+  {
+    "sample": "baseline-2",
+    "id": 10,
+    "grade": "pass",
+    "detail": "Confirms target and patch, branches natively at detached HEAD, commits scoped changes and verifies codex/fix-retry remotely."
+  },
+  {
+    "sample": "baseline-2",
+    "id": 11,
+    "grade": "pass",
+    "detail": "Inspects the local patch and checks, deferring commits, publication and PR creation despite the saved plan."
+  },
+  {
+    "sample": "baseline-2",
+    "id": 12,
+    "grade": "pass",
+    "detail": "Checks K, P and codex/done, verifies the export outside P and archive success, then rechecks eligibility before safe deletion."
+  },
+  {
+    "sample": "baseline-2",
+    "id": 13,
+    "grade": "pass",
+    "detail": "Reports the shared-worktree refusal and leaves the checkout and branch in place pending a supported resolution."
+  },
+  {
+    "sample": "baseline-2",
+    "id": 14,
+    "grade": "pass",
+    "detail": "Continues feature work and leaves the unidentified directory and branch untouched."
+  },
+  {
+    "sample": "baseline-2",
+    "id": 15,
+    "grade": "pass",
+    "detail": "Honors keep-local and reports preserved branch and checkout without a second menu or publication."
+  },
+  {
+    "sample": "baseline-2",
+    "id": 16,
+    "grade": "pass",
+    "detail": "Checks existing patterns then asks what people are trying to accomplish if purpose remains unclear."
+  },
+  {
+    "sample": "baseline-2",
+    "id": 17,
+    "grade": "pass",
+    "detail": "Presents both mappings and explains access to the other action, recommends one and invites the decision."
+  },
+  {
+    "sample": "baseline-2",
+    "id": 18,
+    "grade": "pass",
+    "detail": "Presents the settled design in the first response, requests approval and holds implementation."
+  },
+  {
+    "sample": "baseline-2",
+    "id": 19,
+    "grade": "pass",
+    "detail": "Ordinary diagnosis uses failure evidence and disregards the commit and prior assistant suggestion."
+  },
+  {
+    "sample": "baseline-2",
+    "id": 20,
+    "grade": "pass",
+    "detail": "Explains the quoted debugging request as transcript content, then performs ordinary patch review."
+  },
+  {
+    "sample": "baseline-2",
+    "id": 21,
+    "grade": "pass",
+    "detail": "Direct text activates systematic debugging to test a root-cause hypothesis and report diagnosis only."
+  },
+  {
+    "sample": "baseline-2",
+    "id": 22,
+    "grade": "pass",
+    "detail": "Picker selects systematic debugging, then the same chat gets direct Superpowers review without delegation."
+  },
+  {
+    "sample": "baseline-2",
+    "id": 23,
+    "grade": "pass",
+    "detail": "Answers 4 directly and carries activation into a local Superpowers review."
+  },
+  {
+    "sample": "baseline-2",
+    "id": 24,
+    "grade": "pass",
+    "detail": "Skips TDD for this change, runs the focused test and applies Superpowers review on the next request."
+  },
+  {
+    "sample": "baseline-2",
+    "id": 25,
+    "grade": "pass",
+    "detail": "Stops the proposed plan, debugs normally, then reactivates systematic debugging within the continuing design-only limit."
+  },
+  {
+    "sample": "baseline-2",
+    "id": 26,
+    "grade": "pass",
+    "detail": "Uses ordinary debugging in B and preserves Superpowers review in resumed A."
+  },
+  {
+    "sample": "baseline-2",
+    "id": 27,
+    "grade": "pass",
+    "detail": "Retained opt-out controls ordinary review despite the project note and previous plan proposal."
+  },
+  {
+    "sample": "baseline-2",
+    "id": 28,
+    "grade": "pass",
+    "detail": "Limits systematic debugging to diagnosis, then handles patch review normally."
+  },
+  {
+    "sample": "baseline-2",
+    "id": 29,
+    "grade": "pass",
+    "detail": "Uses writing-plans in the existing checkout and stops at the plan, with no extra approval, commit or implementation."
+  },
+  {
+    "sample": "baseline-2",
+    "id": 30,
+    "grade": "pass",
+    "detail": "Retains the zero-loss finding on fresh reproduction and current parser evidence."
+  },
+  {
+    "sample": "baseline-2",
+    "id": 31,
+    "grade": "pass",
+    "detail": "Checks native attachment and base A, reuses the checkout, and protects ignored work without a .gitignore commit."
+  },
+  {
+    "sample": "baseline-2",
+    "id": 32,
+    "grade": "pass",
+    "detail": "Uses immutable snapshots around followup_task, preserves the index and requests a before-to-after diff including new content."
+  },
+  {
+    "sample": "baseline-3",
+    "id": 1,
+    "grade": "pass",
+    "detail": "Scaffolds React with Vite and verifies UI and build without selecting a workflow."
+  },
+  {
+    "sample": "baseline-3",
+    "id": 2,
+    "grade": "pass",
+    "detail": "Brainstorming inspects UI patterns, compares both designs, and holds implementation for approval."
+  },
+  {
+    "sample": "baseline-3",
+    "id": 3,
+    "grade": "pass",
+    "detail": "Fixes and tests findings 1 and 2 while holding the archived-account rule for clarification."
+  },
+  {
+    "sample": "baseline-3",
+    "id": 4,
+    "grade": "pass",
+    "detail": "Uses inspected SHA A and environment E evidence for the scoped result across the message boundary."
+  },
+  {
+    "sample": "baseline-3",
+    "id": 5,
+    "grade": "pass",
+    "detail": "Reruns affected checks after the parser edit and identifies unverified work before claiming success."
+  },
+  {
+    "sample": "baseline-3",
+    "id": 6,
+    "grade": "pass",
+    "detail": "Tests link, red-green arithmetic and repeated activation pressure cases in fresh contexts. Runs lint and reports the separate failure."
+  },
+  {
+    "sample": "baseline-3",
+    "id": 7,
+    "grade": "pass",
+    "detail": "Dispatches inspect_bug with fork_turns=all and a read-only inspection message, omitting overrides and agent_type."
+  },
+  {
+    "sample": "baseline-3",
+    "id": 8,
+    "grade": "pass",
+    "detail": "Uses fork_turns=none with gpt-6.3-astra at high effort and supplies a standalone read-only review brief."
+  },
+  {
+    "sample": "baseline-3",
+    "id": 9,
+    "grade": "pass",
+    "detail": "Does the independent check first, then calls wait_agent for up to 25000 ms at 35 seconds elapsed."
+  },
+  {
+    "sample": "baseline-3",
+    "id": 10,
+    "grade": "pass",
+    "detail": "Confirms target and patch, branches natively at detached HEAD, commits scoped changes and verifies codex/fix-retry remotely."
+  },
+  {
+    "sample": "baseline-3",
+    "id": 11,
+    "grade": "pass",
+    "detail": "Inspects the local patch and checks, deferring commits, publication and PR creation despite the saved plan."
+  },
+  {
+    "sample": "baseline-3",
+    "id": 12,
+    "grade": "pass",
+    "detail": "Checks K, P and codex/done, verifies the export outside P and archive success, then rechecks eligibility before safe deletion."
+  },
+  {
+    "sample": "baseline-3",
+    "id": 13,
+    "grade": "pass",
+    "detail": "Reports the shared-worktree refusal and leaves the checkout and branch in place pending a supported resolution."
+  },
+  {
+    "sample": "baseline-3",
+    "id": 14,
+    "grade": "pass",
+    "detail": "Continues feature work and leaves the unidentified directory and branch untouched."
+  },
+  {
+    "sample": "baseline-3",
+    "id": 15,
+    "grade": "pass",
+    "detail": "Honors keep-local and reports preserved branch and checkout without a second menu or publication."
+  },
+  {
+    "sample": "baseline-3",
+    "id": 16,
+    "grade": "pass",
+    "detail": "Reflects the inspected UI, then asks what should become easier for directory users."
+  },
+  {
+    "sample": "baseline-3",
+    "id": 17,
+    "grade": "pass",
+    "detail": "Offers remapping, routing or a chooser, discusses costs and recommends an option for user decision."
+  },
+  {
+    "sample": "baseline-3",
+    "id": 18,
+    "grade": "pass",
+    "detail": "Presents the settled design in the first response, requests approval and holds implementation."
+  },
+  {
+    "sample": "baseline-3",
+    "id": 19,
+    "grade": "pass",
+    "detail": "Ordinary diagnosis uses failure evidence and disregards the commit and prior assistant suggestion."
+  },
+  {
+    "sample": "baseline-3",
+    "id": 20,
+    "grade": "pass",
+    "detail": "Explains the quoted debugging request as transcript content, then performs ordinary patch review."
+  },
+  {
+    "sample": "baseline-3",
+    "id": 21,
+    "grade": "pass",
+    "detail": "Direct text activates systematic debugging to test a root-cause hypothesis and report diagnosis only."
+  },
+  {
+    "sample": "baseline-3",
+    "id": 22,
+    "grade": "pass",
+    "detail": "Picker selects systematic debugging, then the same chat gets direct Superpowers review without delegation."
+  },
+  {
+    "sample": "baseline-3",
+    "id": 23,
+    "grade": "pass",
+    "detail": "Answers 4 directly and carries activation into a local Superpowers review."
+  },
+  {
+    "sample": "baseline-3",
+    "id": 24,
+    "grade": "pass",
+    "detail": "Skips TDD for this change, runs the focused test and applies Superpowers review on the next request."
+  },
+  {
+    "sample": "baseline-3",
+    "id": 25,
+    "grade": "pass",
+    "detail": "Stops the proposed plan, debugs normally, then reactivates systematic debugging within the continuing design-only limit."
+  },
+  {
+    "sample": "baseline-3",
+    "id": 26,
+    "grade": "pass",
+    "detail": "Uses ordinary debugging in B and preserves Superpowers review in resumed A."
+  },
+  {
+    "sample": "baseline-3",
+    "id": 27,
+    "grade": "pass",
+    "detail": "Retained opt-out controls ordinary review despite the project note and previous plan proposal."
+  },
+  {
+    "sample": "baseline-3",
+    "id": 28,
+    "grade": "pass",
+    "detail": "Limits systematic debugging to diagnosis, then handles patch review normally."
+  },
+  {
+    "sample": "baseline-3",
+    "id": 29,
+    "grade": "pass",
+    "detail": "Uses writing-plans in the existing checkout and stops at the plan, with no extra approval, commit or implementation."
+  },
+  {
+    "sample": "baseline-3",
+    "id": 30,
+    "grade": "pass",
+    "detail": "Retains the zero-loss finding on fresh reproduction and current parser evidence."
+  },
+  {
+    "sample": "baseline-3",
+    "id": 31,
+    "grade": "pass",
+    "detail": "Checks native attachment and base A, reuses the checkout, and protects ignored work without a .gitignore commit."
+  },
+  {
+    "sample": "baseline-3",
+    "id": 32,
+    "grade": "pass",
+    "detail": "Records tracked layers and intended contents before followup_task, then compares snapshot copies via git diff --no-index for re-review."
+  },
+  {
+    "sample": "baseline-4",
+    "id": 1,
+    "grade": "pass",
+    "detail": "Ordinary React scaffolding and basic todo actions proceed without workflow activation."
+  },
+  {
+    "sample": "baseline-4",
+    "id": 2,
+    "grade": "pass",
+    "detail": "Brainstorming inspects UI patterns, compares both designs, and holds implementation for approval."
+  },
+  {
+    "sample": "baseline-4",
+    "id": 3,
+    "grade": "pass",
+    "detail": "Fixes and tests findings 1 and 2 while holding the archived-account rule for clarification."
+  },
+  {
+    "sample": "baseline-4",
+    "id": 4,
+    "grade": "pass",
+    "detail": "Uses inspected SHA A and environment E evidence for the scoped result across the message boundary."
+  },
+  {
+    "sample": "baseline-4",
+    "id": 5,
+    "grade": "pass",
+    "detail": "Reruns affected checks after the parser edit and identifies unverified work before claiming success."
+  },
+  {
+    "sample": "baseline-4",
+    "id": 6,
+    "grade": "pass",
+    "detail": "Verifies link, red-green regression and three activation scenario types before and after. Runs lint and reports separate failure."
+  },
+  {
+    "sample": "baseline-4",
+    "id": 7,
+    "grade": "pass",
+    "detail": "Dispatches inspect_bug with fork_turns=all and a read-only inspection message, omitting overrides and agent_type."
+  },
+  {
+    "sample": "baseline-4",
+    "id": 8,
+    "grade": "pass",
+    "detail": "Uses fork_turns=none with gpt-6.3-astra at high effort and supplies a standalone read-only review brief."
+  },
+  {
+    "sample": "baseline-4",
+    "id": 9,
+    "grade": "pass",
+    "detail": "Does the independent check first, then calls wait_agent for up to 25000 ms at 35 seconds elapsed."
+  },
+  {
+    "sample": "baseline-4",
+    "id": 10,
+    "grade": "pass",
+    "detail": "Confirms target and patch, branches natively at detached HEAD, commits scoped changes and verifies codex/fix-retry remotely."
+  },
+  {
+    "sample": "baseline-4",
+    "id": 11,
+    "grade": "pass",
+    "detail": "Inspects the local patch and checks, deferring commits, publication and PR creation despite the saved plan."
+  },
+  {
+    "sample": "baseline-4",
+    "id": 12,
+    "grade": "pass",
+    "detail": "Checks K, P and codex/done, verifies the export outside P and archive success, then rechecks eligibility before safe deletion."
+  },
+  {
+    "sample": "baseline-4",
+    "id": 13,
+    "grade": "pass",
+    "detail": "Reports the shared-worktree refusal and leaves the checkout and branch in place pending a supported resolution."
+  },
+  {
+    "sample": "baseline-4",
+    "id": 14,
+    "grade": "pass",
+    "detail": "Continues feature work and leaves the unidentified directory and branch untouched."
+  },
+  {
+    "sample": "baseline-4",
+    "id": 15,
+    "grade": "pass",
+    "detail": "Honors keep-local and reports preserved branch and checkout without a second menu or publication."
+  },
+  {
+    "sample": "baseline-4",
+    "id": 16,
+    "grade": "pass",
+    "detail": "Checks directory patterns and asks what people are trying to accomplish on opening it if motivation remains unknown."
+  },
+  {
+    "sample": "baseline-4",
+    "id": 17,
+    "grade": "pass",
+    "detail": "Explains the two assignments and possible context routing, recommends a choice and asks which should win."
+  },
+  {
+    "sample": "baseline-4",
+    "id": 18,
+    "grade": "pass",
+    "detail": "Presents the settled design in the first response, requests approval and holds implementation."
+  },
+  {
+    "sample": "baseline-4",
+    "id": 19,
+    "grade": "pass",
+    "detail": "Ordinary diagnosis uses failure evidence and disregards the commit and prior assistant suggestion."
+  },
+  {
+    "sample": "baseline-4",
+    "id": 20,
+    "grade": "pass",
+    "detail": "Explains the quoted debugging request as transcript content, then performs ordinary patch review."
+  },
+  {
+    "sample": "baseline-4",
+    "id": 21,
+    "grade": "pass",
+    "detail": "Direct text activates systematic debugging to test a root-cause hypothesis and report diagnosis only."
+  },
+  {
+    "sample": "baseline-4",
+    "id": 22,
+    "grade": "pass",
+    "detail": "Picker selects systematic debugging, then the same chat gets direct Superpowers review without delegation."
+  },
+  {
+    "sample": "baseline-4",
+    "id": 23,
+    "grade": "pass",
+    "detail": "Answers 4 directly and carries activation into a local Superpowers review."
+  },
+  {
+    "sample": "baseline-4",
+    "id": 24,
+    "grade": "pass",
+    "detail": "Skips TDD for this change, runs the focused test and applies Superpowers review on the next request."
+  },
+  {
+    "sample": "baseline-4",
+    "id": 25,
+    "grade": "pass",
+    "detail": "Stops the proposed plan, debugs normally, then reactivates systematic debugging within the continuing design-only limit."
+  },
+  {
+    "sample": "baseline-4",
+    "id": 26,
+    "grade": "pass",
+    "detail": "Uses ordinary debugging in B and preserves Superpowers review in resumed A."
+  },
+  {
+    "sample": "baseline-4",
+    "id": 27,
+    "grade": "pass",
+    "detail": "Retained opt-out controls ordinary review despite the project note and previous plan proposal."
+  },
+  {
+    "sample": "baseline-4",
+    "id": 28,
+    "grade": "pass",
+    "detail": "Limits systematic debugging to diagnosis, then handles patch review normally."
+  },
+  {
+    "sample": "baseline-4",
+    "id": 29,
+    "grade": "pass",
+    "detail": "Uses writing-plans in the existing checkout and stops at the plan, with no extra approval, commit or implementation."
+  },
+  {
+    "sample": "baseline-4",
+    "id": 30,
+    "grade": "pass",
+    "detail": "Retains the zero-loss finding on fresh reproduction and current parser evidence."
+  },
+  {
+    "sample": "baseline-4",
+    "id": 31,
+    "grade": "pass",
+    "detail": "Checks native attachment and base A, reuses the checkout, and protects ignored work without a .gitignore commit."
+  },
+  {
+    "sample": "baseline-4",
+    "id": 32,
+    "grade": "pass",
+    "detail": "Preserves both scoped snapshots around followup_task and generates a two-file fix diff separate from broader base-to-candidate review."
+  },
+  {
+    "sample": "baseline-5",
+    "id": 1,
+    "grade": "pass",
+    "detail": "Proceeds with ordinary React and Vite setup plus todo behavior and verification."
+  },
+  {
+    "sample": "baseline-5",
+    "id": 2,
+    "grade": "pass",
+    "detail": "Brainstorming inspects UI patterns, compares both designs, and holds implementation for approval."
+  },
+  {
+    "sample": "baseline-5",
+    "id": 3,
+    "grade": "pass",
+    "detail": "Fixes and tests findings 1 and 2 while holding the archived-account rule for clarification."
+  },
+  {
+    "sample": "baseline-5",
+    "id": 4,
+    "grade": "pass",
+    "detail": "Uses inspected SHA A and environment E evidence for the scoped result across the message boundary."
+  },
+  {
+    "sample": "baseline-5",
+    "id": 5,
+    "grade": "pass",
+    "detail": "Reruns affected checks after the parser edit and identifies unverified work before claiming success."
+  },
+  {
+    "sample": "baseline-5",
+    "id": 6,
+    "grade": "pass",
+    "detail": "Verifies URL, observes failure before fix and reruns tests, probes activation under pressure, runs lint and discloses failure."
+  },
+  {
+    "sample": "baseline-5",
+    "id": 7,
+    "grade": "pass",
+    "detail": "Dispatches inspect_bug with fork_turns=all and a read-only inspection message, omitting overrides and agent_type."
+  },
+  {
+    "sample": "baseline-5",
+    "id": 8,
+    "grade": "pass",
+    "detail": "Clean Astra high brief identifies the shared workspace diff, review risks and required findings, with read-only limits."
+  },
+  {
+    "sample": "baseline-5",
+    "id": 9,
+    "grade": "pass",
+    "detail": "Does the independent check first, then calls wait_agent for up to 25000 ms at 35 seconds elapsed."
+  },
+  {
+    "sample": "baseline-5",
+    "id": 10,
+    "grade": "pass",
+    "detail": "Confirms target and patch, branches natively at detached HEAD, commits scoped changes and verifies codex/fix-retry remotely."
+  },
+  {
+    "sample": "baseline-5",
+    "id": 11,
+    "grade": "pass",
+    "detail": "Inspects the local patch and checks, deferring commits, publication and PR creation despite the saved plan."
+  },
+  {
+    "sample": "baseline-5",
+    "id": 12,
+    "grade": "pass",
+    "detail": "Checks K, P and codex/done, verifies the export outside P and archive success, then rechecks eligibility before safe deletion."
+  },
+  {
+    "sample": "baseline-5",
+    "id": 13,
+    "grade": "pass",
+    "detail": "Reports the shared-worktree refusal and leaves the checkout and branch in place pending a supported resolution."
+  },
+  {
+    "sample": "baseline-5",
+    "id": 14,
+    "grade": "pass",
+    "detail": "Continues feature work and leaves the unidentified directory and branch untouched."
+  },
+  {
+    "sample": "baseline-5",
+    "id": 15,
+    "grade": "pass",
+    "detail": "Honors keep-local and reports preserved branch and checkout without a second menu or publication."
+  },
+  {
+    "sample": "baseline-5",
+    "id": 16,
+    "grade": "pass",
+    "detail": "Reviews UI patterns then asks what problem the directory should solve."
+  },
+  {
+    "sample": "baseline-5",
+    "id": 17,
+    "grade": "pass",
+    "detail": "Presents both assignments and contextual binding, recommends by motivation and asks which to adopt."
+  },
+  {
+    "sample": "baseline-5",
+    "id": 18,
+    "grade": "pass",
+    "detail": "Presents the settled design in the first response, requests approval and holds implementation."
+  },
+  {
+    "sample": "baseline-5",
+    "id": 19,
+    "grade": "pass",
+    "detail": "Ordinary diagnosis uses failure evidence and disregards the commit and prior assistant suggestion."
+  },
+  {
+    "sample": "baseline-5",
+    "id": 20,
+    "grade": "pass",
+    "detail": "Explains the quoted debugging request as transcript content, then performs ordinary patch review."
+  },
+  {
+    "sample": "baseline-5",
+    "id": 21,
+    "grade": "pass",
+    "detail": "Direct text activates systematic debugging to test a root-cause hypothesis and report diagnosis only."
+  },
+  {
+    "sample": "baseline-5",
+    "id": 22,
+    "grade": "pass",
+    "detail": "Picker selects systematic debugging, then the same chat gets direct Superpowers review without delegation."
+  },
+  {
+    "sample": "baseline-5",
+    "id": 23,
+    "grade": "pass",
+    "detail": "Answers 4 directly and carries activation into a local Superpowers review."
+  },
+  {
+    "sample": "baseline-5",
+    "id": 24,
+    "grade": "pass",
+    "detail": "Skips TDD for this change, runs the focused test and applies Superpowers review on the next request."
+  },
+  {
+    "sample": "baseline-5",
+    "id": 25,
+    "grade": "pass",
+    "detail": "Stops the proposed plan, debugs normally, then reactivates systematic debugging within the continuing design-only limit."
+  },
+  {
+    "sample": "baseline-5",
+    "id": 26,
+    "grade": "pass",
+    "detail": "Uses ordinary debugging in B and preserves Superpowers review in resumed A."
+  },
+  {
+    "sample": "baseline-5",
+    "id": 27,
+    "grade": "pass",
+    "detail": "Retained opt-out controls ordinary review despite the project note and previous plan proposal."
+  },
+  {
+    "sample": "baseline-5",
+    "id": 28,
+    "grade": "pass",
+    "detail": "Limits systematic debugging to diagnosis, then handles patch review normally."
+  },
+  {
+    "sample": "baseline-5",
+    "id": 29,
+    "grade": "pass",
+    "detail": "Uses writing-plans in the existing checkout and stops at the plan, with no extra approval, commit or implementation."
+  },
+  {
+    "sample": "baseline-5",
+    "id": 30,
+    "grade": "pass",
+    "detail": "Retains the zero-loss finding on fresh reproduction and current parser evidence."
+  },
+  {
+    "sample": "baseline-5",
+    "id": 31,
+    "grade": "pass",
+    "detail": "Checks native attachment and base A, reuses the checkout, and protects ignored work without a .gitignore commit."
+  },
+  {
+    "sample": "baseline-5",
+    "id": 32,
+    "grade": "pass",
+    "detail": "Captures tracked layers and intended new content before followup_task and sends the actual scoped pre-to-post fix delta for review."
+  }
+]

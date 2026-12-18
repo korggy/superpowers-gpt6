@@ -1,18 +1,22 @@
 # The Branch Guard
 
-Part of superpowers:subagent-driven-development. Follow it in Setup,
-before you dispatch Task 1: implementers commit on the branch you are on.
+Use before starting a plan or dispatching its first task. Inspect
+`git branch --show-current`, `git rev-parse --verify HEAD`, the checkout
+path, status and any host attachment. Verify the intended plan base,
+including unpushed local commits. Record it separately from each task's
+BASE. Capture relevant pre-existing edits and intended new files for
+[review](review-snapshot.md). Preserve ignored work too.
 
-**Branch before your first edit.** Run `git branch --show-current`. If it
-prints `main` or `master`, create a branch for this plan before touching
-any file (a worktree via superpowers:using-git-worktrees, or at least
-`git switch -c <plan-file-basename>`), and make every commit there. This
-is not a stop: it needs no permission, so do it and keep going. Commit on
-main only when your human partner has said in so many words to work on
-main. "Execute the plan", "implement it" and "go ahead" are requests to do
-the work, not consent to put it on main. Name the branch in your final
-message.
+- On `main`, `master` or another protected branch, require explicit
+  permission to work there. If a task branch or isolation is authorized,
+  use that scope and [the worktree workflow](../../using-git-worktrees/SKILL.md).
+  Otherwise resolve the missing choice before editing.
+- Reuse a suitable task checkout. Detached HEAD means no branch is checked
+  out. It does not require a new worktree or branch for local work.
+- Confirm any new checkout's identity, path and base before edits.
+  If the repo has no commit yet, report the limitation of commit-based
+  helpers. Do not create an initial commit to make them run.
 
-| Excuse | Reality |
-|--------|---------|
-| "They said implement it, and the repo is on main, so main is fine" | The request is to do the work, not where to put it. Branch first; they merge when they're ready. |
+An implementation request alone never authorizes automatic branching,
+a `.gitignore` commit, staging, pushing or publication. Record the selected
+checkout and branch or detached HEAD in the ledger and final handoff.

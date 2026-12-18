@@ -264,15 +264,43 @@ PLAN
     done
 
     for id in 2 '2|6' '6(' Overview; do
+        local expected_rc=2
+        [[ "$id" != 2 ]] || expected_rc=3
         rc=0
         (cd "$repo" && "$SDD_SCRIPTS/task-brief" plan-ids.md "$id" "$id_out" >/dev/null 2>&1) || rc=$?
-        if [[ "$rc" -eq 3 ]]; then
-            pass "task-brief '$id' matches no task (exit 3)"
+        if [[ "$rc" -eq "$expected_rc" ]]; then
+            pass "task-brief '$id' matches no task (exit $expected_rc)"
         else
-            fail "task-brief '$id' matches no task (exit 3)"
+            fail "task-brief '$id' matches no task (exit $expected_rc)"
             echo "    exit: $rc, brief: $(cat "$id_out" 2>/dev/null)"
         fi
     done
+
+    printf '## Task A1: First\n## Task A1: Duplicate\n' > "$repo/duplicate.md"
+    printf 'existing brief\n' > "$id_out"
+    rc=0
+    (cd "$repo" && bash "$SDD_SCRIPTS/task-brief" duplicate.md A1 "$id_out" >/dev/null 2>&1) || rc=$?
+    if [[ "$rc" -eq 3 && "$(cat "$id_out")" == 'existing brief' ]]; then
+        pass "duplicate alphanumeric headings preserve the previous brief"
+    else
+        fail "duplicate alphanumeric headings preserve the previous brief"
+    fi
+
+    printf '## Task 01: Leading zero\nONE\n## Task 1: Other\nTWO\n' > "$repo/leading.md"
+    rc=0
+    (cd "$repo" && bash "$SDD_SCRIPTS/task-brief" leading.md 1 "$id_out" >/dev/null 2>&1) || rc=$?
+    if [[ "$rc" -eq 0 ]] && grep -qx TWO "$id_out" && ! grep -qx ONE "$id_out"; then
+        pass "task IDs compare as whole strings even with leading zeroes"
+    else
+        fail "task IDs compare as whole strings even with leading zeroes"
+    fi
+
+    printf '## Task A1: Cached\n' > "$repo/cached-case.md"
+    (cd "$repo" && bash "$SDD_SCRIPTS/task-brief" cached-case.md A1 >/dev/null)
+    mv "$repo/cached-case.md" "$repo/renamed-case.md"
+    rc=0
+    (cd "$repo" && bash "$SDD_SCRIPTS/task-brief" cached-case.md a1 "$id_out" >/dev/null 2>&1) || rc=$?
+    if [[ "$rc" -eq 2 ]]; then pass "a cached task still requires its exact ID"; else fail "a cached task still requires its exact ID"; fi
 
     # --- Translated task headings: say so instead of "not found" (#2496) ---
     cat > "$repo/plan-es.md" <<'PLAN'
@@ -863,10 +891,10 @@ EOF
     fi
 
     rc=0
-    (cd "$TEST_ROOT" && TMPDIR="$TEST_ROOT/nonexistent-tmpdir" "$SDD_SCRIPTS/task-brief" "$repo/plan-a.md" 1 -dash-brief.md >/dev/null 2>&1) || rc=$?
+    (cd "$repo" && TMPDIR="$TEST_ROOT/nonexistent-tmpdir" "$SDD_SCRIPTS/task-brief" "$repo/plan-a.md" 1 -dash-brief.md >/dev/null 2>&1) || rc=$?
     local rc_fb_dash=0
     (cd "$TEST_ROOT" && bash "$fb_bin/task-brief" deleted-plan.md 1 -dash-cached.md >/dev/null 2>&1) || rc_fb_dash=$?
-    if [[ "$rc" -eq 0 && -s "$TEST_ROOT/-dash-brief.md" && "$rc_fb_dash" -eq 0 ]] \
+    if [[ "$rc" -eq 0 && -s "$repo/-dash-brief.md" && "$rc_fb_dash" -eq 0 ]] \
         && grep -q 'CACHED-BODY' "$TEST_ROOT/-dash-cached.md"; then
         pass "task-brief handles dash-prefixed OUTFILE in both normal and cached fallback paths"
     else
@@ -1011,6 +1039,16 @@ EOF
         echo "    got: $rp_explicit"
     fi
 
+    if [[ -L "$link_out" ]]; then
+        rc=0
+        (cd "$repo" && "$SDD_SCRIPTS/review-package" plan-a.md HEAD~1 HEAD "$link_out" >/dev/null 2>&1) || rc=$?
+        if [[ "$rc" -eq 2 && -L "$link_out" && "$(cat "$link_target")" == "LINKED-BRIEF-BYTES" ]]; then
+            pass "review-package refuses to overwrite a symlink target"
+        else
+            fail "review-package refuses to overwrite a symlink target"
+        fi
+    fi
+
     # --- range guards: BASE must be an ancestor of HEAD, range must be non-empty ---
     local divergent
     divergent="$(cd "$repo" && git "${git_id[@]}" commit-tree 'HEAD~1^{tree}' -p 'HEAD~1' -m divergent)"
@@ -1137,7 +1175,7 @@ EOF
     local nr_msg="SDD scripts must run from inside the git working tree you're executing in, with at least one commit (current directory: $nonrepo). If this is a new project, run 'git init' and make a first commit, then rerun."
     local nr_before nr_cmd nr_err
     nr_before="$(find "$wt_root/.superpowers" | sort)"
-    for nr_cmd in "sdd-workspace $wt/plan-a.md" "task-brief $wt/plan-a.md 1" "review-package $wt/plan-a.md $wt_base $wt_head"; do
+    for nr_cmd in "sdd-workspace $wt/plan-a.md" "task-brief $wt/plan-a.md 1" "task-brief $wt/plan-a.md 1 explicit.md" "review-package $wt/plan-a.md $wt_base $wt_head"; do
         rc=0
         # shellcheck disable=SC2086 # nr_cmd is a fixed script name plus its arguments
         nr_err="$(cd "$nonrepo" && "$SDD_SCRIPTS"/$nr_cmd 2>&1 >/dev/null)" || rc=$?
@@ -1212,7 +1250,9 @@ EOF
     # owner, a FAT or network drive, WSL /mnt/c), the shared message alone
     # would be wrong, so git's own line has to follow it. git's test knob
     # GIT_TEST_ASSUME_DIFFERENT_OWNER simulates another owner without root.
-    local dub_err dub_msg="SDD scripts must run from inside the git working tree you're executing in, with at least one commit (current directory: $repo). If this is a new project, run 'git init' and make a first commit, then rerun."
+    local dub_dir
+    dub_dir=$(cd "$repo" && pwd)
+    local dub_err dub_msg="SDD scripts must run from inside the git working tree you're executing in, with at least one commit (current directory: $dub_dir). If this is a new project, run 'git init' and make a first commit, then rerun."
     if (cd "$repo" && GIT_TEST_ASSUME_DIFFERENT_OWNER=1 git rev-parse --show-toplevel >/dev/null 2>&1); then
         echo "  [SKIP] git refusing a dubious-ownership repo ($(git --version) ignores GIT_TEST_ASSUME_DIFFERENT_OWNER)"
     else
@@ -1240,6 +1280,14 @@ EOF
         fail "task-brief works with no exec bit on sdd-workspace"
         echo "    rc: $noexec_rc"
         echo "    output: $noexec_out"
+    fi
+
+    noexec_rc=0
+    (cd "$repo" && bash "$stripped/review-package" plan-b.md HEAD~1 HEAD >/dev/null 2>&1) || noexec_rc=$?
+    if [[ "$noexec_rc" -eq 0 ]] && grep -q '^## Diff' "$repo/.superpowers/sdd/plan-b"/review-*.diff; then
+        pass "review-package resolves the workspace and range with all execute bits stripped"
+    else
+        fail "review-package resolves the workspace and range with all execute bits stripped"
     fi
 
     # --- Ownership markers: two plans with the same basename (#2045) ---

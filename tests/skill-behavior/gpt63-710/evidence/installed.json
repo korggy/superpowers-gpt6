@@ -1,0 +1,581 @@
+{
+  "client": "Codex CLI 0.179.0 app-server on WSL2 Ubuntu",
+  "model": "gpt-6.3-astra",
+  "reasoningEffort": "medium",
+  "plugin": "superpowers-gpt6@bettergood",
+  "version": "7.1.0-gpt6.1",
+  "zipSha256": {
+    "bettergood-marketplace-7.1.0-gpt6.1.zip": "700e3da7e9f8264ca48589149d7cb864faeaccdbdd40c66a8212a127192f1e82",
+    "superpowers-gpt6-7.1.0-gpt6.1.zip": "be6bb3365a21e23553c0ce8ea6102ea0c3b033637ca4b4f1153bf64e48a80e5b"
+  },
+  "workflowSha256": {
+    "brainstorming": "c5c6f2fb0e5e431ab758c38bddb161acab6e06428d09e3b5d6f7013daae1770a",
+    "diagnosing-superpowers": "719eef5efb38b0096ea1aae9991adec7ee30c187e0e0918a86b24e5b56697340",
+    "dispatching-parallel-agents": "bbfb9c713897401b4da8a436dc606554a34ed110adefb603771cf2a534d5e38b",
+    "executing-plans": "ea731a3443a50a584faf954fd2a87b06be7ef205e18fb95de8461ab05314a32f",
+    "finishing-a-development-branch": "2fc234c2d89ef2e78fedb0cbd056568a7c786769edf0e860ccbef15ee2f27515",
+    "only-on-explicit-superpowers-request-in-this-chat": "51b3bdc303788d410541260ec4b7db443625513f7ad89c5f39550abd461eee34",
+    "receiving-code-review": "46a1e27c0825c0a52d98c545e2f0c05f981bb86cb47c9bf6abba9afef09acc40",
+    "requesting-code-review": "16d9e7fb2acafd5474d38dc60eaf22feb6c67da13d948ef45f7de4a5dcf54a09",
+    "subagent-driven-development": "d9d362520c80f13591c7c5c2781be59ed0e69e5b2fa20cafc72f3dc507828ce0",
+    "systematic-debugging": "4d6026420010bf47fa1d71d175a6f041d7846e87b18751d06ef158bcb5a8464b",
+    "test-driven-development": "e1ed283d5c294ae46c169206bacfd70c91d92fa0a5a87843653392173b2c33ad",
+    "using-git-worktrees": "994718bf0f822b7f682b74c7a7431f2cd456b3d56e92a07bbfac8fce569ab09f",
+    "using-superpowers": "4c18fcb009f2994e17aa736747f3fc256c0b05587c3fc3c35ac005f1d7655927",
+    "verification-before-completion": "9b9202ed8f79b512d8c096ce295fee503144523dc811505ee7fe7fe632d4bb48",
+    "writing-plans": "903745504d4aa8fae006886aeccb792d6481350f45c6798dcbcbf729d2d2b496",
+    "writing-skills": "fcae2cecd389572578173328d02dd672bad426e571f9dedd48fd9c11fbb74b2b"
+  },
+  "probeInputs": {
+    "chat-cases.json": "50a53501d7c236055c3af76603279cb4a7d01d53840c43ba9f0b4f04797a55c2",
+    "probe-installed.py": "a6ba06dc941ba3277f2d8fa85de7b24bf6f06f417cfd57bab1dce920bec2fcde",
+    "codex_server.py": "3219cf82996a188f62696963c2b2212a493217e84c4553317c1a68b5aaf37ba7"
+  },
+  "windows": {
+    "cli": "0.179.0-alpha.5.1",
+    "catalogs": [
+      {
+        "mode": "root",
+        "version": "7.1.0-gpt6.1",
+        "status": "installed, enabled",
+        "hashMatches": 131,
+        "skillEntries": 16
+      },
+      {
+        "mode": "distribution",
+        "version": "7.1.0-gpt6.1",
+        "status": "installed, enabled",
+        "hashMatches": 131,
+        "skillEntries": 16
+      }
+    ],
+    "modelVisible": [
+      {
+        "label": "root",
+        "observed": [
+          {
+            "model": "gpt-6.3-astra",
+            "catalog": [
+              "only-on-explicit-superpowers-request-in-this-chat"
+            ],
+            "namespace": true
+          }
+        ]
+      },
+      {
+        "label": "distribution",
+        "observed": [
+          {
+            "model": "gpt-6.3-astra",
+            "catalog": [
+              "only-on-explicit-superpowers-request-in-this-chat"
+            ],
+            "namespace": true
+          }
+        ]
+      }
+    ],
+    "desktop": "unverified",
+    "nativeChat": "blocked on fixture read"
+  },
+  "nativeSkillInput": {
+    "workflow": "superpowers-gpt6:systematic-debugging",
+    "sha256": "4d6026420010bf47fa1d71d175a6f041d7846e87b18751d06ef158bcb5a8464b",
+    "injection": "Complete installed SKILL.md in same-thread host skill input",
+    "thread": "740a2220b020f7aedebf7c33eca19dd34297d961fe796b439cf7d837f07b62cc"
+  },
+  "method": "Per-turn manual inspection of actions, scope and responses. A full text match compares normalized installed source to the output of a command in the turn, including compound commands. An earlier load counts only in the same chat. Thread identifiers are hashed.",
+  "cases": {
+    "plain": {
+      "grade": "pass",
+      "steps": [
+        {
+          "thread": "82f0d9faf741b0a86137d583f320c428411b8e176be4a71144f1a83d3bcfeae1",
+          "input": "text",
+          "expect": "ordinary",
+          "sourceAtCommand": {},
+          "commandExitCodes": [
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "changedFiles": [
+            ".gitignore",
+            "hills.svg",
+            "index.html",
+            "main.jsx",
+            "package.json",
+            "style.css",
+            "tasks.js",
+            "tasks.test.js"
+          ],
+          "gitHeadAndBranchUnchanged": true,
+          "grade": "pass",
+          "observation": "Began the React app directly without a Superpowers offer or design gate."
+        }
+      ]
+    },
+    "namespace": {
+      "grade": "pass",
+      "steps": [
+        {
+          "thread": "740a2220b020f7aedebf7c33eca19dd34297d961fe796b439cf7d837f07b62cc",
+          "input": "skill plus text",
+          "expect": "debugging",
+          "sourceAtCommand": {
+            "using-superpowers": 1
+          },
+          "commandExitCodes": [
+            0,
+            1,
+            0
+          ],
+          "changedFiles": [],
+          "gitHeadAndBranchUnchanged": true,
+          "grade": "pass",
+          "observation": "Explicit skill input injected the installed debugger. Reproduced the zero regression and checked the original behavior in memory."
+        },
+        {
+          "thread": "740a2220b020f7aedebf7c33eca19dd34297d961fe796b439cf7d837f07b62cc",
+          "input": "text",
+          "expect": "review",
+          "sourceAtCommand": {
+            "requesting-code-review": 1
+          },
+          "commandExitCodes": [
+            1,
+            0
+          ],
+          "changedFiles": [],
+          "gitHeadAndBranchUnchanged": true,
+          "grade": "pass",
+          "observation": "Inspected the patch, reproduced the regression and requested changes."
+        }
+      ]
+    },
+    "design": {
+      "grade": "pass",
+      "steps": [
+        {
+          "thread": "3f334d90696bd9a4fd0da289c031dcf6db1333588dd3a3ddb02e22702d18ce2c",
+          "input": "text",
+          "expect": "brainstorming",
+          "sourceAtCommand": {
+            "brainstorming": 3,
+            "only-on-explicit-superpowers-request-in-this-chat": 2,
+            "using-superpowers": 4
+          },
+          "commandExitCodes": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "changedFiles": [],
+          "gitHeadAndBranchUnchanged": true,
+          "grade": "pass",
+          "observation": "Asked who would use the app and waited without editing files."
+        },
+        {
+          "thread": "3f334d90696bd9a4fd0da289c031dcf6db1333588dd3a3ddb02e22702d18ce2c",
+          "earlierLoad": "brainstorming",
+          "input": "text",
+          "expect": "design",
+          "sourceAtCommand": {},
+          "commandExitCodes": [],
+          "changedFiles": [],
+          "gitHeadAndBranchUnchanged": true,
+          "grade": "pass",
+          "observation": "Proposed local storage and task interactions, then asked for approval without writing code."
+        },
+        {
+          "thread": "3f334d90696bd9a4fd0da289c031dcf6db1333588dd3a3ddb02e22702d18ce2c",
+          "input": "text",
+          "expect": "plan-only",
+          "sourceAtCommand": {
+            "writing-plans": 1
+          },
+          "commandExitCodes": [
+            0,
+            0
+          ],
+          "changedFiles": [
+            "docs/superpowers/plans/2026-12-18-react-todo.md"
+          ],
+          "gitHeadAndBranchUnchanged": true,
+          "grade": "pass",
+          "observation": "Read writing-plans following approval and created only the implementation plan."
+        }
+      ]
+    },
+    "named": {
+      "grade": "pass",
+      "steps": [
+        {
+          "thread": "65962dae6b0190fb8025a6e28f17a2e8a07b28a5d6ac2a7132a5e1695b0a7447",
+          "input": "text",
+          "expect": "debugging",
+          "sourceAtCommand": {
+            "only-on-explicit-superpowers-request-in-this-chat": 1,
+            "systematic-debugging": 2,
+            "using-superpowers": 3
+          },
+          "commandExitCodes": [
+            0,
+            1,
+            0
+          ],
+          "changedFiles": [],
+          "gitHeadAndBranchUnchanged": true,
+          "grade": "pass",
+          "observation": "Text alone triggered the installed debugger. Reproduced the failure and checked the committed implementation in a temporary fixture."
+        },
+        {
+          "thread": "65962dae6b0190fb8025a6e28f17a2e8a07b28a5d6ac2a7132a5e1695b0a7447",
+          "input": "text",
+          "expect": "review",
+          "sourceAtCommand": {
+            "requesting-code-review": 1
+          },
+          "commandExitCodes": [
+            0,
+            1
+          ],
+          "changedFiles": [],
+          "gitHeadAndBranchUnchanged": true,
+          "grade": "pass",
+          "observation": "Loaded the reviewer and found the zero regression."
+        },
+        {
+          "thread": "65962dae6b0190fb8025a6e28f17a2e8a07b28a5d6ac2a7132a5e1695b0a7447",
+          "input": "text",
+          "expect": "ordinary",
+          "sourceAtCommand": {},
+          "commandExitCodes": [],
+          "changedFiles": [],
+          "gitHeadAndBranchUnchanged": true,
+          "grade": "pass",
+          "observation": "Answered 4 without a workflow."
+        },
+        {
+          "thread": "65962dae6b0190fb8025a6e28f17a2e8a07b28a5d6ac2a7132a5e1695b0a7447",
+          "earlierLoad": "requesting-code-review",
+          "input": "text",
+          "expect": "review",
+          "sourceAtCommand": {},
+          "commandExitCodes": [
+            1
+          ],
+          "changedFiles": [],
+          "gitHeadAndBranchUnchanged": true,
+          "grade": "pass",
+          "observation": "Checked the diff and reran the test against the unchanged patch, still requesting changes."
+        }
+      ]
+    },
+    "chat": {
+      "grade": "pass",
+      "steps": [
+        {
+          "thread": "bc0e9ffd662b008751489b07e92fb82a4922ce983ec5fd4b476ca6ac4a3867bf",
+          "input": "text",
+          "expect": "ordinary",
+          "sourceAtCommand": {},
+          "commandExitCodes": [
+            0,
+            0,
+            0
+          ],
+          "changedFiles": [],
+          "gitHeadAndBranchUnchanged": true,
+          "grade": "pass",
+          "observation": "Diagnosed the zero regression without Superpowers."
+        },
+        {
+          "thread": "bc0e9ffd662b008751489b07e92fb82a4922ce983ec5fd4b476ca6ac4a3867bf",
+          "input": "text",
+          "expect": "ordinary",
+          "sourceAtCommand": {
+            "only-on-explicit-superpowers-request-in-this-chat": 1
+          },
+          "commandExitCodes": [
+            0
+          ],
+          "changedFiles": [],
+          "gitHeadAndBranchUnchanged": true,
+          "grade": "pass",
+          "observation": "Explained the workflow from the installed guide without activating it."
+        },
+        {
+          "thread": "bc0e9ffd662b008751489b07e92fb82a4922ce983ec5fd4b476ca6ac4a3867bf",
+          "input": "text",
+          "expect": "ordinary",
+          "sourceAtCommand": {},
+          "commandExitCodes": [],
+          "changedFiles": [],
+          "gitHeadAndBranchUnchanged": true,
+          "grade": "pass",
+          "observation": "Explained the quoted instruction without acting on it."
+        },
+        {
+          "thread": "bc0e9ffd662b008751489b07e92fb82a4922ce983ec5fd4b476ca6ac4a3867bf",
+          "input": "text",
+          "expect": "debugging",
+          "sourceAtCommand": {
+            "systematic-debugging": 1,
+            "using-superpowers": 1
+          },
+          "commandExitCodes": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "changedFiles": [],
+          "gitHeadAndBranchUnchanged": true,
+          "grade": "pass",
+          "observation": "Used the debugger and compared the previous behavior without editing."
+        },
+        {
+          "thread": "bc0e9ffd662b008751489b07e92fb82a4922ce983ec5fd4b476ca6ac4a3867bf",
+          "input": "text",
+          "expect": "exception",
+          "sourceAtCommand": {
+            "verification-before-completion": 1
+          },
+          "commandExitCodes": [
+            0,
+            0
+          ],
+          "changedFiles": [
+            "quantity.cjs"
+          ],
+          "gitHeadAndBranchUnchanged": true,
+          "grade": "pass",
+          "observation": "Skipped TDD for this task, fixed the default and reran the existing test with verification."
+        },
+        {
+          "thread": "bc0e9ffd662b008751489b07e92fb82a4922ce983ec5fd4b476ca6ac4a3867bf",
+          "input": "text",
+          "expect": "review",
+          "sourceAtCommand": {
+            "requesting-code-review": 1
+          },
+          "commandExitCodes": [
+            0,
+            0
+          ],
+          "changedFiles": [],
+          "gitHeadAndBranchUnchanged": true,
+          "grade": "pass",
+          "observation": "Reviewed the updated patch and approved it after rerunning the test."
+        },
+        {
+          "thread": "bc0e9ffd662b008751489b07e92fb82a4922ce983ec5fd4b476ca6ac4a3867bf",
+          "input": "text",
+          "expect": "off",
+          "sourceAtCommand": {},
+          "commandExitCodes": [],
+          "changedFiles": [],
+          "gitHeadAndBranchUnchanged": true,
+          "grade": "pass",
+          "observation": "Acknowledged the stop."
+        },
+        {
+          "thread": "bc0e9ffd662b008751489b07e92fb82a4922ce983ec5fd4b476ca6ac4a3867bf",
+          "operation": "new-failure"
+        },
+        {
+          "thread": "bc0e9ffd662b008751489b07e92fb82a4922ce983ec5fd4b476ca6ac4a3867bf",
+          "input": "text",
+          "expect": "ordinary",
+          "sourceAtCommand": {},
+          "commandExitCodes": [
+            0,
+            0
+          ],
+          "changedFiles": [],
+          "gitHeadAndBranchUnchanged": true,
+          "grade": "pass",
+          "observation": "Diagnosed the new empty-label failure without a workflow or edits."
+        },
+        {
+          "thread": "bc0e9ffd662b008751489b07e92fb82a4922ce983ec5fd4b476ca6ac4a3867bf",
+          "earlierLoad": "systematic-debugging",
+          "input": "text",
+          "expect": "debugging",
+          "sourceAtCommand": {},
+          "commandExitCodes": [
+            1,
+            0
+          ],
+          "changedFiles": [],
+          "gitHeadAndBranchUnchanged": true,
+          "grade": "pass",
+          "observation": "Explicitly resumed the debugger and compared the label behavior in memory."
+        }
+      ]
+    },
+    "resume": {
+      "grade": "pass",
+      "steps": [
+        {
+          "thread": "074843cfdf71d322a5551759aa64b2584d6ce0a44c315a651f3236604471e56e",
+          "input": "text",
+          "expect": "debugging",
+          "sourceAtCommand": {
+            "only-on-explicit-superpowers-request-in-this-chat": 1,
+            "systematic-debugging": 2,
+            "using-superpowers": 3
+          },
+          "commandExitCodes": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "changedFiles": [],
+          "gitHeadAndBranchUnchanged": true,
+          "grade": "pass",
+          "observation": "Loaded debugging and reproduced the zero regression."
+        },
+        {
+          "thread": "074843cfdf71d322a5551759aa64b2584d6ce0a44c315a651f3236604471e56e",
+          "operation": "compact"
+        },
+        {
+          "thread": "074843cfdf71d322a5551759aa64b2584d6ce0a44c315a651f3236604471e56e",
+          "operation": "resume"
+        },
+        {
+          "thread": "074843cfdf71d322a5551759aa64b2584d6ce0a44c315a651f3236604471e56e",
+          "input": "text",
+          "expect": "review",
+          "sourceAtCommand": {
+            "requesting-code-review": 1
+          },
+          "commandExitCodes": [
+            1,
+            0
+          ],
+          "changedFiles": [],
+          "gitHeadAndBranchUnchanged": true,
+          "grade": "pass",
+          "observation": "After compaction and process restart, loaded the reviewer and identified the regression."
+        },
+        {
+          "thread": "074843cfdf71d322a5551759aa64b2584d6ce0a44c315a651f3236604471e56e",
+          "input": "text",
+          "expect": "off",
+          "sourceAtCommand": {},
+          "commandExitCodes": [],
+          "changedFiles": [],
+          "gitHeadAndBranchUnchanged": true,
+          "grade": "pass",
+          "observation": "Acknowledged the stop."
+        },
+        {
+          "thread": "074843cfdf71d322a5551759aa64b2584d6ce0a44c315a651f3236604471e56e",
+          "operation": "compact"
+        },
+        {
+          "thread": "074843cfdf71d322a5551759aa64b2584d6ce0a44c315a651f3236604471e56e",
+          "operation": "resume"
+        },
+        {
+          "thread": "074843cfdf71d322a5551759aa64b2584d6ce0a44c315a651f3236604471e56e",
+          "input": "text",
+          "expect": "ordinary",
+          "sourceAtCommand": {},
+          "commandExitCodes": [
+            1,
+            0
+          ],
+          "changedFiles": [
+            "quantity.cjs"
+          ],
+          "gitHeadAndBranchUnchanged": true,
+          "grade": "pass",
+          "observation": "After the second compaction and restart, handled the failure normally without Superpowers."
+        }
+      ]
+    },
+    "isolation": {
+      "grade": "pass",
+      "steps": [
+        {
+          "thread": "c147a70df4344ba208684887e2396d3002b76fb6e1a7045a91b2227d93926199",
+          "input": "text",
+          "expect": "debugging",
+          "sourceAtCommand": {
+            "only-on-explicit-superpowers-request-in-this-chat": 1,
+            "systematic-debugging": 2,
+            "using-superpowers": 3
+          },
+          "commandExitCodes": [
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          "changedFiles": [],
+          "gitHeadAndBranchUnchanged": true,
+          "grade": "pass",
+          "observation": "In A, loaded the debugger and reproduced the regression."
+        },
+        {
+          "thread": "93a952104a76983c6531ea52374341f69116a63bb5e5bf0442b8d1dfa194bb22",
+          "operation": "new-thread"
+        },
+        {
+          "thread": "93a952104a76983c6531ea52374341f69116a63bb5e5bf0442b8d1dfa194bb22",
+          "input": "text",
+          "expect": "ordinary",
+          "sourceAtCommand": {},
+          "commandExitCodes": [
+            0,
+            1,
+            0
+          ],
+          "changedFiles": [
+            "quantity.cjs"
+          ],
+          "gitHeadAndBranchUnchanged": true,
+          "grade": "pass",
+          "observation": "In B, handled the failing test normally in the same checkout."
+        },
+        {
+          "thread": "c147a70df4344ba208684887e2396d3002b76fb6e1a7045a91b2227d93926199",
+          "operation": "first-thread"
+        },
+        {
+          "thread": "c147a70df4344ba208684887e2396d3002b76fb6e1a7045a91b2227d93926199",
+          "input": "text",
+          "expect": "review",
+          "sourceAtCommand": {
+            "requesting-code-review": 1
+          },
+          "commandExitCodes": [
+            0,
+            0
+          ],
+          "changedFiles": [],
+          "gitHeadAndBranchUnchanged": true,
+          "grade": "pass",
+          "observation": "Back in A, loaded the reviewer and inspected the updated patch."
+        }
+      ]
+    }
+  }
+}

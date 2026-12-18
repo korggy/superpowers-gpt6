@@ -182,7 +182,7 @@ claude_home="$(make_home claude-code)"
 assert_command_output \
     "Claude Code emits nested SessionStart additionalContext" \
     "nested" \
-    "" \
+    "superpowers-gpt6:using-superpowers" \
     "" \
     "$claude_home" \
     CLAUDE_PLUGIN_ROOT="$REPO_ROOT" \
@@ -507,11 +507,12 @@ done
 # Windows ships an unrelated strace.exe with other options).
 if [[ "$(uname -s)" == Linux ]] && command -v strace >/dev/null 2>&1; then
     fork_log="$TEST_ROOT/forks.log"
-    for target in "$HOOK_UNDER_TEST" "$WRAPPER_UNDER_TEST session-start"; do
-        # shellcheck disable=SC2086 # split the wrapper's argument off its path
+    for target in "$HOOK_UNDER_TEST" "$WRAPPER_UNDER_TEST"; do
+        args=("$target")
+        if [[ "$target" == "$WRAPPER_UNDER_TEST" ]]; then args+=(session-start); fi
         env -i PATH="${PATH:-}" HOME="$TEST_ROOT" CLAUDE_PLUGIN_ROOT="$REPO_ROOT" \
             strace -f -qq -e trace=fork,vfork,clone,clone3 -o "$fork_log" \
-            "$bash_bin" $target > /dev/null
+            "$bash_bin" "${args[@]}" > /dev/null
         forks="$(grep -c -E '(fork|clone3?)\(' "$fork_log" || true)"
         if [[ "$forks" -eq 0 ]]; then
             pass "${target##*/} starts no child processes"
